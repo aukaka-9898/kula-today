@@ -389,11 +389,11 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Light",
-"made": "2026-11-28 13:07",
+"made": "2026-11-28 13:22",
 "ft": 4300.0,
 "but": null,
 "rh_jump": -6,
-"ft_blend": 4800.0,
+"ft_blend": 4700.0,
 "three_day": true
 }
 }
