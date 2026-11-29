@@ -1,10 +1,10 @@
 {
- "made": "2026-11-28 18:52",
+ "made": "2026-11-29 02:08",
  "flags": [
   "Summit-cloud alert so far: 0 of 6 alerted days had cloud come over; 0 intrusions came without an alert.",
   "Per-station forecast base: 64 days logged. On the later half, per-station corrections miss the derived base by 515 ft typically, the page's Kula Ag + 0 ft by 571 ft. Ready to decide whether to switch.",
-  "Accuracy: the thermal forecast ran 0.7 steps strong over 30 days (right on 10). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air warming (now +3 F) at +0/+1/+2 F on the rest before changing it.",
-  "Derived vs camera: 30 days with camera readings; derived ran -80 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
+  "Accuracy: the thermal forecast ran 0.7 steps strong over 30 days (right on 9). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air warming (now +3 F) at +0/+1/+2 F on the rest before changing it.",
+  "Derived vs camera: 30 days with camera readings; derived ran -90 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
  "stats": {
   "base_days": 26,
@@ -23,12 +23,12 @@
   "accuracy": {
    "base_n": 30,
    "base_within": 17,
-   "base_typical": 430.0,
-   "base_bias": 120.0,
+   "base_typical": 450.0,
+   "base_bias": 60.0,
    "thermal_n": 30,
-   "thermal_right": 10,
+   "thermal_right": 9,
    "thermal_within_one": 29,
-   "thermal_bias": 0.7,
+   "thermal_bias": 0.73,
    "rules": {
     "B1": [
      2,
@@ -44,7 +44,7 @@
     ]
    },
    "camera_days": 30,
-   "derived_minus_camera": -80.0,
+   "derived_minus_camera": -90.0,
    "pilots": false
   }
  }
