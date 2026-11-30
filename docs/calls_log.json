@@ -411,14 +411,15 @@
 "three_day": true,
 "ft_am": 4600.0,
 "but_am": null,
-"ft_am_blend": 4900.0
+"ft_am_blend": 4900.0,
+"ft_9": 4700.0
 },
 "2026-12-01": {
 "base": "Normal",
 "rule": null,
 "thermal": "Light",
-"made": "2026-11-30 11:22",
-"ft": 4600.0,
+"made": "2026-11-30 11:37",
+"ft": 4700.0,
 "but": null,
 "rh_jump": 5,
 "ft_blend": 4700.0,
