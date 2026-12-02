@@ -438,6 +438,9 @@
 "but": null,
 "rh_jump": 3,
 "ft_blend": 4600.0,
-"three_day": true
+"three_day": true,
+"ft_am": 4700.0,
+"but_am": "moist",
+"ft_am_blend": 4700.0
 }
 }
