@@ -7915,3 +7915,8 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-02,09:38,Nonokio,08:50,71.2,67.6,own,820.0,1.67,Flat,"Cloud base no higher than about 3,100 ft.",3060.0
 2026-12-02,09:38,Mokuhano,08:50,72.8,67.8,own,1140.0,0.74,Flat,"Cloud base no higher than about 3,100 ft.",3060.0
 2026-12-02,09:38,Moku o Loe,09:30,75.2,,,,,,"Cloud base no higher than about 3,100 ft.",3060.0
+2026-12-02,09:53,Kaneohe runway,08:57,75.0,64.9,own,2300.0,-0.58,Flat,"Cloud base no higher than about 3,000 ft.",3000.0
+2026-12-02,09:53,Heeia,09:30,73.7,68.9,own,1100.0,0.1,Flat,"Cloud base no higher than about 3,000 ft.",3000.0
+2026-12-02,09:53,Nonokio,08:50,71.2,67.6,own,820.0,1.67,Flat,"Cloud base no higher than about 3,000 ft.",3000.0
+2026-12-02,09:53,Mokuhano,08:50,72.8,67.8,own,1140.0,0.74,Flat,"Cloud base no higher than about 3,000 ft.",3000.0
+2026-12-02,09:53,Moku o Loe,09:48,75.6,,,,,,"Cloud base no higher than about 3,000 ft.",3000.0
