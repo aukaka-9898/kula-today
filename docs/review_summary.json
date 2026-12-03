@@ -1,19 +1,19 @@
 {
- "made": "2026-12-02 18:53",
+ "made": "2026-12-03 06:07",
  "flags": [
   "Summit-cloud alert so far: 0 of 6 alerted days had cloud come over; 0 intrusions came without an alert.",
   "Per-station forecast base: 67 days logged. On the later half, per-station corrections miss the derived base by 517 ft typically, the page's Kula Ag + 0 ft by 562 ft. Ready to decide whether to switch.",
-  "Accuracy: the thermal forecast ran 0.8 steps strong over 30 days (right on 7). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air warming (now +3 F) at +0/+1/+2 F on the rest before changing it.",
-  "Derived vs camera: 30 days with camera readings; derived ran -100 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season.",
-  "Seasonal accuracy, last 90 days: cloudbase within 500 ft on 20 of 36 days, typical miss 450 ft, bias +70; thermals right on 15 of 43, bias +0.7 steps. Suggest for the new season: the forecast-air warming, the blend's month normals, the derived correction and the rules' stated chances."
+  "Accuracy: the thermal forecast ran 0.8 steps strong over 30 days (right on 8). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air warming (now +3 F) at +0/+1/+2 F on the rest before changing it.",
+  "Derived vs camera: 30 days with camera readings; derived ran -120 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season.",
+  "Seasonal accuracy, last 90 days: cloudbase within 500 ft on 21 of 37 days, typical miss 440 ft, bias +60; thermals right on 16 of 44, bias +0.7 steps. Suggest for the new season: the forecast-air warming, the blend's month normals, the derived correction and the rules' stated chances."
  ],
  "stats": {
-  "base_days": 29,
-  "base_mean": 150,
-  "base_raw_mean": 150,
-  "base_sd": 703,
-  "base_morning": 156,
-  "base_afternoon": 138,
+  "base_days": 28,
+  "base_mean": 99,
+  "base_raw_mean": 99,
+  "base_sd": 678,
+  "base_morning": 85,
+  "base_afternoon": 98,
   "alert_days": 6,
   "alert_hits": 0,
   "intrusions_missed": 0,
@@ -23,13 +23,13 @@
   "station_days": 67,
   "accuracy": {
    "base_n": 30,
-   "base_within": 19,
-   "base_typical": 420.0,
-   "base_bias": 30.0,
+   "base_within": 20,
+   "base_typical": 380.0,
+   "base_bias": -10.0,
    "thermal_n": 30,
-   "thermal_right": 7,
+   "thermal_right": 8,
    "thermal_within_one": 28,
-   "thermal_bias": 0.83,
+   "thermal_bias": 0.8,
    "rules": {
     "B1": [
      2,
@@ -45,7 +45,7 @@
     ]
    },
    "camera_days": 30,
-   "derived_minus_camera": -100.0,
+   "derived_minus_camera": -120.0,
    "pilots": false
   }
  }
