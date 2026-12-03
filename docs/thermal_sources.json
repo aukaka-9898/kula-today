@@ -1470,7 +1470,7 @@
 }
 },
 "2026-12-02": {
-"made": "2026-12-02 18:22",
+"made": "2026-12-02 18:37",
 "sounding": "2026-12-02 18Z",
 "stations": {
 "Kaonoulu 1": {
@@ -1487,7 +1487,7 @@
 },
 "Kula Ag": {
 "elev_ft": 3162.0,
-"ti_c": -4.0,
+"ti_c": -3.99,
 "word": "Light",
 "hours": 5
 },
@@ -1517,19 +1517,19 @@
 },
 "Pulehu": {
 "elev_ft": 1402.0,
-"ti_c": -4.28,
+"ti_c": -4.22,
 "word": "Light",
 "hours": 5
 }
 },
 "kula_ag": {
 "elev_ft": 3162.0,
-"ti_c": -4.0,
+"ti_c": -3.99,
 "word": "Light",
 "hours": 5
 },
 "lower_mean": {
-"ti_c": -4.14,
+"ti_c": -4.12,
 "word": "Light",
 "stations": 6
 },
