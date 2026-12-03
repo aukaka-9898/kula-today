@@ -462,11 +462,11 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Moderate",
-"made": "2026-12-03 12:22",
+"made": "2026-12-03 12:37",
 "ft": 4800.0,
 "but": "moist",
 "rh_jump": 41,
-"ft_blend": 4700.0,
+"ft_blend": 4800.0,
 "three_day": true
 }
 }
