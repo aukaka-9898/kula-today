@@ -1538,5 +1538,75 @@
 "ti_c": -5.93,
 "word": "Moderate"
 }
+},
+"2026-12-03": {
+"made": "2026-12-03 17:37",
+"sounding": "2026-12-03 18Z",
+"stations": {
+"Kaonoulu 1": {
+"elev_ft": 1990.0,
+"ti_c": -4.11,
+"word": "Light",
+"hours": 5
+},
+"Keokea": {
+"elev_ft": 2849.0,
+"ti_c": -5.1,
+"word": "Light",
+"hours": 5
+},
+"Kula Ag": {
+"elev_ft": 3162.0,
+"ti_c": -3.21,
+"word": "Flat",
+"hours": 5
+},
+"MECO Kaamana St": {
+"elev_ft": 2626.0,
+"ti_c": -2.27,
+"word": "Flat",
+"hours": 5
+},
+"MECO Kula": {
+"elev_ft": 2235.0,
+"ti_c": -2.84,
+"word": "Flat",
+"hours": 5
+},
+"MECO Lower Kimo Dr": {
+"elev_ft": 2716.0,
+"ti_c": -2.26,
+"word": "Flat",
+"hours": 5
+},
+"MECO Naalaea Rd": {
+"elev_ft": 1759.0,
+"ti_c": -2.75,
+"word": "Flat",
+"hours": 5
+},
+"Pulehu": {
+"elev_ft": 1402.0,
+"ti_c": -4.43,
+"word": "Light",
+"hours": 5
+}
+},
+"kula_ag": {
+"elev_ft": 3162.0,
+"ti_c": -3.21,
+"word": "Flat",
+"hours": 5
+},
+"lower_mean": {
+"ti_c": -3.11,
+"word": "Flat",
+"stations": 6
+},
+"strongest_below": {
+"station": "Keokea",
+"ti_c": -5.1,
+"word": "Light"
+}
 }
 }
