@@ -471,5 +471,16 @@
 "ft_am": 4800.0,
 "but_am": "moist",
 "ft_am_blend": 4900.0
+},
+"2026-12-05": {
+"base": "Normal",
+"rule": null,
+"thermal": "Moderate",
+"made": "2026-12-04 09:52",
+"ft": 5000.0,
+"but": null,
+"rh_jump": -22,
+"ft_blend": null,
+"three_day": true
 }
 }
