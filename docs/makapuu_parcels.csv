@@ -8503,3 +8503,6 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-05,14:08,Kaneohe runway,13:57,79.0,66.0,own,2950.0,-2.25,Flat,"Cloud base no higher than about 2,800 ft along the ridge. Greenwall is clear; Konahuanui is clear, with cloud just above it.",2500.0
 2026-12-05,14:08,Heeia,13:30,78.9,70.0,own,2020.0,-2.56,Flat,"Cloud base no higher than about 2,800 ft along the ridge. Greenwall is clear; Konahuanui is clear, with cloud just above it.",2500.0
 2026-12-05,14:08,Moku o Loe,14:00,77.4,,,,,,"Cloud base no higher than about 2,800 ft along the ridge. Greenwall is clear; Konahuanui is clear, with cloud just above it.",2500.0
+2026-12-05,14:23,Kaneohe runway,13:57,79.0,66.0,own,2950.0,-2.25,Flat,"Cloud base no higher than about 2,700–2,800 ft along the ridge. Greenwall is clear; Konahuanui is clear, with cloud just above it.",2470.0
+2026-12-05,14:23,Heeia,13:30,78.9,70.0,own,2020.0,-2.56,Flat,"Cloud base no higher than about 2,700–2,800 ft along the ridge. Greenwall is clear; Konahuanui is clear, with cloud just above it.",2470.0
+2026-12-05,14:23,Moku o Loe,14:18,77.0,,,,,,"Cloud base no higher than about 2,700–2,800 ft along the ridge. Greenwall is clear; Konahuanui is clear, with cloud just above it.",2470.0
