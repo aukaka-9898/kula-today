@@ -8580,3 +8580,8 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-05,17:53,Nonokio,17:30,76.0,68.0,own,1840.0,-0.43,Flat,,
 2026-12-05,17:53,Mokuhano,17:30,76.6,67.3,own,2110.0,-0.68,Flat,,
 2026-12-05,17:53,Moku o Loe,17:48,76.3,,,,,,,
+2026-12-06,08:08,Kaneohe runway,07:57,77.0,66.0,own,2500.0,-0.72,Flat,"Cloud base no higher than about 2,900–3,300 ft along the ridge; the whole ridge is clear.",3230.0
+2026-12-06,08:08,Heeia,07:30,75.7,69.4,own,1430.0,-0.28,Flat,"Cloud base no higher than about 2,900–3,300 ft along the ridge; the whole ridge is clear.",3230.0
+2026-12-06,08:08,Nonokio,07:20,76.0,66.4,own,2200.0,-0.2,Flat,"Cloud base no higher than about 2,900–3,300 ft along the ridge; the whole ridge is clear.",3230.0
+2026-12-06,08:08,Mokuhano,07:20,76.2,66.6,own,2190.0,-0.32,Flat,"Cloud base no higher than about 2,900–3,300 ft along the ridge; the whole ridge is clear.",3230.0
+2026-12-06,08:08,Moku o Loe,08:00,76.6,,,,,,"Cloud base no higher than about 2,900–3,300 ft along the ridge; the whole ridge is clear.",3230.0
