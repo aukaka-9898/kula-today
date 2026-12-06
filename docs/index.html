@@ -101,18 +101,18 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 <div class="wrap">
   <header>
     <div><a class="homebtn" href="/">&larr; Home</a><div class="tag">Kula soaring briefing</div><h1>Kula Today</h1></div>
-    <div class="date">Updated Sun 06 Dec 2026 · 13:22 HST</div>
+    <div class="date">Updated Sun 06 Dec 2026 · 13:37 HST</div>
   </header>
 
   <div>
     <!-- The FAA viewer shows its station list before it opens the camera; the latest frame covers that until it has (Sam, 2026-10-25). -->
-    <div class="cam"><iframe src="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" title="Red Hill webcam, live, looking south along the Kula slope" onload="setTimeout(function(){var c=document.getElementById('camcover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},700)}},3500)"></iframe><img id="camcover" src="https://images.wcams-static.faa.gov/webimages/931/6/13417-1796599126946.jpg" alt="" onerror="this.remove()"></div>
+    <div class="cam"><iframe src="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" title="Red Hill webcam, live, looking south along the Kula slope" onload="setTimeout(function(){var c=document.getElementById('camcover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},700)}},3500)"></iframe><img id="camcover" src="https://images.wcams-static.faa.gov/webimages/931/6/13417-1796599741454.jpg" alt="" onerror="this.remove()"></div>
     <div class="camcap">Red Hill webcam, live. FAA WeatherCam (Kekoa). <a href="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" target="_blank" rel="noopener">Open full size</a></div>
   </div>
 
   <div class="cols">
     <section class="panel today" aria-labelledby="t-today">
-      <div class="kind">Measured today · 13:22 HST</div>
+      <div class="kind">Measured today · 13:37 HST</div>
       <div class="head"><h2 id="t-today">Today</h2><span class="chip warn">Flat</span></div>
       <div class="sub" style="display:flex;align-items:center;gap:6px;margin:2px 0 6px"><img src="https://api.weather.gov/icons/land/day/sct?size=small" width="34" height="34" alt="Mostly Sunny (8%)" title="NWS: Mostly Sunny (8%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"><span>NWS today: Mostly Sunny (8%)</span></div>
       <p class="summary">Cloudbase is edging down. The whole slope is in sun. No trade air on the lower west slope.</p><div style="font-weight:600;font-size:.9rem;margin:10px 0 2px">Cloudbase so far</div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted,#6b6b66);margin:2px 0 4px">
@@ -122,7 +122,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 <div class="sub">Derived from the stations every 15 minutes during the upslope. Lines: the yesterday call&#x27;s number and the 10:00 derived base, each carried to the usual December midday peak and held level after it. Moister air aloft draws the yesterday line lower; a front lowers it and bends both down after noon. Drawn once, never redrawn.</div><details class="sub" style="margin-top:6px"><summary style="cursor:pointer">How is the derived base worked out?</summary><div style="margin-top:6px;padding:8px 10px;border-left:3px solid var(--rule,#ddd)"><p style="margin:0 0 6px">Rising air cools about 5.4 &deg;F for every 1,000 ft it climbs, while its dew point drops only about 1 &deg;F. Where the two meet, the moisture condenses: that&rsquo;s the cloudbase. So a station&rsquo;s temperature and dew point tell how high its air would have to rise to make cloud: about 230 ft for every degree between them, added to the station&rsquo;s own height. 70 &deg;F with a 60 &deg;F dew point at Kula Ag (3,162 ft) gives about 5,400 ft.</p><p style="margin:0 0 6px">The page does this for about a dozen slope stations every 15 minutes once the upslope has started, and shows the middle value.</p><p style="margin:0">It can differ from the camera because the stations measure the air at the ground. Late in the day, or under cloud shade, that layer cools and moistens and no longer matches the air the thermals carry up, so the derived base reads low. Wet ground after dew or rain does the same in the morning. Before the upslope starts, the stations sit in the night&rsquo;s drainage air, so nothing is shown. When the camera has a reading, it leads.</p></div></details>
 <script>
 (function () {
-  var d = {"derived": [[555, 4420.0], [570, 4850.0], [585, 4940.0], [600, 5080.0], [615, 5360.0], [630, 5510.0], [645, 5680.0], [660, 5890.0], [675, 6030.0], [690, 6050.0], [705, 5900.0], [720, 5940.0], [735, 5790.0], [750, 5880.0], [765, 5760.0], [780, 5750.0]], "forecast": [[540, 4780.0], [600, 5140.0], [660, 5240.0], [720, 5280.0], [780, 5280.0], [840, 5280.0], [900, 5280.0], [960, 5280.0]], "camera": [[790, 5760.0]], "camsub": [[668, 6030.0], [675, 6000.0], [690, 5960.0], [705, 5940.0], [720, 5900.0], [735, 5880.0], [750, 5790.0], [765, 5790.0], [780, 5820.0], [790, 5760.0]], "hidden": [], "proj": [[600, 5080.0], [660, 5180.0], [720, 5210.0], [780, 5210.0], [840, 5210.0], [900, 5210.0], [960, 5210.0]], "nocall": [799], "up": [555, 780], "nocu": null, "latest": [[790, 6540.0]]}, pt = function (a) { return {x: a[0], y: a[1]}; };
+  var d = {"derived": [[555, 4420.0], [570, 4850.0], [585, 4940.0], [600, 5080.0], [615, 5360.0], [630, 5510.0], [645, 5680.0], [660, 5890.0], [675, 6030.0], [690, 6050.0], [705, 5900.0], [720, 5940.0], [735, 5790.0], [750, 5880.0], [765, 5760.0], [780, 5750.0], [795, 5580.0]], "forecast": [[540, 4780.0], [600, 5140.0], [660, 5240.0], [720, 5280.0], [780, 5280.0], [840, 5280.0], [900, 5280.0], [960, 5280.0]], "camera": [[790, 5760.0]], "camsub": [[668, 6030.0], [675, 6000.0], [690, 5960.0], [705, 5940.0], [720, 5900.0], [735, 5880.0], [750, 5790.0], [765, 5790.0], [780, 5820.0], [790, 5760.0]], "hidden": [], "proj": [[600, 5080.0], [660, 5180.0], [720, 5210.0], [780, 5210.0], [840, 5210.0], [900, 5210.0], [960, 5210.0]], "nocall": [799, 809], "up": [555, 795], "nocu": null, "latest": [[790, 6540.0]]}, pt = function (a) { return {x: a[0], y: a[1]}; };
   var dark = matchMedia('(prefers-color-scheme: dark)').matches, muted = '#898781', grid = dark ? '#2c2c2a' : '#e1e0d9';
   var nocu = { id: 'nocu', beforeDatasetsDraw: function (c) { if (!d.nocu) return; var x = c.scales.x, a = c.chartArea, g = c.ctx,
     x0 = x.getPixelForValue(d.nocu[0]), x1 = x.getPixelForValue(d.nocu[1]);
@@ -176,10 +176,10 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 })();
 </script>
       <dl>
-        <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Seem <strong>flat</strong> as of 13:00<div class="sub">Kula Ag's last hour of air through the RRFS sounding (thermal.py)</div></dd>
-        <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd><span class="num">About 6,500 ft</span><div class="sub">Kekoa camera, median of the last hour to 13:19. Stations: about 5,800 ft (11 stations, 13:00).</div></dd>
-        <dt><a href="details.html#t-ladder">Sun</a></dt><dd><span class="num">100%</span> of clear sky, lower Kula slope<div class="sub">Last hour, as of 13:00; average of Kula Ag 100%, Keokea 100%, Pulehu 100%</div></dd>
-        <dt><a href="details.html#stationmap">Shear line</a></dt><dd>Crossing Kula Highway near Omaopio<div class="sub">Fitted to the station map: flow from the north at MECO Olinda Rd, upslope at Waihou Springs 1 nearest the line</div><div class="sub">At the coast: Paia 102° at 27 mph</div></dd>
+        <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Seem <strong>flat</strong> as of 13:15<div class="sub">Kula Ag's last hour of air through the RRFS sounding (thermal.py)</div></dd>
+        <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd><span class="num">About 6,500 ft</span><div class="sub">Kekoa camera, median of the last hour to 13:29. Stations: about 5,700 ft (11 stations, 13:15).</div></dd>
+        <dt><a href="details.html#t-ladder">Sun</a></dt><dd><span class="num">99%</span> of clear sky, lower Kula slope<div class="sub">Last hour, as of 13:15; average of Kula Ag 100%, Keokea 96%, Pulehu 100%</div></dd>
+        <dt><a href="details.html#stationmap">Shear line</a></dt><dd>Crossing Kula Highway near Omaopio<div class="sub">Fitted to the station map: flow from the north at MECO Olinda Rd, upslope at Waihou Springs 1 nearest the line</div><div class="sub">At the coast: Paia 103° at 26 mph</div></dd>
         
         <dt><a href="details.html#stationmap">Upslope</a></dt><dd>On since about <span class="num">09:15</span><div class="sub">Drainage ended about 08:30</div></dd>
         <dt><a href="details.html#stationmap">Wind</a></dt><dd><span class="num">4 mph</span>, gusts to 12<div class="sub">Lower elevations, 10 stations, last hour</div><div class="alert">Gustier than usual</div></dd>
@@ -240,7 +240,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
   </div>
 
 </div>
-<!-- build problems: none -->
+<!-- build problems: log_forecast_latest: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; synoptic_but: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly' -->
 <script>
 /* Catch up with a new build within ~2 minutes (Sam, 2026-10-17: "the page
    does not seem to autoupdate"). stations.json's "made" is the build time;
@@ -248,7 +248,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
    browser's 10-minute cached copy is bypassed. The 15-minute refresh stays
    as a backstop. */
 (function () {
-  var built = "2026-12-06T13:22";
+  var built = "2026-12-06T13:37";
   function check() {
     fetch("stations.json?" + Date.now(), {cache: "no-store"})
       .then(function (r) { return r.json(); })
