@@ -530,5 +530,16 @@
 "ft_am": 5700.0,
 "but_am": null,
 "ft_am_blend": 5700.0
+},
+"2026-12-09": {
+"base": "Normal",
+"rule": null,
+"thermal": "Light",
+"made": "2026-12-08 09:37",
+"ft": 6000.0,
+"but": null,
+"rh_jump": -3,
+"ft_blend": null,
+"three_day": true
 }
 }
