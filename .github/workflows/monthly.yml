@@ -39,8 +39,16 @@ jobs:
 
       - run: pip install numpy pandas requests
 
+      # On failure the error's last lines become a public annotation on the run
+      # (Sam, 12-07: the 11-02 and 12-03 runs failed and the logs need a
+      # GitHub sign-in to read). %, CR and LF are escaped for the annotation.
       - name: Check the rules
-        run: python monthly.py
+        run: |
+          if python monthly.py > run.log 2>&1; then cat run.log; exit 0; fi
+          cat run.log
+          msg=$(tail -n 30 run.log | tr -d '\015' | sed -e 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}{print}')
+          echo "::error title=Monthly rule check failed::${msg}"
+          exit 1
         env:
           KULAMODEL: ${{ github.workspace }}/KulaModel
           KULA_HISTORY: ${{ github.workspace }}/history
