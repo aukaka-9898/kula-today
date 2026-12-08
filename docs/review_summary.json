@@ -1,9 +1,9 @@
 {
- "made": "2026-12-07 17:52",
+ "made": "2026-12-07 18:05",
  "flags": [
   "Summit-cloud alert so far: 0 of 9 alerted days had cloud come over; 0 intrusions came without an alert.",
   "Per-station forecast base: 72 days logged. On the later half, per-station corrections miss the derived base by 492 ft typically, the page's Kula Ag + 0 ft by 536 ft. Ready to decide whether to switch.",
-  "Accuracy: the thermal forecast ran 0.8 steps strong over 30 days (right on 8). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air warming (now +3 F) at +0/+1/+2 F on the rest before changing it.",
+  "Accuracy: the thermal forecast ran 0.8 steps strong over 30 days (right on 8). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
   "Derived vs camera: 30 days with camera readings; derived ran -140 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season.",
   "Seasonal accuracy, last 90 days: cloudbase within 500 ft on 24 of 41 days, typical miss 440 ft, bias +10; thermals right on 16 of 48, bias +0.7 steps. Suggest for the new season: the forecast-air warming, the blend's month normals, the derived correction and the rules' stated chances."
  ],
