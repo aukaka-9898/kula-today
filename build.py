@@ -2443,11 +2443,62 @@ FORECAST_MAX_AGE = timedelta(minutes=60)
 
 
 # The forecast thermal word, like Today's: thermal.py on Open-Meteo's
-# forecast air for Kula Ag, warmed 3 F (it runs cool), through the NAM/RRFS
-# sounding where its run reaches (~3.5 days) and GFS beyond. Tested 30 days
-# (9/14-10/13) against the measured-air word through NAM: same word 47%,
-# within one category every day, no lean; raw air leaned 0.7 category weak.
-FORECAST_AIR_WARM_F = 3.0
+# forecast air for Kula Ag, through the NAM/RRFS sounding where its run
+# reaches (~3.5 days) and GFS beyond. The air was warmed a fixed 3 F from
+# 10-13 (autumn: it ran ~4 F cool; 30 days 9/14-10/13 same word 47%, raw
+# leaned 0.7 category weak). By late November the cool bias was gone:
+# backtest 11-11..12-07 (27 days) -- forecast air minus measured +0.1 F;
+# +3 F right 10/27, bias +0.74 steps; +0 F right 17/27, +0.07 (12-07). Now
+# self-adjusting (Sam, 12-07: "1 and 2"): the median of measured minus
+# day-ahead forecast midday air (10-14 at Kula Ag) over the last 30 days,
+# worked out once a day (docs/air_bias.json); 0 with under 15 days. The old
+# notes say the bias flips warm in March-April; a 30-day median lags a
+# season change by a couple of weeks.
+FORECAST_AIR_WARM_F = 0.0
+AIR_BIAS_FILE = HERE / "docs" / "air_bias.json"
+AIR_BIAS_DAYS, AIR_BIAS_MIN, AIR_BIAS_CAP_F = 30, 15, 5.0
+
+
+def air_warm(now: datetime) -> float:
+    """Forecast-air correction, F (added to the forecast): last 30 days' median of measured
+    minus day-ahead forecast, Kula Ag 10:00-14:00. Cached for the day."""
+    try:
+        got = json.loads(AIR_BIAS_FILE.read_text(encoding="utf-8"))
+        if got.get("date") == f"{now:%Y-%m-%d}":
+            return float(got["warm_f"])
+    except (OSError, ValueError, KeyError):
+        pass
+    end = now.date() - timedelta(days=1)
+    start = end - timedelta(days=AIR_BIAS_DAYS - 1)
+    r = requests.get("https://previous-runs-api.open-meteo.com/v1/forecast", timeout=60, params={
+        "latitude": cv.KULA_AG_LAT, "longitude": cv.KULA_AG_LON, "hourly": "temperature_2m_previous_day1",
+        "timezone": "Pacific/Honolulu", "temperature_unit": "fahrenheit",
+        "start_date": f"{start}", "end_date": f"{end}"}).json()["hourly"]
+    f = pd.DataFrame({"t": pd.to_datetime(r["time"]), "v": r["temperature_2m_previous_day1"]}).dropna()
+    f = f[f.t.dt.hour.between(10, 14)]
+    fc = f.groupby(f.t.dt.date).v.mean()
+    rows = mesonet.get("/mesonet/db/measurements", location="hawaii", station_ids="0119", var_ids="Tair_1_Avg",
+                       start_date=f"{start}T00:00:00-10:00", end_date=f"{end + timedelta(days=1)}T00:00:00-10:00",
+                       row_mode="json", limit=200000)
+    m = pd.DataFrame([{"t": pd.Timestamp(x["timestamp"]).tz_convert(HST), "v": float(x["value"])}
+                      for x in rows if x.get("value") is not None])
+    m = m[m.t.dt.hour.between(10, 14)]
+    ob = m.groupby(m.t.dt.date).v.mean() * 9 / 5 + 32
+    diff = (ob - fc).dropna()
+    raw = round(float(diff.median()), 1) if len(diff) else None
+    warm = (round(float(np.clip(raw, -AIR_BIAS_CAP_F, AIR_BIAS_CAP_F)), 1)
+            if len(diff) >= AIR_BIAS_MIN and abs(raw) >= 0.5 else 0.0)        # under 0.5 F: leave the air alone
+    AIR_BIAS_FILE.write_text(json.dumps({"date": f"{now:%Y-%m-%d}", "warm_f": warm, "median_f": raw, "days": len(diff),
+                                         "from": f"{start}", "to": f"{end}",
+                                         "made": f"{now:%Y-%m-%d %H:%M}"}), encoding="utf-8")
+    return warm
+
+
+def air_note() -> str:
+    w = FORECAST_AIR_WARM_F
+    if abs(w) < 0.5:
+        return "uncorrected: it has matched Kula Ag's measured air over the last 30 days"
+    return (f"{w:+.1f} F, the last 30 days' gap between forecast and measured air at Kula Ag")
 
 
 def forecast_words(cap) -> dict:
@@ -2685,7 +2736,7 @@ def write_details(now: datetime, obs: pd.DataFrame) -> None:
             if len(f):
                 row = {"temp_f": round(float(f.temp_f.iloc[0]) + FORECAST_AIR_WARM_F, 1),
                        "dew_f": round(float(f.dewpoint_f.iloc[0]), 1),
-                       "from": f"Kula Ag forecast (Open-Meteo, air +{FORECAST_AIR_WARM_F:.0f} F)"}
+                       "from": f"Kula Ag forecast (Open-Meteo, air {FORECAST_AIR_WARM_F:+.1f} F)"}
         if w.date() == now.date() and w.hour in yest:
             row["yesterday_f"] = round(float(np.mean(yest[w.hour])), 1)
         out["surface"][key] = row
@@ -4206,7 +4257,7 @@ def review_summary(now: datetime) -> None:
         flags.append(f"Accuracy: the thermal forecast ran {abs(a['thermal_bias']):.1f} steps {way} over "
                      f"{a['thermal_n']} days (right on {a['thermal_right']}). Suggest: set apart the days "
                      "the sun forecast missed (no air setting fixes those), then backtest the forecast-air "
-                     f"warming (now +{FORECAST_AIR_WARM_F:.0f} F) at +0/+1/+2 F on the rest before changing it.")
+                     f"correction (now {FORECAST_AIR_WARM_F:+.1f} F, self-adjusting over 30 days) before changing it.")
     for rule, (hit, n) in sorted(a.get("rules", {}).items()):
         said = RULE_SAID.get(rule)
         if n >= ACC_MIN_RULE and said is not None and abs(hit / n - said) >= 0.2:
@@ -5597,6 +5648,8 @@ def day_review(obs, now, up, evening, rnet, word, model, fc_today, fc_pair, entr
 
 def build() -> str:
     now = datetime.now(HST)
+    global FORECAST_AIR_WARM_F
+    FORECAST_AIR_WARM_F = safely(air_warm, now) or 0.0
     obs = safely(observations, now)
     obs = obs if obs is not None else pd.DataFrame()
     cap = safely(sd.fetch, cap_model(now))
@@ -6167,7 +6220,7 @@ def build() -> str:
         mf = safely(maui_front, now)
         fo = safely(front_outlook, week, now, mf) or ""
         t_html = push_html + (f'<p class="summary"><strong>Outlook.</strong> {esc(fo)}</p>' if fo else "") + f"""<dl>
-        <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Probably {esc(strength_word(r['thermal']).lower())}<div class="sub">thermal.py on the forecast air (+3 F, it runs cool); within one category of the measured rating on every test day</div></dd>
+        <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Probably {esc(strength_word(r['thermal']).lower())}<div class="sub">thermal.py on the forecast air ({esc(air_note())}); within one category of the measured rating on every test day</div></dd>
         <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd>{esc(cb_head)}<div class="sub">{esc(cb_sub)}</div>{safely(recent_variance_html, tom) or ""}</dd>
         <dt>Sun</dt><dd><span class="num">{pct(r['sun'])}</span> of clear sky, 10:00–14:00 (GFS)<div class="sub">The model can't see the slope's own cumulus: when it says 90% or more, Kula has measured about 80%. Good flying days measure about 80%, overcast about 50%, socked in 20%.</div></dd>
         <dt>Shear line</dt><dd>{esc(line_t)}<div class="sub">Offshore wind {esc(wind_t)}</div>{line_alert}</dd>
