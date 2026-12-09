@@ -101,28 +101,28 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 <div class="wrap">
   <header>
     <div><a class="homebtn" href="/">&larr; Home</a><div class="tag">Kula soaring briefing</div><h1>Kula Today</h1></div>
-    <div class="date">Updated Wed 09 Dec 2026 · 13:07 HST</div>
+    <div class="date">Updated Wed 09 Dec 2026 · 13:22 HST</div>
   </header>
 
   <div>
     <!-- The FAA viewer shows its station list before it opens the camera; the latest frame covers that until it has (Sam, 2026-10-25). -->
-    <div class="cam"><iframe src="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" title="Red Hill webcam, live, looking south along the Kula slope" onload="setTimeout(function(){var c=document.getElementById('camcover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},700)}},3500)"></iframe><img id="camcover" src="https://images.wcams-static.faa.gov/webimages/931/9/13417-1796857546623.jpg" alt="" onerror="this.remove()"></div>
+    <div class="cam"><iframe src="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" title="Red Hill webcam, live, looking south along the Kula slope" onload="setTimeout(function(){var c=document.getElementById('camcover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},700)}},3500)"></iframe><img id="camcover" src="https://images.wcams-static.faa.gov/webimages/931/9/13417-1796858074115.jpg" alt="" onerror="this.remove()"></div>
     <div class="camcap">Red Hill webcam, live. FAA WeatherCam (Kekoa). <a href="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" target="_blank" rel="noopener">Open full size</a></div>
   </div>
 
   <div class="cols">
     <section class="panel today" aria-labelledby="t-today">
-      <div class="kind">Measured today · 13:07 HST</div>
+      <div class="kind">Measured today · 13:22 HST</div>
       <div class="head"><h2 id="t-today">Today</h2><span class="chip warn">Flat</span></div>
       <div class="alert" style="font-size:.95rem;margin:4px 0 6px">Wind Advisory until Thu 06:00 <a href="https://forecast.weather.gov/MapClick.php?lat=20.7579&lon=-156.3200" target="_blank" rel="noopener" style="font-weight:500">NWS details</a></div><div class="sub" style="display:flex;align-items:center;gap:6px;margin:2px 0 6px"><img src="https://api.weather.gov/icons/land/day/wind_few?size=small" width="34" height="34" alt="Sunny (11%)" title="NWS: Sunny (11%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"><span>NWS today: Sunny (11%)</span></div>
-      <p class="summary">Cloudbase is edging down. No trade air on the lower west slope.</p><div style="font-weight:600;font-size:.9rem;margin:10px 0 2px">Cloudbase so far</div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted,#6b6b66);margin:2px 0 4px">
+      <p class="summary">Cloudbase is edging down. The cloud tops out between about 6,600 and 6,900 ft, with sun above it. No trade air on the lower west slope.</p><div style="font-weight:600;font-size:.9rem;margin:10px 0 2px">Cloudbase so far</div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted,#6b6b66);margin:2px 0 4px">
 <span><span style="display:inline-block;width:16px;border-top:2px dashed #eb6834;vertical-align:middle"></span> Yesterday call</span><span><span style="display:inline-block;width:16px;border-top:2px dashed #8a5cd6;vertical-align:middle"></span> 10:00 line</span>
 <span><span style="display:inline-block;width:16px;height:2px;background:#2a78d6;vertical-align:middle"></span> Derived (stations)</span><span><span style="display:inline-block;width:16px;height:2px;background:#3f9d5a;vertical-align:middle"></span> Kekoa camera (1-hour median)</span><span><span style="display:inline-block;width:16px;border-top:2px dashed #3f9d5a;vertical-align:middle"></span> Cumulus seen, no camera height yet (stations)</span><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#3f9d5a;border:1.5px solid #fff;box-shadow:0 0 0 1px #3f9d5a;vertical-align:middle"></span> Latest frame</span></div>
 <div style="position:relative;width:100%;min-width:0;height:220px"><canvas id="livechart" role="img" aria-label="Derived cloudbase against the forecast through the day"></canvas></div>
 <div class="sub">Derived from the stations every 15 minutes during the upslope. Lines: the yesterday call&#x27;s number and the 10:00 derived base, each carried to the usual December midday peak and held level after it. Moister air aloft draws the yesterday line lower; a front lowers it and bends both down after noon. Drawn once, never redrawn.</div><details class="sub" style="margin-top:6px"><summary style="cursor:pointer">How is the derived base worked out?</summary><div style="margin-top:6px;padding:8px 10px;border-left:3px solid var(--rule,#ddd)"><p style="margin:0 0 6px">Rising air cools about 5.4 &deg;F for every 1,000 ft it climbs, while its dew point drops only about 1 &deg;F. Where the two meet, the moisture condenses: that&rsquo;s the cloudbase. So a station&rsquo;s temperature and dew point tell how high its air would have to rise to make cloud: about 230 ft for every degree between them, added to the station&rsquo;s own height. 70 &deg;F with a 60 &deg;F dew point at Kula Ag (3,162 ft) gives about 5,400 ft.</p><p style="margin:0 0 6px">The page does this for about a dozen slope stations every 15 minutes once the upslope has started, and shows the middle value.</p><p style="margin:0">It can differ from the camera because the stations measure the air at the ground. Late in the day, or under cloud shade, that layer cools and moistens and no longer matches the air the thermals carry up, so the derived base reads low. Wet ground after dew or rain does the same in the morning. Before the upslope starts, the stations sit in the night&rsquo;s drainage air, so nothing is shown. When the camera has a reading, it leads.</p></div></details>
 <script>
 (function () {
-  var d = {"derived": [[540, 4370.0], [555, 4370.0], [570, 4390.0], [585, 4450.0], [600, 4580.0], [615, 4630.0], [630, 4650.0], [645, 4650.0], [660, 4680.0], [675, 4690.0], [690, 5140.0], [705, 5070.0], [720, 5070.0], [735, 5240.0], [750, 5230.0], [765, 5140.0]], "forecast": [[540, 5380.0], [600, 5740.0], [660, 5840.0], [720, 5880.0], [780, 5880.0], [840, 5880.0], [900, 5880.0], [960, 5880.0]], "camera": [[610, 5590.0], [619, 5590.0], [628, 5540.0], [636, 5540.0], [645, 5220.0], [654, 5200.0], [663, 5170.0], [671, 5130.0], [680, 5170.0], [689, 5170.0], [698, 5200.0], [706, 5200.0], [715, 5310.0], [724, 5310.0], [733, 5310.0], [742, 5310.0], [750, 5120.0], [759, 5100.0], [767, 5100.0], [777, 5090.0], [786, 5100.0]], "camsub": [[575, 4450.0], [585, 4520.0], [600, 5110.0], [610, 5590.0]], "hidden": [], "proj": [[600, 4580.0], [660, 4680.0], [720, 4710.0], [780, 4710.0], [840, 4710.0], [900, 4710.0], [960, 4710.0]], "nocall": [], "up": [540, 768], "nocu": null, "latest": [[786, 5080.0]]}, pt = function (a) { return {x: a[0], y: a[1]}; };
+  var d = {"derived": [[540, 4370.0], [555, 4370.0], [570, 4390.0], [585, 4450.0], [600, 4580.0], [615, 4630.0], [630, 4650.0], [645, 4630.0], [660, 4680.0], [675, 4690.0], [690, 5140.0], [705, 5070.0], [720, 5070.0], [735, 5230.0], [750, 5230.0], [765, 5140.0]], "forecast": [[540, 5380.0], [600, 5740.0], [660, 5840.0], [720, 5880.0], [780, 5880.0], [840, 5880.0], [900, 5880.0], [960, 5880.0]], "camera": [[610, 5590.0], [619, 5590.0], [628, 5540.0], [636, 5540.0], [645, 5220.0], [654, 5200.0], [663, 5170.0], [671, 5130.0], [680, 5170.0], [689, 5170.0], [698, 5200.0], [706, 5200.0], [715, 5310.0], [724, 5310.0], [733, 5310.0], [742, 5310.0], [750, 5120.0], [759, 5100.0], [767, 5100.0], [777, 5100.0], [786, 5100.0], [794, 5100.0]], "camsub": [[575, 4450.0], [585, 4520.0], [600, 5110.0], [610, 5590.0]], "hidden": [], "proj": [[600, 4580.0], [660, 4680.0], [720, 4710.0], [780, 4710.0], [840, 4710.0], [900, 4710.0], [960, 4710.0]], "nocall": [], "up": [540, 774], "nocu": null, "latest": [[794, 5100.0]]}, pt = function (a) { return {x: a[0], y: a[1]}; };
   var dark = matchMedia('(prefers-color-scheme: dark)').matches, muted = '#898781', grid = dark ? '#2c2c2a' : '#e1e0d9';
   var nocu = { id: 'nocu', beforeDatasetsDraw: function (c) { if (!d.nocu) return; var x = c.scales.x, a = c.chartArea, g = c.ctx,
     x0 = x.getPixelForValue(d.nocu[0]), x1 = x.getPixelForValue(d.nocu[1]);
@@ -176,13 +176,13 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 })();
 </script>
       <dl>
-        <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Seem <strong>flat</strong> as of 12:30<div class="sub">Kula Ag's last hour of air through the RRFS sounding (thermal.py); no sun anywhere on the Kula side (best 32%)</div></dd>
-        <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd><span class="num">About 5,100 ft</span><div class="sub">Kekoa camera, median of the last hour to 13:06. Stations: about 5,100 ft (11 stations, 12:44).</div></dd>
-        <dt><a href="details.html#t-ladder">Sun</a></dt><dd>Unavailable</dd>
+        <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Seem <strong>flat</strong> as of 12:45<div class="sub">Kula Ag's last hour of air through the RRFS sounding (thermal.py)</div></dd>
+        <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd><span class="num">About 5,100 ft</span><div class="sub">Kekoa camera, median of the last hour to 13:14. Stations: about 5,200 ft (11 stations, 12:54).</div></dd>
+        <dt><a href="details.html#t-ladder">Sun</a></dt><dd><span class="num">85%</span> of clear sky, lower Kula slope<div class="sub">Last hour, as of 12:45; average of Kula Ag 100%, Keokea 59%, Pulehu 96%</div></dd>
         <dt><a href="details.html#stationmap">Shear line</a></dt><dd>Crossing Kula Highway near Omaopio<div class="sub">Fitted to the station map: flow from the north at Waihou Springs 1, upslope at Red Hill nearest the line</div><div class="sub">At the coast: Paia 073° at 29 mph</div></dd>
         
         <dt><a href="details.html#stationmap">Upslope</a></dt><dd>On since about <span class="num">09:00</span><div class="sub">Drainage ended about 08:45</div></dd>
-        <dt><a href="details.html#stationmap">Wind</a></dt><dd><span class="num">4 mph</span>, gusts to 13<div class="sub">Lower elevations, 10 stations, last hour</div></dd>
+        <dt><a href="details.html#stationmap">Wind</a></dt><dd><span class="num">4 mph</span>, gusts to 14<div class="sub">Lower elevations, 10 stations, last hour</div></dd>
       </dl>
     </section>
     <section class="panel tomorrow" aria-labelledby="t-tomorrow">
@@ -190,12 +190,12 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
       <div class="head"><h2 id="t-tomorrow">Tomorrow · Thu 10 Dec</h2><span class="chip fair">Light</span><img src="https://api.weather.gov/icons/land/day/wind_few?size=small" width="30" height="30" alt="Sunny (9%)" title="NWS: Sunny (9%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></div>
       <dl>
         <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Probably light<div class="sub">thermal.py on the forecast air (uncorrected: it has matched Kula Ag&#x27;s measured air over the last 30 days); within one category of the measured rating on every test day</div></dd>
-        <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd>About 5,600 ft<div class="sub">The past three days say about 5,600 ft. Normal for December is 4,500–5,600 ft.</div><div class="sub" style="margin-top:6px">Last 3 days the afternoon base ran about 300 ft below the yesterday call (+420, -510, -700).</div>
+        <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd>About 5,600 ft<div class="sub">The past three days say about 5,600 ft. Normal for December is 4,500–5,600 ft.</div><div class="sub" style="margin-top:6px">Last 3 days the afternoon base ran about 300 ft below the yesterday call (+420, -510, -710).</div>
 <div style="position:relative;width:100%;min-width:0;height:120px;margin-top:4px"><canvas id="recentvar" role="img" aria-label="Recent days: camera cloudbase minus the yesterday call"></canvas></div>
 <div class="sub">Camera cloudbase minus the yesterday call, by time of day: the average (bold) and each day. Above the line: the base came in higher than called.</div>
 <script>
 (function () {
-  var d = {"days": [{"label": "Wed 09", "points": [[724, -570.0], [733, -570.0], [742, -570.0], [750, -760.0], [759, -780.0], [767, -780.0], [777, -790.0], [786, -780.0]]}, {"label": "Tue 08", "points": [[744, 100.0], [752, -50.0], [761, -130.0], [770, -50.0], [779, -100.0], [787, -210.0], [795, -230.0], [804, -300.0], [813, -300.0], [822, -330.0], [830, -390.0], [839, -500.0], [847, -550.0], [856, -590.0], [865, -720.0], [874, -810.0], [883, -810.0], [891, -830.0], [900, -930.0], [908, -930.0], [917, -930.0], [926, -940.0], [935, -920.0], [944, -810.0]]}, {"label": "Mon 07", "points": [[750, 990.0], [759, 990.0], [776, 910.0], [793, 650.0], [802, 520.0], [811, 400.0], [819, 400.0], [827, 400.0], [836, 400.0], [845, 400.0], [854, 400.0], [862, 530.0], [871, 540.0], [888, 620.0], [897, 510.0], [906, 260.0], [914, 90.0], [923, 90.0], [932, 30.0], [940, 30.0], [949, 20.0], [957, 50.0]]}], "mean": [[750, 70.0], [765, 30.0], [780, -20.0], [795, 200.0], [810, 60.0], [825, 20.0], [840, -50.0], [855, -80.0], [870, -120.0], [885, -100.0], [900, -250.0], [915, -420.0], [930, -440.0]]}, dark = matchMedia('(prefers-color-scheme: dark)').matches, muted = '#898781', grid = dark ? '#2c2c2a' : '#e1e0d9';
+  var d = {"days": [{"label": "Wed 09", "points": [[724, -570.0], [733, -570.0], [742, -570.0], [750, -760.0], [759, -780.0], [767, -780.0], [777, -780.0], [786, -780.0], [794, -780.0]]}, {"label": "Tue 08", "points": [[744, 100.0], [752, -50.0], [761, -130.0], [770, -50.0], [779, -100.0], [787, -210.0], [795, -230.0], [804, -300.0], [813, -300.0], [822, -330.0], [830, -390.0], [839, -500.0], [847, -550.0], [856, -590.0], [865, -720.0], [874, -810.0], [883, -810.0], [891, -830.0], [900, -930.0], [908, -930.0], [917, -930.0], [926, -940.0], [935, -920.0], [944, -810.0]]}, {"label": "Mon 07", "points": [[750, 990.0], [759, 990.0], [776, 910.0], [793, 650.0], [802, 520.0], [811, 400.0], [819, 400.0], [827, 400.0], [836, 400.0], [845, 400.0], [854, 400.0], [862, 530.0], [871, 540.0], [888, 620.0], [897, 510.0], [906, 260.0], [914, 90.0], [923, 90.0], [932, 30.0], [940, 30.0], [949, 20.0], [957, 50.0]]}], "mean": [[750, 70.0], [765, 30.0], [780, -10.0], [795, 200.0], [810, 60.0], [825, 20.0], [840, -50.0], [855, -80.0], [870, -120.0], [885, -100.0], [900, -250.0], [915, -420.0], [930, -440.0]]}, dark = matchMedia('(prefers-color-scheme: dark)').matches, muted = '#898781', grid = dark ? '#2c2c2a' : '#e1e0d9';
   var hm = function (m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   var pt = function (a) { return {x: a[0], y: a[1]}; };
   var all = d.mean.map(function (a) { return Math.abs(a[1]); });
@@ -240,7 +240,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
   </div>
 
 </div>
-<!-- build problems: HCDP observations, using api.weather.gov: MesonetDown: Mesonet out this build: ReadTimeout: HTTPSConnectionPool(host='api.hcdp.ikewai.org', port=443): Read timed out. (read timeout=10); Mesonet sun: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); first_cumulus: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); sun_trend: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); summit_spill: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); details yesterday: MesonetDown; log_soil: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements) -->
+<!-- build problems: none -->
 <script>
 /* Catch up with a new build within ~2 minutes (Sam, 2026-10-17: "the page
    does not seem to autoupdate"). stations.json's "made" is the build time;
@@ -248,7 +248,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
    browser's 10-minute cached copy is bypassed. The 15-minute refresh stays
    as a backstop. */
 (function () {
-  var built = "2026-12-09T13:07";
+  var built = "2026-12-09T13:22";
   function check() {
     fetch("stations.json?" + Date.now(), {cache: "no-store"})
       .then(function (r) { return r.json(); })
