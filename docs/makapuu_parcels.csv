@@ -9077,3 +9077,6 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-08,16:38,Kaneohe runway,15:57,77.0,64.0,own,2950.0,-1.49,Flat,"Cloud base no higher than about 2,900 ft.",2860.0
 2026-12-08,16:38,Heeia,15:30,75.4,68.2,own,1650.0,-0.94,Flat,"Cloud base no higher than about 2,900 ft.",2860.0
 2026-12-08,16:38,Moku o Loe,16:30,76.3,,,,,,"Cloud base no higher than about 2,900 ft.",2860.0
+2026-12-08,16:53,Kaneohe runway,15:57,77.0,64.0,own,2950.0,-1.49,Flat,,
+2026-12-08,16:53,Heeia,16:30,75.4,67.2,own,1880.0,-0.87,Flat,,
+2026-12-08,16:53,Moku o Loe,16:48,76.1,,,,,,,
