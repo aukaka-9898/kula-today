@@ -9281,3 +9281,9 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-10,08:10,Nonokio,07:40,74.3,65.8,own,1920.0,-0.16,Flat,"Cloud base at or below about 2,400 ft. The crest is in clouds.",3140.0
 2026-12-10,08:10,Mokuhano,07:40,74.6,65.7,own,2020.0,-0.35,Flat,"Cloud base at or below about 2,400 ft. The crest is in clouds.",3140.0
 2026-12-10,08:10,Moku o Loe,08:06,75.2,,,,,,"Cloud base at or below about 2,400 ft. The crest is in clouds.",3140.0
+2026-12-10,08:23,Kaneohe runway,07:57,75.0,64.0,own,2500.0,-0.46,Flat,"Cloud base no higher than about 2,700–3,100 ft along the ridge. Konahuanui is clear, with cloud just above it.",3180.0
+2026-12-10,08:23,Heeia,07:30,73.3,68.0,own,1220.0,0.16,Flat,"Cloud base no higher than about 2,700–3,100 ft along the ridge. Konahuanui is clear, with cloud just above it.",3180.0
+2026-12-10,08:23,Maunawili,08:00,73.6,65.6,own,1830.0,0.22,Flat,"Cloud base no higher than about 2,700–3,100 ft along the ridge. Konahuanui is clear, with cloud just above it.",3180.0
+2026-12-10,08:23,Nonokio,07:50,74.2,65.8,own,1920.0,-0.14,Flat,"Cloud base no higher than about 2,700–3,100 ft along the ridge. Konahuanui is clear, with cloud just above it.",3180.0
+2026-12-10,08:23,Mokuhano,07:50,74.5,65.6,own,2030.0,-0.31,Flat,"Cloud base no higher than about 2,700–3,100 ft along the ridge. Konahuanui is clear, with cloud just above it.",3180.0
+2026-12-10,08:23,Moku o Loe,08:12,75.2,,,,,,"Cloud base no higher than about 2,700–3,100 ft along the ridge. Konahuanui is clear, with cloud just above it.",3180.0
