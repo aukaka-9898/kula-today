@@ -565,11 +565,11 @@
 "base": "Low",
 "rule": "B1",
 "thermal": "Flat",
-"made": "2026-12-10 12:22",
+"made": "2026-12-10 12:37",
 "ft": 5200.0,
 "but": "moist",
 "rh_jump": 33,
-"ft_blend": 4400.0,
+"ft_blend": 4500.0,
 "three_day": true
 }
 }
