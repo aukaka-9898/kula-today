@@ -562,13 +562,13 @@
 "ft_9": 4500.0
 },
 "2026-12-11": {
-"base": "Normal",
-"rule": null,
+"base": "Low",
+"rule": "B1",
 "thermal": "Flat",
-"made": "2026-12-10 11:37",
+"made": "2026-12-10 11:52",
 "ft": 5200.0,
-"but": null,
-"rh_jump": null,
+"but": "moist",
+"rh_jump": 33,
 "ft_blend": 4400.0,
 "three_day": true
 }
