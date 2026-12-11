@@ -1296,10 +1296,18 @@
 -740.0,
 -510.0,
 420.0
-]
+],
+"obs_source": "camera",
+"obs_mid_ft": 5020.0,
+"obs_max_ft": 6300.0,
+"obs_12_ft": 5190.0,
+"obs_15_ft": 4950.0,
+"obs_first_cu": "08:02",
+"obs_low_vs_season": false,
+"p9_hit": true
 },
 "2026-12-11": {
-"made": "2026-12-10 17:22",
+"made": "2026-12-10 17:37",
 "season_ft": 4500.0,
 "rrfs_run": "2026-12-10 18Z",
 "cap_base_ft": 8920.0,
