@@ -580,11 +580,11 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Flat",
-"made": "2026-12-11 11:55",
+"made": "2026-12-11 12:07",
 "ft": 5100.0,
 "but": null,
-"rh_jump": null,
-"ft_blend": 4700.0,
+"rh_jump": -2,
+"ft_blend": 4900.0,
 "three_day": true
 }
 }
