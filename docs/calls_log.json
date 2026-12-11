@@ -572,7 +572,7 @@
 "ft_blend": 4500.0,
 "three_day": true,
 "ft_am": 5200.0,
-"but_am": "moist",
-"ft_am_blend": 4700.0
+"but_am": null,
+"ft_am_blend": 4800.0
 }
 }
