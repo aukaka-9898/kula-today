@@ -101,93 +101,34 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 <div class="wrap">
   <header>
     <div><a class="homebtn" href="/">&larr; Home</a><div class="tag">Kula soaring briefing</div><h1>Kula Today</h1></div>
-    <div class="date">Updated Thu 10 Dec 2026 · 22:00 HST</div>
+    <div class="date">Updated Fri 11 Dec 2026 · 06:07 HST</div>
   </header>
 
   <div>
     <!-- The FAA viewer shows its station list before it opens the camera; the latest frame covers that until it has (Sam, 2026-10-25). -->
-    <div class="cam"><iframe src="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" title="Red Hill webcam, live, looking south along the Kula slope" onload="setTimeout(function(){var c=document.getElementById('camcover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},700)}},3500)"></iframe><img id="camcover" src="https://images.wcams-static.faa.gov/webimages/931/11/13417-1796975960256.jpg" alt="" onerror="this.remove()"></div>
+    <div class="cam"><iframe src="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" title="Red Hill webcam, live, looking south along the Kula slope" onload="setTimeout(function(){var c=document.getElementById('camcover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},700)}},3500)"></iframe><img id="camcover" src="https://images.wcams-static.faa.gov/webimages/931/11/13417-1797004857071.jpg" alt="" onerror="this.remove()"></div>
     <div class="camcap">Red Hill webcam, live. FAA WeatherCam (Kekoa). <a href="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" target="_blank" rel="noopener">Open full size</a></div>
   </div>
 
   <div class="cols">
     <section class="panel today" aria-labelledby="t-today">
-      <div class="kind">The day in review</div>
-      <div class="head"><h2 id="t-today">Today · Thu 10 Dec</h2><span class="chip fair">Light</span></div>
+      <div class="kind">Measured today · 06:07 HST</div>
+      <div class="head"><h2 id="t-today">Today</h2><span class="chip warn">Flat</span></div>
+      <div class="sub" style="display:flex;align-items:center;gap:6px;margin:2px 0 6px"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="34" height="34" alt="Sunny (5%)" title="NWS: Sunny (5%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"><span>NWS today: Sunny (5%)</span></div>
       
-      <p class="summary">A light day (forecast light). Thermals stayed flat all day. The upslope ran from about 08:45 to about 18:30. Yesterday evening, the page called it normal, about 5,600 ft, a hit. Midday the base averaged about 5,000 ft by the Kekoa camera, 600 ft lower than yesterday evening&#x27;s number; the morning update said about 5,600 ft, off by 600 ft; at 10:00, from the 09:00 base, about 4,500 ft, off by 500 ft. Most of the day the shear line was crossing Kula Highway near Omaopio; furthest north about 11:52, crossing Kula Highway near Kamehameha Schools; furthest south about 17:22, crossing Kula Highway at the middle Lower Kula Road junction. Data gaps: no readings all day from 3 stations (Kahikinui, Nakula, Upper Kahikinui); the Mesonet could not be reached on 47 of 53 updates.</p><div class="watch"><div class="kind">What the day did</div><ul><li>Base held flat at about 4,700 ft from 13:30 for about 2 hours.</li><li>Camera against derived: morning about 700 ft higher, midday about 400 ft higher, afternoon about 300 ft higher.</li></ul></div><div style="font-weight:600;font-size:.9rem;margin:10px 0 2px">Cloudbase</div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted,#6b6b66);margin:2px 0 4px">
-<span><span style="display:inline-block;width:16px;border-top:2px dashed #eb6834;vertical-align:middle"></span> Yesterday call</span><span><span style="display:inline-block;width:16px;border-top:2px dashed #8a5cd6;vertical-align:middle"></span> 10:00 line</span>
-<span><span style="display:inline-block;width:16px;height:2px;background:#2a78d6;vertical-align:middle"></span> Derived (stations)</span><span><span style="display:inline-block;width:16px;height:2px;background:#3f9d5a;vertical-align:middle"></span> Kekoa camera (1-hour median)</span><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid #898781;box-sizing:border-box;vertical-align:middle"></span> Camera, no call</span></div>
-<div style="position:relative;width:100%;min-width:0;height:220px"><canvas id="basechart" role="img" aria-label="Derived cloudbase against the forecast through the day"></canvas></div>
-<div class="sub">Derived from the stations every 15 minutes during the upslope. Lines: the yesterday call&#x27;s number and the 10:00 derived base, each carried to the usual December midday peak and held level after it. Moister air aloft draws the yesterday line lower; a front lowers it and bends both down after noon. Drawn once, never redrawn.</div><details class="sub" style="margin-top:6px"><summary style="cursor:pointer">How is the derived base worked out?</summary><div style="margin-top:6px;padding:8px 10px;border-left:3px solid var(--rule,#ddd)"><p style="margin:0 0 6px">Rising air cools about 5.4 &deg;F for every 1,000 ft it climbs, while its dew point drops only about 1 &deg;F. Where the two meet, the moisture condenses: that&rsquo;s the cloudbase. So a station&rsquo;s temperature and dew point tell how high its air would have to rise to make cloud: about 230 ft for every degree between them, added to the station&rsquo;s own height. 70 &deg;F with a 60 &deg;F dew point at Kula Ag (3,162 ft) gives about 5,400 ft.</p><p style="margin:0 0 6px">The page does this for about a dozen slope stations every 15 minutes once the upslope has started, and shows the middle value.</p><p style="margin:0">It can differ from the camera because the stations measure the air at the ground. Late in the day, or under cloud shade, that layer cools and moistens and no longer matches the air the thermals carry up, so the derived base reads low. Wet ground after dew or rain does the same in the morning. Before the upslope starts, the stations sit in the night&rsquo;s drainage air, so nothing is shown. When the camera has a reading, it leads.</p></div></details>
-<script>
-(function () {
-  var d = {"derived": [[540, 3640.0], [555, 3750.0], [570, 3830.0], [585, 3830.0], [600, 4060.0], [615, 4320.0], [630, 4460.0], [645, 4340.0], [660, 4330.0], [675, 4420.0], [690, 4580.0], [705, 4600.0], [720, 4680.0], [735, 4630.0], [750, 4650.0], [765, 4740.0], [780, 4530.0], [795, 4460.0], [810, 4680.0], [825, 4780.0], [840, 4690.0], [855, 4730.0], [870, 4650.0], [885, 4650.0], [900, 4610.0], [915, 4620.0], [930, 4630.0], [945, 4540.0], [960, 4420.0]], "forecast": [[540, 5180.0], [600, 5540.0], [660, 5640.0], [720, 5680.0], [780, 5680.0], [840, 5680.0], [900, 5680.0], [960, 5680.0]], "camera": [[551, 3980.0], [560, 4180.0], [578, 4610.0], [588, 4610.0], [596, 5020.0], [605, 5100.0], [614, 5190.0], [623, 5190.0], [631, 5190.0], [640, 5100.0], [648, 4760.0], [656, 4760.0], [665, 4760.0], [674, 4760.0], [682, 4950.0], [691, 5010.0], [699, 5100.0], [708, 5160.0], [725, 5190.0], [734, 5220.0], [742, 5220.0], [768, 4970.0], [776, 4920.0], [785, 4920.0], [794, 4970.0], [819, 4970.0], [828, 5060.0], [836, 5070.0], [845, 5060.0], [853, 5060.0], [862, 4970.0], [870, 4970.0], [879, 4950.0], [887, 4950.0], [897, 4950.0], [905, 5020.0], [914, 5020.0], [922, 5020.0], [931, 5020.0], [940, 5020.0], [948, 4820.0]], "camsub": [], "hidden": [], "proj": [[600, 4060.0], [660, 4160.0], [720, 4190.0], [780, 4190.0], [840, 4190.0], [900, 4190.0], [960, 4190.0]], "nocall": [542, 568, 716, 751, 759, 802, 811, 957], "up": [540, 960], "nocu": null, "latest": []}, pt = function (a) { return {x: a[0], y: a[1]}; };
-  var dark = matchMedia('(prefers-color-scheme: dark)').matches, muted = '#898781', grid = dark ? '#2c2c2a' : '#e1e0d9';
-  var nocu = { id: 'nocu', beforeDatasetsDraw: function (c) { if (!d.nocu) return; var x = c.scales.x, a = c.chartArea, g = c.ctx,
-    x0 = x.getPixelForValue(d.nocu[0]), x1 = x.getPixelForValue(d.nocu[1]);
-    g.save(); g.fillStyle = 'rgba(137,135,129,0.10)'; g.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
-    g.fillStyle = muted; g.font = '11px sans-serif'; g.textAlign = 'center';
-    g.fillText('No cumulus', (x0 + x1) / 2, a.top + (a.bottom - a.top) / 2); g.restore(); } };
-  var band = { id: 'band', beforeDatasetsDraw: function (c) { if (!d.up) return; var x = c.scales.x, a = c.chartArea, g = c.ctx;
-    g.save(); g.fillStyle = 'rgba(137,135,129,0.14)';
-    g.fillRect(x.getPixelForValue(d.up[0]), a.top, x.getPixelForValue(d.up[1]) - x.getPixelForValue(d.up[0]), a.bottom - a.top); g.restore(); } };
-  // Landmarks on the slope (Sam, 10-31): dashed lines across the chart.
-  var marks = { id: 'marks', beforeDatasetsDraw: function (c) { var y = c.scales.y, a = c.chartArea, g = c.ctx;
-    [[4600, 'Treeline'], [6200, 'Ferns']].forEach(function (m) {
-      if (m[0] < y.min || m[0] > y.max) return; var py = y.getPixelForValue(m[0]);
-      g.save(); g.strokeStyle = muted; g.lineWidth = 1; g.setLineDash([4, 4]);
-      g.beginPath(); g.moveTo(a.left, py); g.lineTo(a.right, py); g.stroke();
-      g.setLineDash([]); g.fillStyle = muted; g.font = '11px sans-serif'; g.textAlign = 'right';
-      g.fillText(m[1], a.right - 4, py - 4); g.restore(); }); } };
-  var hm = function (m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-  var ys = d.derived.map(function (a) { return a[1]; }).concat(d.forecast.map(function (a) { return a[1]; })).concat(d.camera.map(function (a) { return a[1]; })).concat(d.camsub.map(function (a) { return a[1]; })).concat(d.proj.map(function (a) { return a[1]; })).filter(function (v) { return v !== null; });
-  var xs = [540, 960];
-  var ymin = Math.min(3500, Math.floor(Math.min.apply(null, ys) / 500) * 500);
-  new Chart(document.getElementById('basechart'), {
-    type: 'line',
-    data: { datasets: [
-      { label: 'Derived', data: d.derived.map(pt), borderColor: '#2a78d6', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-      { label: 'Forecast', data: d.forecast.map(pt), borderColor: '#eb6834', borderWidth: 2, borderDash: [6, 4], pointRadius: 3, pointBackgroundColor: '#eb6834', tension: 0.3 },
-      { label: 'Forecast (sounding)', data: d.proj.map(pt), borderColor: '#8a5cd6', borderWidth: 2, borderDash: [3, 4], pointRadius: 0, tension: 0.3 },
-      { label: 'Kekoa camera', data: d.camera.map(pt), borderColor: '#3f9d5a', borderWidth: 2, pointRadius: 0, tension: 0.3 },
-      { label: 'Cumulus seen, no camera height yet', data: d.camsub.map(pt), borderColor: '#3f9d5a', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.3 },
-      { label: 'Latest frame', data: d.latest.map(pt), showLine: false, pointRadius: 5, pointHoverRadius: 6,
-         pointBackgroundColor: '#3f9d5a', pointBorderColor: dark ? '#1a1a19' : '#ffffff', pointBorderWidth: 2 },
-      { label: 'Camera hidden', data: d.hidden.map(function (m) { return {x: m, y: ymin}; }), showLine: false, clip: false,
-         pointRadius: 3, pointBackgroundColor: '#e0a100', borderColor: '#e0a100' },
-      { label: 'Camera, no call', data: d.nocall.map(function (m) { return {x: m, y: ymin}; }), showLine: false, clip: false,
-         pointRadius: 3, pointBorderWidth: 1.5, pointBackgroundColor: 'rgba(0,0,0,0)', borderColor: muted }
-    ] },
-    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'nearest', axis: 'x', intersect: false },
-      plugins: { legend: { display: false }, tooltip: { callbacks: {
-        title: function (i) { return hm(i[0].parsed.x); },
-        label: function (i) { return i.dataset.label === 'Camera hidden' ? 'Camera hidden: cloud or rain at the camera'
-          : i.dataset.label === 'Camera, no call' ? 'Camera: no call'
-          : i.dataset.label + ': ' + Math.round(i.parsed.y).toLocaleString() + ' ft'; } } } },
-      scales: {
-        x: { type: 'linear', min: xs[0], max: xs[1], ticks: { stepSize: 60, color: muted, callback: function (v) { return hm(v); } }, grid: { display: false } },
-        y: { min: ymin,
-              max: Math.max(7000, Math.ceil(Math.max.apply(null, ys) / 500) * 500),
-              ticks: { stepSize: 500, color: muted, callback: function (v) { return v.toLocaleString(); } }, grid: { color: grid } }
-      } },
-    plugins: [nocu, marks]
-  });
-})();
-</script>
       <dl>
-        <dt><a href="details.html#t-thermal">Thermals</a></dt><dd><strong>Light</strong> for the day, 10:00–14:00<div class="sub">Kula Ag's measured air through the RRFS sounding (thermal.py); forecast was Light</div></dd>
+        <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Probably <strong>flat</strong> (forecast)<div class="sub">thermal.py on the forecast air; measured rating just after 10:00</div></dd>
+        <dt><a href="details.html#t-thermal">Derived<br>Cloudbase</a></dt><dd>Not yet<div class="sub">Derived once the upslope sets in, usually about 09:15. Today's call is in the Forecast panel</div></dd>
+        <dt><a href="details.html#t-ladder">Sun</a></dt><dd><span class="num">58%</span> of clear sky forecast, 10:00–14:00 (GFS)<div class="sub">Measured from about 10:00; Kula is in Haleakala's shadow until about 08:45</div></dd>
+        <dt><a href="details.html#stationmap">Shear line</a></dt><dd>At Pukalani (forecast)<div class="sub">Offshore wind E (090°). Measured once the upslope sets in</div></dd>
         
-        
-        <dt><a href="details.html#stationmap">Shear line</a></dt><dd>Crossing Kula Highway near Omaopio<div class="sub">Most of the day, 34 updates. Furthest south about 17:22: Crossing Kula Highway at the middle Lower Kula Road junction</div></dd>
-        
-        <dt><a href="details.html#stationmap">Upslope</a></dt><dd><span class="num">08:45</span> to about <span class="num">18:30</span><div class="sub">Drainage from about 18:30</div></dd>
-        <dt><a href="details.html#stationmap">Wind</a></dt><dd><span class="num">3 mph</span>, gusts to 13<div class="sub">Lower elevations, during the upslope</div></dd>
+        <dt><a href="details.html#stationmap">Upslope</a></dt><dd>Not yet<div class="sub">Usually starts around 09:15</div></dd>
+        <dt><a href="details.html#stationmap">Wind</a></dt><dd><span class="num">4 mph</span>, gusts to 8<div class="sub">Lower elevations, 9 stations, last hour</div></dd>
       </dl>
     </section>
     <section class="panel tomorrow" aria-labelledby="t-tomorrow">
       <div class="kind">Forecast</div>
-      <div class="head"><h2 id="t-tomorrow">Tomorrow · Fri 11 Dec</h2><span class="chip warn">Flat</span><img src="https://api.weather.gov/icons/land/day/few?size=small" width="30" height="30" alt="Sunny (5%)" title="NWS: Sunny (5%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></div>
+      <div class="head"><h2 id="t-tomorrow">Today · Fri 11 Dec</h2><span class="chip warn">Flat</span><img src="https://api.weather.gov/icons/land/day/few?size=small" width="30" height="30" alt="Sunny (5%)" title="NWS: Sunny (5%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></div>
       <dl>
         <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Probably flat<div class="sub">thermal.py on the forecast air (uncorrected: it has matched Kula Ag&#x27;s measured air over the last 30 days); within one category of the measured rating on every test day</div></dd>
         <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd>About 5,200 ft<div class="sub">The past three days say about 5,200 ft. 80% chance of a low day: moist air aloft and a low forecast base.</div><div class="sub" style="margin-top:6px">Last 3 days the afternoon base ran about 600 ft below the yesterday call (-510, -740, -670).</div>
@@ -215,10 +156,10 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
   });
 })();
 </script></dd>
-        <dt>Sun</dt><dd><span class="num">71%</span> of clear sky, 10:00–14:00 (GFS)<div class="sub">The model can't see the slope's own cumulus: when it says 90% or more, Kula has measured about 80%. Good flying days measure about 80%, overcast about 50%, socked in 20%.</div></dd>
+        <dt>Sun</dt><dd><span class="num">58%</span> of clear sky, 10:00–14:00 (GFS)<div class="sub">The model can't see the slope's own cumulus: when it says 90% or more, Kula has measured about 80%. Good flying days measure about 80%, overcast about 50%, socked in 20%.</div></dd>
         <dt>Shear line</dt><dd>At Pukalani<div class="sub">Offshore wind E (090°)</div></dd>
       </dl>
-      <div class="sub">Forecast as of 22:00 HST</div><div class="sub">Forecast rules last checked November 2026: all holding.</div><div class="sub">Accuracy, last 30 days, the yesterday call against the day: cloudbase within 500 ft on 19 of 30 days (typical miss 410 ft); afternoon trend (rising, holding or falling, 12:00 to 15:00) right on 6 of 23; thermals right on 9 of 30, within one step on 27. Scored against the camera and stations.</div><p class="sub">A guide, not a promise: Kula makes its own weather, and no model sees it. The cloudbase number is the last three days at midday, camera first. It typically misses by about 500 ft. How well the thermal call holds up we don’t yet know: the only checks so far are the stations, not pilots. If you fly Kula, your report or flight log (altitude and time only) is what will tell us: <a href="mailto:flyhiwx@gmail.com">flyhiwx@gmail.com</a>.</p>
+      <div class="sub">Forecast as of 06:07 HST</div><div class="sub">Forecast rules last checked November 2026: all holding.</div><div class="sub">Accuracy, last 30 days, the yesterday call against the day: cloudbase within 500 ft on 18 of 30 days (typical miss 430 ft); afternoon trend (rising, holding or falling, 12:00 to 15:00) right on 6 of 24; thermals right on 9 of 30, within one step on 27. Scored against the camera and stations.</div><p class="sub">A guide, not a promise: Kula makes its own weather, and no model sees it. The cloudbase number is the last three days at midday, camera first. It typically misses by about 500 ft. How well the thermal call holds up we don’t yet know: the only checks so far are the stations, not pilots. If you fly Kula, your report or flight log (altitude and time only) is what will tell us: <a href="mailto:flyhiwx@gmail.com">flyhiwx@gmail.com</a>.</p>
     </section>
   </div>
 
@@ -226,7 +167,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
     <h2 id="t-week">The week</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>Day</th><th class="n">Sun</th><th>Base</th><th>Thermals</th><th>Shear line</th><th></th></tr></thead>
-      <tbody><tr><td>Fri 11</td><td class="n">71%</td><td>Low</td><td>Flat</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (5%)" title="NWS: Sunny (5%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Sat 12</td><td class="n">60%</td><td>Normal</td><td>Flat</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (1%)" title="NWS: Sunny (1%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Sun 13</td><td class="n">37%</td><td>Normal</td><td>Flat</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (6%)" title="NWS: Sunny (6%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Mon 14</td><td class="n">87%</td><td>Normal</td><td>Moderate</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (6%)" title="NWS: Sunny (6%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Tue 15</td><td class="n">103%</td><td>Normal</td><td>Moderate</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (8%)" title="NWS: Sunny (8%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Wed 16</td><td class="n">100%</td><td>Normal</td><td>Moderate</td><td>Makawao</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (5%)" title="NWS: Sunny (5%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Thu 17</td><td class="n">101%</td><td>Normal</td><td>Flat</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (10%)" title="NWS: Sunny (10%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr></tbody>
+      <tbody><tr><td>Fri 11</td><td class="n">58%</td><td>Low</td><td>Flat</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (5%)" title="NWS: Sunny (5%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Sat 12</td><td class="n">64%</td><td>Normal</td><td>Flat</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (1%)" title="NWS: Sunny (1%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Sun 13</td><td class="n">66%</td><td>Normal</td><td>Flat</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (6%)" title="NWS: Sunny (6%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Mon 14</td><td class="n">89%</td><td>Normal</td><td>Light</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (6%)" title="NWS: Sunny (6%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Tue 15</td><td class="n">73%</td><td>Normal</td><td>Moderate</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (8%)" title="NWS: Sunny (8%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Wed 16</td><td class="n">101%</td><td>Normal</td><td>Light</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (5%)" title="NWS: Sunny (5%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Thu 17</td><td class="n">96%</td><td>Normal</td><td>Flat</td><td>Pukalani</td><td class="wx"><img src="https://api.weather.gov/icons/land/day/few?size=small" width="40" height="40" alt="Sunny (10%)" title="NWS: Sunny (10%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></td></tr><tr><td>Fri 18</td><td class="n">95%</td><td>Normal</td><td>--</td><td>Pukalani</td><td class="wx"></td></tr></tbody>
     </table></div>
     <p>Sun is the GFS forecast for 10:00–14:00. The model can't see the slope's own cumulus, so its high numbers run about 10 points above what Kula measures.</p>
   </section>
@@ -240,7 +181,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
   </div>
 
 </div>
-<!-- build problems: HCDP observations, using api.weather.gov: MesonetDown: Mesonet out this build: ReadTimeout: HTTPSConnectionPool(host='api.hcdp.ikewai.org', port=443): Read timed out. (read timeout=10); net_radiation: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); Mesonet sun: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); first_cumulus: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); window_sun: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); sun_trend: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); sky_now: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); summit_spill: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); details yesterday: MesonetDown; decay_time: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); synoptic_but: ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30) -->
+<!-- build problems: air_warm: MesonetDown: Mesonet out this build: ReadTimeout: HTTPSConnectionPool(host='api.hcdp.ikewai.org', port=443): Read timed out. (read timeout=10); HCDP observations, using api.weather.gov: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); Mesonet sun: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); overnight_line: MesonetDown: Mesonet out this build (ReadTimeout on /mesonet/db/measurements); details yesterday: MesonetDown -->
 <script>
 /* Catch up with a new build within ~2 minutes (Sam, 2026-10-17: "the page
    does not seem to autoupdate"). stations.json's "made" is the build time;
@@ -248,7 +189,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
    browser's 10-minute cached copy is bypassed. The 15-minute refresh stays
    as a backstop. */
 (function () {
-  var built = "2026-12-10T22:00";
+  var built = "2026-12-11T06:07";
   function check() {
     fetch("stations.json?" + Date.now(), {cache: "no-store"})
       .then(function (r) { return r.json(); })

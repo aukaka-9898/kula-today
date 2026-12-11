@@ -1,5 +1,5 @@
 {
- "made": "2026-12-10 22:00",
+ "made": "2026-12-11 06:07",
  "flags": [
   "Summit-cloud alert so far: 0 of 9 alerted days had cloud come over; 0 intrusions came without an alert.",
   "Per-station forecast base: 75 days logged. On the later half, per-station corrections miss the derived base by 441 ft typically, the page's Kula Ag + 0 ft by 523 ft. Ready to decide whether to switch.",
@@ -7,12 +7,12 @@
   "Derived vs camera: 30 days with camera readings; derived ran -190 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
  "stats": {
-  "base_days": 30,
-  "base_mean": 55,
-  "base_raw_mean": 55,
-  "base_sd": 673,
+  "base_days": 29,
+  "base_mean": 42,
+  "base_raw_mean": 42,
+  "base_sd": 680,
   "base_morning": -3,
-  "base_afternoon": 127,
+  "base_afternoon": 98,
   "alert_days": 9,
   "alert_hits": 0,
   "intrusions_missed": 0,
@@ -22,9 +22,9 @@
   "station_days": 75,
   "accuracy": {
    "base_n": 30,
-   "base_within": 19,
-   "base_typical": 410.0,
-   "base_bias": -80.0,
+   "base_within": 18,
+   "base_typical": 430.0,
+   "base_bias": -50.0,
    "thermal_n": 30,
    "thermal_right": 9,
    "thermal_within_one": 27,
