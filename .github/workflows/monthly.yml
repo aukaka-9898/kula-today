@@ -2,11 +2,13 @@ name: Monthly rule check
 
 # The rolling 1,000-day check of the page's history rules (monthly.py):
 # adds last month to history/, rescoring every rule, and may switch one off
-# in docs/rules_status.json -- never on. 02:17 HST on the 2nd, so the month's
-# last Mesonet readings are in.
+# in docs/rules_status.json -- never on. 02:17 HST on the 5th (was the 2nd:
+# the scheduled runs of 11-02 and 12-03 failed while manual runs on the 8th
+# and 12th worked -- the month's last data likely not complete in an archive
+# yet; Sam, 12-12: "move it to the 5th").
 on:
   schedule:
-    - cron: "17 12 2 * *"
+    - cron: "17 12 5 * *"
   workflow_dispatch:
 
 permissions:
