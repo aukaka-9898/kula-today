@@ -137,7 +137,16 @@ def grid_hours(url: str = None) -> dict:
     kmh = lambda v: v * 0.621371
     d, s, g, sky = (_intervals(p["windDirection"], float), _intervals(p["windSpeed"], kmh),
                     _intervals(p["windGust"], kmh), _intervals(p["skyCover"], float))
-    return {t: {"dir": d.get(t), "mph": s.get(t), "gust": g.get(t), "sky": sky.get(t)} for t in sorted(s)}
+    out = {t: {"dir": d.get(t), "mph": s.get(t), "gust": g.get(t), "sky": sky.get(t)} for t in sorted(s)}
+    # A hole in the NWS grid comes through as direction 0 and speed 0 (12-14
+    # 00-06Z: 0 deg / 0 km/h / gust 7 between 30 and 39 km/h ENE) and read as
+    # a calm northerly, "Light: run-off launch only" (Sam, 12-12: "makapuu
+    # forecast for tomorrow seems very odd"). Exactly 0 deg and 0 mph is taken
+    # as missing; those hours show "-" and the day is rated without them.
+    for t, w in out.items():
+        if w["dir"] == 0 and w["mph"] == 0:
+            out[t] = {"dir": None, "mph": None, "gust": None, "sky": w["sky"]}
+    return out
 
 
 # Bellows also reaches NOAA's HADS (its GOES relay) directly, and HADS kept
@@ -540,13 +549,17 @@ def day_line(rows: list) -> tuple[str, str]:
     fly = [t.hour for t, w in rows if w == "Flyable"]
     cau = [t.hour for t, w in rows if w == "Caution"]
     light = [t.hour for t, w in rows if w == "Light"]
+    unk = [t.hour for t, w in rows if w == "Unknown"]
+    gap = f" No forecast {spans(unk)} (gap in the NWS grid)." if unk else ""
     if fly:
-        return "Flyable", f"Flyable {spans(fly)}" + (f"; caution {spans(cau)}" if cau else "") + "."
+        return "Flyable", f"Flyable {spans(fly)}" + (f"; caution {spans(cau)}" if cau else "") + "." + gap
     if cau:
-        return "Caution", f"Caution {spans(cau)}." + (f" Light {spans(light)}." if light else "")
+        return "Caution", f"Caution {spans(cau)}." + (f" Light {spans(light)}." if light else "") + gap
     if light:
-        return "Light", f"Light {spans(light)}: run-off launch only."
-    return "Not flyable", "Not flyable in daylight."
+        return "Light", f"Light {spans(light)}: run-off launch only." + gap
+    if unk and len(unk) == len(rows):
+        return "Unknown", "No wind forecast (gap in the NWS grid)."
+    return "Not flyable", ("Not flyable in the forecast hours." + gap if unk else "Not flyable in daylight.")
 
 
 # Front outlook (Sam, 11-24: "With frontal conditions, I wonder if 'tomorrow'
