@@ -9625,3 +9625,6 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-11,17:38,Kaneohe runway,16:57,73.9,66.9,own,1600.0,0.05,Flat,,
 2026-12-11,17:38,Heeia,16:30,74.3,70.1,own,960.0,-0.44,Flat,,
 2026-12-11,17:38,Moku o Loe,17:30,74.8,,,,,,,
+2026-12-11,17:54,Kaneohe runway,16:57,73.9,66.9,own,1600.0,0.05,Flat,,
+2026-12-11,17:54,Heeia,17:30,74.1,69.8,own,980.0,-0.3,Flat,,
+2026-12-11,17:54,Moku o Loe,17:48,75.2,,,,,,,
