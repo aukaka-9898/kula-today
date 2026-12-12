@@ -9695,3 +9695,6 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-12,10:41,Kaneohe runway,10:15,75.9,66.0,own,2260.0,-1.02,Flat,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2620.0
 2026-12-12,10:41,Heeia,10:30,75.8,71.1,own,1070.0,-1.41,Flat,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2620.0
 2026-12-12,10:41,Moku o Loe,10:36,75.7,,,,,,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2620.0
+2026-12-12,10:53,Kaneohe runway,10:15,75.9,66.0,own,2260.0,-1.02,Flat,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2580.0
+2026-12-12,10:53,Heeia,10:30,75.8,71.1,own,1070.0,-1.41,Flat,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2580.0
+2026-12-12,10:53,Moku o Loe,10:48,76.1,,,,,,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2580.0
