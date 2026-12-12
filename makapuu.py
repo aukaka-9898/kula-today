@@ -1525,7 +1525,7 @@ def write(now: datetime) -> None:
     aloft = ""
     if ta:
         aloft = ((f' Downrange base low (under launch)' if ta["base_ft"] < BASE_FLOOR_FT else
-                  f' Downrange base about {ta["base_ft"]:,} ft') if ta["base_ft"] is not None else " ") +                 f', thermals {ta["word"].lower()}, inversion {inv_text(ta["inv"])[0].lower() + inv_text(ta["inv"])[1:]} (RRFS).'
+                  f' Downrange base about {ta["base_ft"]:,} ft (Open-Meteo surface air)') if ta["base_ft"] is not None else " ") +                 f', thermals {ta["word"].lower()}, inversion {inv_text(ta["inv"])[0].lower() + inv_text(ta["inv"])[1:]} (RRFS).'
     if trows and now.hour < 18:
         _try(log_call, now, tom, trows, tword, ta["base_ft"] if ta else None, problems=problems)
     tnote = thermal_day(tword, ta["word"] if ta else None)
@@ -2032,7 +2032,7 @@ tr.wk td {{ border-bottom: 0; padding-bottom: 2px; }} tr.wkh td {{ white-space: 
   </section>
   <a class="detailslink" href="details.html">Details: thermal profile and station map &rarr;</a>
   <div class="notes">
-    <p><strong>Where the numbers come from.</strong> Wind: Bellows (BELH1) via api.weather.gov, or the NWS forecast grid for the hour when Bellows is not reporting. Cloudbase at launch: HECO Mokuhano at Makapuʻu Point (HECO Nonokio as backup) temperature and dew point via api.weather.gov. Cloudbase at Kāneʻohe: the Kāneʻohe Bay camera's view of the Koʻolau, and the Kaneohe (PHNG) ceilometer's lowest cloud layer via aviationweather.gov. Thermals, inversion and the forecast downrange base: RRFS forecast soundings at Kaneohe (BUFKIT, Penn State). Limits: the Makapuʻu site table.</p>
+    <p><strong>Where the numbers come from.</strong> Wind: Bellows (BELH1) via api.weather.gov, or the NWS forecast grid for the hour when Bellows is not reporting. Cloudbase at launch: HECO Mokuhano at Makapuʻu Point (HECO Nonokio as backup) temperature and dew point via api.weather.gov. Cloudbase at Kāneʻohe: the Kāneʻohe Bay camera's view of the Koʻolau, and the Kaneohe (PHNG) ceilometer's lowest cloud layer via aviationweather.gov. Thermals and inversion: RRFS forecast soundings at Kaneohe (BUFKIT, Penn State), with Open-Meteo's surface air at Kaneohe as the parcel. Forecast downrange base: Open-Meteo's surface air at Kaneohe (its temperature and dew point). Limits: the Makapuʻu site table.</p>
     <p><strong>Notice.</strong> Information only, provided as is, with no guarantee of accuracy or availability. This is not an official forecast. Every pilot is responsible for their own decision to fly.</p>
   </div>
 </div>

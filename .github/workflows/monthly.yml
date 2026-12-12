@@ -21,19 +21,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
 
       - name: Check out the forecast code (private)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: aukaka-9898/KulaModel
           token: ${{ secrets.KULAMODEL_TOKEN }}
           path: KulaModel
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 

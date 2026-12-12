@@ -165,7 +165,7 @@ def _summit_spillover(c):
 
 
 PATTERNS = [
-    {"id": "P1", "name": "Summit cloud pushed over", "active": True, "where": "forecast",
+    {"id": "P1", "name": "Summit cloud pushed over", "active": False, "where": "forecast",   # retired 12-12 (Sam): 0 of 9
      "origin": "2026-10-15 (Sam): backside cloud over the summit ridge shaded Kula from 15:00",
      "fn": None},  # drawn by build.summit_push on the Forecast panel; listed here so it has an ID
     {"id": "P2", "name": "Late start", "active": True, "where": "today",

@@ -3571,14 +3571,13 @@ def save_morning_forecast(now: datetime) -> None:
         return
     part = cv.slope_parcel()
     part = part[(part.day == now.date()) & part.hour.between(9, 16)]
-    rrfs = safely(sd.fetch, "RRFS")
     MORNING_BASE_FILE.write_text(json.dumps({
         "date": f"{now:%Y-%m-%d}", "made": f"{now:%H:%M}", "hours": hours,
         "temp": {int(r.hour): float(r.temp_f) for r in part.itertuples()},
         "dew": {int(r.hour): float(r.dewpoint_f) for r in part.itertuples()},
         "sun": None if (fs := safely(cv.sun_forecast)) is None or now.date() not in fs.index
                else float(fs.loc[now.date()]),
-        "summit_push": safely(summit_push, rrfs, now.date()) if rrfs else None,
+        "summit_push": None,                       # P1 retired 12-12
         "stations": safely(station_forecast_lcl, now.date()),
         "inv": safely(morning_inversions, now)}), encoding="utf-8")
 
@@ -4199,9 +4198,7 @@ def review_summary(now: datetime) -> None:
         hits = int((al.intrusion == True).sum())  # noqa: E712
         missed = int(((dd.intrusion == True) & dd.summit_alert.isna()).sum())  # noqa: E712
         stats.update(alert_days=len(al), alert_hits=hits, intrusions_missed=missed)
-        if len(al) >= 5:
-            flags.append(f"Summit-cloud alert so far: {hits} of {len(al)} alerted days had cloud come over; "
-                         f"{missed} intrusions came without an alert.")
+        # (The summit-cloud alert's flag went with the alert, 12-12: 0 of 9.)
         rec = dd.tail(7)
         if rec.line_updates.sum() > 0:
             share = float(rec.line_updates_with_dropped.sum() / rec.line_updates.sum())
@@ -6164,20 +6161,11 @@ def build() -> str:
         prev = tom - timedelta(days=1)
         said_t = safely(forecast_summary, r, hours.get(tom), hours.get(prev), inv_t,
                         "today" if prev == now.date() else "yesterday")
-        rrfs = safely(sd.fetch, "RRFS")
-        push = safely(summit_push, rrfs, tom) if rrfs else None
-        if rrfs:
-            safely(log_alert, tom, push, now)
-        # Sam, 2026-10-18: say only that a push-over is possible during the day,
-        # and flag the morning look -- cloud on the summit ridge in the morning is
-        # the sign; later Kula's own cumulus hide the summit. The model's hour
-        # (push) is still logged for scoring.
-        push_html = ('<div class="alert">Possible summit cloud push-over during the day: the model has '
-                     'moist trade air pushed over the summit ridge on an easterly. If it comes, Kula can '
-                     'lose its sun, thermals weaken and the day ends early; the moist air mixed in also '
-                     'holds the base lower. <b>Check the summit ridge in the morning</b> (Red Hill camera): '
-                     'clouds there are the sign. <span class="pid">P1 · Summit cloud pushed over</span></div>'
-                     if push else "")
+        # The summit-cloud push-over alert (P1) is retired (Sam, 12-12: "ditch the
+        # summit-cloud alert"): 9 alerts 10-18..12-12, cloud came over on none,
+        # no intrusion came without one. summit_push() and log_alert() are kept
+        # in the file, uncalled.
+        push_html = ""
         # The hourly forecast chart is gone (Sam, 2026-10-17): over 32 days its
         # afternoon shape was right less often than "always flat", and its
         # level lost to the season average. The base is a category instead.
