@@ -1,8 +1,8 @@
 {
- "month": "2026-10",
- "made": "2026-11-08 01:19",
+ "month": "2026-11",
+ "made": "2026-12-12 20:18",
  "events": [
-  "1 change(s) proposed -- see the monthly report."
+  "Shape of the day: the flow-class shape beat the month's shape by 40 ft this month -- see the monthly report."
  ],
  "active": [
   "B1",
@@ -16,171 +16,171 @@
   "B1": {
    "fired": 68,
    "share": 0.068,
-   "right": 0.81,
+   "right": 0.82,
    "base_rate": 0.2,
    "thirds": [
     {
-     "from": "2024-02",
-     "fired": 5,
+     "from": "2024-03",
+     "fired": 4,
      "right": 1.0,
-     "base_rate": 0.15315315315315314
+     "base_rate": 0.15015015015015015
     },
     {
-     "from": "2025-01",
-     "fired": 6,
-     "right": 0.6666666666666666,
-     "base_rate": 0.1144578313253012
+     "from": "2025-02",
+     "fired": 8,
+     "right": 0.875,
+     "base_rate": 0.12650602409638553
     },
     {
-     "from": "2025-12",
-     "fired": 57,
-     "right": 0.8070175438596491,
-     "base_rate": 0.33433734939759036
+     "from": "2026-01",
+     "fired": 56,
+     "right": 0.8035714285714286,
+     "base_rate": 0.32228915662650603
     }
    ]
   },
   "B2": {
-   "fired": 58,
-   "share": 0.058,
-   "right": 0.66,
-   "base_rate": 0.21,
+   "fired": 57,
+   "share": 0.057,
+   "right": 0.68,
+   "base_rate": 0.2,
    "thirds": [
     {
-     "from": "2024-02",
-     "fired": 25,
-     "right": 0.6,
-     "base_rate": 0.26426426426426425
+     "from": "2024-03",
+     "fired": 23,
+     "right": 0.6521739130434783,
+     "base_rate": 0.24624624624624625
     },
     {
-     "from": "2025-01",
-     "fired": 25,
-     "right": 0.68,
-     "base_rate": 0.2710843373493976
+     "from": "2025-02",
+     "fired": 27,
+     "right": 0.6666666666666666,
+     "base_rate": 0.2680722891566265
     },
     {
-     "from": "2025-12",
-     "fired": 8,
-     "right": 0.75,
-     "base_rate": 0.09337349397590361
+     "from": "2026-01",
+     "fired": 7,
+     "right": 0.8571428571428571,
+     "base_rate": 0.08734939759036145
     }
    ]
   },
   "B3": {
-   "fired": 161,
-   "share": 0.161,
-   "right": 0.53,
-   "base_rate": 0.21,
+   "fired": 155,
+   "share": 0.155,
+   "right": 0.54,
+   "base_rate": 0.2,
    "thirds": [
     {
-     "from": "2024-02",
-     "fired": 59,
-     "right": 0.5423728813559322,
-     "base_rate": 0.26426426426426425
+     "from": "2024-03",
+     "fired": 57,
+     "right": 0.5263157894736842,
+     "base_rate": 0.24624624624624625
     },
     {
-     "from": "2025-01",
-     "fired": 93,
-     "right": 0.5268817204301075,
-     "base_rate": 0.2710843373493976
+     "from": "2025-02",
+     "fired": 88,
+     "right": 0.5454545454545454,
+     "base_rate": 0.2680722891566265
     },
     {
-     "from": "2025-12",
-     "fired": 9,
-     "right": 0.5555555555555556,
-     "base_rate": 0.09337349397590361
+     "from": "2026-01",
+     "fired": 10,
+     "right": 0.6,
+     "base_rate": 0.08734939759036145
     }
    ]
   },
   "B4": {
-   "fired": 113,
-   "share": 0.113,
-   "right": 0.44,
-   "base_rate": 0.21,
+   "fired": 109,
+   "share": 0.109,
+   "right": 0.42,
+   "base_rate": 0.2,
    "thirds": [
     {
-     "from": "2024-02",
-     "fired": 59,
-     "right": 0.4067796610169492,
-     "base_rate": 0.26426426426426425
+     "from": "2024-03",
+     "fired": 53,
+     "right": 0.37735849056603776,
+     "base_rate": 0.24624624624624625
     },
     {
-     "from": "2025-01",
+     "from": "2025-02",
      "fired": 37,
      "right": 0.4864864864864865,
-     "base_rate": 0.2710843373493976
+     "base_rate": 0.2680722891566265
     },
     {
-     "from": "2025-12",
-     "fired": 17,
-     "right": 0.47058823529411764,
-     "base_rate": 0.09337349397590361
+     "from": "2026-01",
+     "fired": 19,
+     "right": 0.42105263157894735,
+     "base_rate": 0.08734939759036145
     }
    ]
   },
   "P8": {
    "fired": 85,
    "share": 0.085,
-   "right": 0.46,
+   "right": 0.45,
    "base_rate": 0.2,
    "thirds": [
     {
-     "from": "2024-02",
-     "fired": 30,
-     "right": 0.4666666666666667,
-     "base_rate": 0.15315315315315314
+     "from": "2024-03",
+     "fired": 31,
+     "right": 0.41935483870967744,
+     "base_rate": 0.15015015015015015
     },
     {
-     "from": "2025-01",
-     "fired": 20,
-     "right": 0.3,
-     "base_rate": 0.1144578313253012
+     "from": "2025-02",
+     "fired": 18,
+     "right": 0.2777777777777778,
+     "base_rate": 0.12650602409638553
     },
     {
-     "from": "2025-12",
-     "fired": 35,
-     "right": 0.5428571428571428,
-     "base_rate": 0.33433734939759036
+     "from": "2026-01",
+     "fired": 36,
+     "right": 0.5555555555555556,
+     "base_rate": 0.32228915662650603
     }
    ]
   },
   "P6": {
    "fired": 93,
    "share": 0.093,
-   "right": 0.85,
-   "base_rate": 0.37,
+   "right": 0.86,
+   "base_rate": 0.38,
    "thirds": [
     {
-     "from": "2024-02",
+     "from": "2024-03",
      "fired": 39,
-     "right": 0.7948717948717948,
-     "base_rate": 0.37537537537537535
+     "right": 0.8205128205128205,
+     "base_rate": 0.40540540540540543
     },
     {
-     "from": "2025-01",
-     "fired": 34,
-     "right": 0.8823529411764706,
-     "base_rate": 0.3825301204819277
+     "from": "2025-02",
+     "fired": 38,
+     "right": 0.868421052631579,
+     "base_rate": 0.39156626506024095
     },
     {
-     "from": "2025-12",
-     "fired": 20,
-     "right": 0.9,
-     "base_rate": 0.3614457831325301
+     "from": "2026-01",
+     "fired": 16,
+     "right": 0.9375,
+     "base_rate": 0.33433734939759036
     }
    ]
   }
  },
  "live": {
   "B1": {
-   "calls": 1,
-   "right": 1
+   "calls": 3,
+   "right": 3
   },
   "B2": {
    "calls": 1,
-   "right": 1
+   "right": 0
   },
   "B3": {
-   "calls": 0,
+   "calls": 1,
    "right": 0
   },
   "B4": {
@@ -188,67 +188,425 @@
    "right": 0
   },
   "P6": {
-   "calls": 2,
-   "right": 1
+   "calls": 3,
+   "right": 3
   },
   "thermal": {
-   "days": 9,
-   "same": 2,
-   "off_by_2plus": 1
+   "days": 30,
+   "same": 7,
+   "off_by_2plus": 2
   }
  },
  "base_vs_aloft": {
   "from": "2026-10-23",
-  "to": "2026-10-31",
-  "hours": 43,
-  "days": 7,
+  "to": "2026-11-30",
+  "hours": 217,
+  "days": 37,
   "cells": [
    {
     "aloft": "Dry aloft (under 60%)",
     "flow": "Light / variable",
+    "hours": 8,
+    "days": 2,
+    "gap": 130.0,
+    "swing": 2.6
+   },
+   {
+    "aloft": "Dry aloft (under 60%)",
+    "flow": "Non-trade",
     "hours": 6,
-    "days": 1,
-    "gap": 490.0,
-    "swing": 0.9
+    "days": 3,
+    "gap": -630.0,
+    "swing": null
    },
    {
     "aloft": "Dry aloft (under 60%)",
     "flow": "Trades",
-    "hours": 4,
-    "days": 1,
-    "gap": 770.0,
-    "swing": null
+    "hours": 124,
+    "days": 24,
+    "gap": 220.0,
+    "swing": 1.9
    },
    {
     "aloft": "Moist (60-90%)",
     "flow": "Non-trade",
-    "hours": 2,
-    "days": 1,
-    "gap": 260.0,
-    "swing": null
+    "hours": 7,
+    "days": 2,
+    "gap": 110.0,
+    "swing": 0.7
    },
    {
     "aloft": "Moist (60-90%)",
     "flow": "Trades",
-    "hours": 4,
-    "days": 1,
-    "gap": 80.0,
-    "swing": null
+    "hours": 27,
+    "days": 8,
+    "gap": 310.0,
+    "swing": 1.7
    },
    {
     "aloft": "Saturated (over 90%)",
     "flow": "Trades",
-    "hours": 27,
-    "days": 5,
-    "gap": 10.0,
-    "swing": 2.9
+    "hours": 45,
+    "days": 9,
+    "gap": 150.0,
+    "swing": 2.7
    }
   ],
   "r_gap": {
-   "combo": 0.43,
-   "rh": -0.42,
-   "sun": 0.34
+   "combo": -0.03,
+   "rh": 0.02,
+   "sun": 0.08
   },
-  "r_hours": 40
+  "r_hours": 214
+ },
+ "shape_by_flow": {
+  "cuts_kt": [
+   9.3,
+   15.7
+  ],
+  "season": "cool",
+  "history": {
+   "light trades": {
+    "11": 120.0,
+    "12": 120.0,
+    "13": 20.0,
+    "14": -110.0,
+    "15": -240.0,
+    "16": -480.0,
+    "n": 92
+   },
+   "moderate trades": {
+    "11": 160.0,
+    "12": 170.0,
+    "13": 150.0,
+    "14": 70.0,
+    "15": -40.0,
+    "16": -310.0,
+    "n": 82
+   },
+   "other flow": {
+    "11": 40.0,
+    "12": 10.0,
+    "13": -60.0,
+    "14": -80.0,
+    "15": -220.0,
+    "16": -430.0,
+    "n": 188
+   },
+   "strong trades": {
+    "11": 150.0,
+    "12": 270.0,
+    "13": 290.0,
+    "14": 250.0,
+    "15": 160.0,
+    "16": -60.0,
+    "n": 109
+   }
+  },
+  "month": {
+   "light trades": {
+    "11": 100.0,
+    "12": 110.0,
+    "13": -360.0,
+    "14": -830.0,
+    "15": -1010.0,
+    "16": -1340.0,
+    "n": 1
+   },
+   "moderate trades": {
+    "11": -280.0,
+    "12": -420.0,
+    "13": -400.0,
+    "14": -620.0,
+    "15": -840.0,
+    "16": -1200.0,
+    "n": 2
+   },
+   "other flow": {
+    "11": -50.0,
+    "12": 50.0,
+    "13": 100.0,
+    "14": 80.0,
+    "15": -40.0,
+    "16": -190.0,
+    "n": 3
+   },
+   "strong trades": {
+    "11": 150.0,
+    "12": 170.0,
+    "13": 160.0,
+    "14": 120.0,
+    "15": -40.0,
+    "16": -230.0,
+    "n": 23
+   }
+  },
+  "days": [
+   {
+    "date": "2026-11-01",
+    "cls": "other flow",
+    "wind_kt": 5.8,
+    "dir": 16,
+    "model": "NAM",
+    "d14": 550.0,
+    "d16": 60.0
+   },
+   {
+    "date": "2026-11-02",
+    "cls": "strong trades",
+    "wind_kt": 24.1,
+    "dir": 71,
+    "model": "NAM",
+    "d14": 320.0,
+    "d16": 230.0
+   },
+   {
+    "date": "2026-11-04",
+    "cls": "strong trades",
+    "wind_kt": 25.7,
+    "dir": 80,
+    "model": "RRFS",
+    "d14": 930.0,
+    "d16": 640.0
+   },
+   {
+    "date": "2026-11-05",
+    "cls": "strong trades",
+    "wind_kt": 26.3,
+    "dir": 81,
+    "model": "RRFS",
+    "d14": 830.0,
+    "d16": 940.0
+   },
+   {
+    "date": "2026-11-06",
+    "cls": "strong trades",
+    "wind_kt": 23.7,
+    "dir": 82,
+    "model": "RRFS",
+    "d14": -410.0,
+    "d16": -490.0
+   },
+   {
+    "date": "2026-11-07",
+    "cls": "strong trades",
+    "wind_kt": 22.1,
+    "dir": 73,
+    "model": "RRFS",
+    "d14": 790.0,
+    "d16": 1070.0
+   },
+   {
+    "date": "2026-11-08",
+    "cls": "strong trades",
+    "wind_kt": 26.0,
+    "dir": 78,
+    "model": "RRFS",
+    "d14": 190.0,
+    "d16": 140.0
+   },
+   {
+    "date": "2026-11-09",
+    "cls": "strong trades",
+    "wind_kt": 25.4,
+    "dir": 96,
+    "model": "RRFS",
+    "d14": -690.0,
+    "d16": -1250.0
+   },
+   {
+    "date": "2026-11-10",
+    "cls": "strong trades",
+    "wind_kt": 22.8,
+    "dir": 76,
+    "model": "RRFS",
+    "d14": -980.0,
+    "d16": -1280.0
+   },
+   {
+    "date": "2026-11-11",
+    "cls": "strong trades",
+    "wind_kt": 28.3,
+    "dir": 71,
+    "model": "RRFS",
+    "d14": 820.0,
+    "d16": 430.0
+   },
+   {
+    "date": "2026-11-12",
+    "cls": "strong trades",
+    "wind_kt": 27.1,
+    "dir": 70,
+    "model": "RRFS",
+    "d14": 660.0,
+    "d16": 440.0
+   },
+   {
+    "date": "2026-11-13",
+    "cls": "strong trades",
+    "wind_kt": 23.4,
+    "dir": 83,
+    "model": "RRFS",
+    "d14": 400.0,
+    "d16": -80.0
+   },
+   {
+    "date": "2026-11-14",
+    "cls": "strong trades",
+    "wind_kt": 25.1,
+    "dir": 83,
+    "model": "RRFS",
+    "d14": -250.0,
+    "d16": -990.0
+   },
+   {
+    "date": "2026-11-15",
+    "cls": "strong trades",
+    "wind_kt": 29.2,
+    "dir": 85,
+    "model": "RRFS",
+    "d14": 450.0,
+    "d16": 20.0
+   },
+   {
+    "date": "2026-11-16",
+    "cls": "strong trades",
+    "wind_kt": 26.5,
+    "dir": 96,
+    "model": "RRFS",
+    "d14": -1300.0,
+    "d16": -2240.0
+   },
+   {
+    "date": "2026-11-17",
+    "cls": "strong trades",
+    "wind_kt": 26.4,
+    "dir": 85,
+    "model": "RRFS",
+    "d14": 290.0,
+    "d16": -280.0
+   },
+   {
+    "date": "2026-11-18",
+    "cls": "strong trades",
+    "wind_kt": 19.1,
+    "dir": 75,
+    "model": "RRFS",
+    "d14": 210.0,
+    "d16": -420.0
+   },
+   {
+    "date": "2026-11-19",
+    "cls": "strong trades",
+    "wind_kt": 23.6,
+    "dir": 82,
+    "model": "RRFS",
+    "d14": 190.0,
+    "d16": 0.0
+   },
+   {
+    "date": "2026-11-20",
+    "cls": "strong trades",
+    "wind_kt": 25.7,
+    "dir": 75,
+    "model": "RRFS",
+    "d14": 620.0,
+    "d16": 70.0
+   },
+   {
+    "date": "2026-11-21",
+    "cls": "strong trades",
+    "wind_kt": 26.7,
+    "dir": 76,
+    "model": "RRFS",
+    "d14": -950.0,
+    "d16": -1440.0
+   },
+   {
+    "date": "2026-11-22",
+    "cls": "strong trades",
+    "wind_kt": 21.2,
+    "dir": 64,
+    "model": "RRFS",
+    "d14": 560.0,
+    "d16": -210.0
+   },
+   {
+    "date": "2026-11-23",
+    "cls": "moderate trades",
+    "wind_kt": 12.6,
+    "dir": 51,
+    "model": "RRFS",
+    "d14": -280.0,
+    "d16": -1090.0
+   },
+   {
+    "date": "2026-11-24",
+    "cls": "light trades",
+    "wind_kt": 4.2,
+    "dir": 70,
+    "model": "RRFS",
+    "d14": -830.0,
+    "d16": -1340.0
+   },
+   {
+    "date": "2026-11-25",
+    "cls": "other flow",
+    "wind_kt": 13.0,
+    "dir": 210,
+    "model": "RRFS",
+    "d14": 990.0,
+    "d16": 320.0
+   },
+   {
+    "date": "2026-11-26",
+    "cls": "other flow",
+    "wind_kt": 20.6,
+    "dir": 310,
+    "model": "RRFS",
+    "d14": -1310.0,
+    "d16": -940.0
+   },
+   {
+    "date": "2026-11-27",
+    "cls": "strong trades",
+    "wind_kt": 16.9,
+    "dir": 34,
+    "model": "RRFS",
+    "d14": 260.0,
+    "d16": -10.0
+   },
+   {
+    "date": "2026-11-28",
+    "cls": "moderate trades",
+    "wind_kt": 15.1,
+    "dir": 60,
+    "model": "RRFS",
+    "d14": -950.0,
+    "d16": -1310.0
+   },
+   {
+    "date": "2026-11-29",
+    "cls": "strong trades",
+    "wind_kt": 16.6,
+    "dir": 75,
+    "model": "RRFS",
+    "d14": -500.0,
+    "d16": -670.0
+   },
+   {
+    "date": "2026-11-30",
+    "cls": "strong trades",
+    "wind_kt": 27.6,
+    "dir": 86,
+    "model": "RRFS",
+    "d14": 410.0,
+    "d16": 0.0
+   }
+  ],
+  "mae_month_shape": 530.0,
+  "mae_flow_shape": 490.0,
+  "rrfs_speed_median": 23.7,
+  "nam_speed_median": 12.4
  }
 }
