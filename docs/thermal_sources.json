@@ -2170,7 +2170,7 @@
 }
 },
 "2026-12-12": {
-"made": "2026-12-12 18:07",
+"made": "2026-12-12 18:22",
 "sounding": "2026-12-12 18Z",
 "stations": {
 "Kaonoulu 1": {
@@ -2181,13 +2181,13 @@
 },
 "Keokea": {
 "elev_ft": 2849.0,
-"ti_c": -5.16,
+"ti_c": -5.09,
 "word": "Light",
 "hours": 5
 },
 "Kula Ag": {
 "elev_ft": 3162.0,
-"ti_c": -3.44,
+"ti_c": -3.49,
 "word": "Flat",
 "hours": 5
 },
@@ -2217,14 +2217,14 @@
 },
 "Pulehu": {
 "elev_ft": 1402.0,
-"ti_c": -5.25,
+"ti_c": -5.28,
 "word": "Light",
 "hours": 5
 }
 },
 "kula_ag": {
 "elev_ft": 3162.0,
-"ti_c": -3.44,
+"ti_c": -3.49,
 "word": "Flat",
 "hours": 5
 },
@@ -2235,7 +2235,7 @@
 },
 "strongest_below": {
 "station": "Pulehu",
-"ti_c": -5.25,
+"ti_c": -5.28,
 "word": "Light"
 }
 }
