@@ -2090,6 +2090,36 @@ def map_fit(rows: list) -> dict:
             "tilt": round(math.degrees(math.atan(k / math.cos(math.radians(20.8)))))}
 
 
+# Which stations sit out of the line fit (Sam, 12-13: the line at 09:37 went
+# south of Pukalani's backwind -- MECO Makawao Ave 242, Kula 2 209 -- pulled by
+# Pulehu Rd 2's 08:50 SSE 148, drainage before the upslope; then the MECO feed
+# went empty at 09:00 and the fit kept up-to-90-minute-old readings; "build
+# it"). Out: a station that has missed its reports by its own schedule
+# (_schedule, as the old ladder did), and a slope station whose latest wind is
+# from before the upslope began -- drainage says nothing about the shear. The
+# coast stations keep their readings (no upslope there). The map greys them.
+def sit_out(rows: list, obs: pd.DataFrame, lad: pd.DataFrame, now: datetime) -> dict:
+    up_start = (safely(upslope_since, obs) or (None, None))[0] if len(obs) else None
+    od = dict(zip(lad.name, lad.overdue)) if len(lad) and "overdue" in lad else {}
+    ids = {st.name: st.id for st in sampler.STATIONS + MAP_ONLY}
+    out = {}
+    for r in rows:
+        if r.get("dir") is None or not r.get("at"):
+            continue
+        name = r["name"]
+        overdue = od.get(name)
+        if overdue is None and name in ids and len(obs):
+            t = obs[obs.station_id == ids[name]].dropna(subset=["wind_mph"]).observed
+            if len(t):
+                overdue = _schedule(t, now)[1]
+        if overdue:
+            out[name] = f"its latest wind ({r['at']}) is overdue -- it has missed its recent reports"
+        elif up_start is not None and name in ids and name not in COAST_POS:
+            if pd.Timestamp(f"{now:%Y-%m-%d} {r['at']}") < up_start:
+                out[name] = f"its latest wind ({r['at']}) is from before the upslope began ({up_start:%H:%M})"
+    return out
+
+
 def line_now(obs: pd.DataFrame, now: datetime):
     """The traced line (Sam, 2026-10-21: "build it"), as the page's bracket:
     where the anchor->origin line crosses Kula Highway. The ladder's best split
@@ -2098,6 +2128,8 @@ def line_now(obs: pd.DataFrame, now: datetime):
     if lad.empty:
         return None, lad
     rows = station_rows(obs, lad)
+    out = safely(sit_out, rows, obs, lad, now) or {}
+    rows = [dict(r, dir=None, mph=None) if r["name"] in out else r for r in rows]
     m = safely(marine_now, now)            # unreachable: judge from the stations, as before
     # The forecast vetoes a line only when the coast measures no trades either
     # (Sam, 10-23: "Don't use forecasts to establish current conditions";
@@ -2122,7 +2154,8 @@ def line_now(obs: pd.DataFrame, now: datetime):
     # station via api.weather.gov stopped at 03:20).
     corridor = [r for r in rows if r["lat"] >= TRACE_SOUTH_LAT and (r.get("elev_ft") or 0) <= CORRIDOR_TOP_FT]
     silent = [r["name"] for r in corridor if r.get("dir") is None]
-    note = (f"{len(silent)} of {len(corridor)} stations not reporting" if len(silent) >= LINE_SILENT_WARN else None)
+    note = (f"{len(silent)} of {len(corridor)} stations not reporting or out of date"
+            if len(silent) >= LINE_SILENT_WARN else None)
     # The old trace and ladder, logged beside the fit for comparison (Sam, 10-31).
     tr = safely(trace_line, rows, m[0] if m is not None else None) or {}
     old_lad = best_split(lad)
@@ -2746,6 +2779,10 @@ def write_details(now: datetime, obs: pd.DataFrame) -> None:
 def write_station_map(obs: pd.DataFrame, lad: pd.DataFrame, now: datetime, pos=None, west=None,
                       sun=None) -> None:
     rows = station_rows(obs, lad, sun or {})
+    for name, why in (safely(sit_out, rows, obs, lad, now) or {}).items():
+        for r in rows:
+            if r["name"] == name:
+                r["sat_out"] = why
     for k in (safely(kahului_row, now), safely(harbor_row, now)):
         if k:
             rows.append(k)

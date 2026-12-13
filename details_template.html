@@ -369,6 +369,7 @@ $style
         var arrow = (s.dir === null || !s.mph)
           ? '<div style="width:10px;height:10px;border-radius:50%;background:' + c + ';border:2px solid #fff"></div>'
           : '<div style="transform:rotate(' + rot + 'deg);color:' + c + ';font:700 22px/22px sans-serif;text-shadow:0 0 3px #fff">&#8593;</div>';
+        if (s.sat_out) arrow = '<div style="opacity:0.35">' + arrow + '</div>';
         var m = L.marker([s.lat, s.lon], {icon: L.divIcon({className: "", html: arrow, iconSize: [22, 22], iconAnchor: [11, 11]})}).addTo(map);
         m.bindTooltip(s.name, {permanent: true, direction: "right", offset: [8, 0], className: "stn"});
         var lines = [s.dir === null ? "Wind: no reading" :
@@ -380,6 +381,7 @@ $style
           if (s.suspect) lines.push("<i>Flagged: " + s.suspect + "</i>");
         }
         if (s.sun !== undefined) lines.push("Sun, last hour: " + Math.round(s.sun * 100) + "% of clear sky");
+        if (s.sat_out) lines.push("<i>Left out of the shear line: " + s.sat_out + "</i>");
         if (s.dir === null && s.temp_f === undefined) lines = ["No readings in the last 90 minutes"];
         m.bindPopup("<b>" + s.name + "</b>" + (s.elev_ft ? " · " + s.elev_ft.toLocaleString() + " ft" : "") + "<br>" + lines.join("<br>"));
       });
