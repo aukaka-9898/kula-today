@@ -3681,6 +3681,13 @@ FIRST_CLOUD_LOG = HERE / "docs" / "first_cloud_log.csv"
 PUUN_W = (850, 13104)
 PUUN_FAR, PUUN_NEAR = (296, 320), (320, 440)
 PUUN_FAR_MIN, PUUN_NEAR_MIN, PUUN_DAY_BRIGHT = 0.01, 0.005, 90
+# The Kula band (Sam, 12-13: "Puuanianiau at 1952 looks like the first actual
+# Kula clouds to me"): the near band's early white was the valley cloud bank
+# dipping under row 320 at the right edge (x 470+), not Kula. Rows 325-420
+# left of x 470 (~255-263 deg, ~5-10 deg down: cloud at 3,500-5,500 ft over
+# the Kula slope) stayed 0.00-0.08% until 09:52, then 2.3% -- Sam's call.
+# One frame at 1%+ counts (Kula's first cumulus come and go: 10:05 0.13%).
+PUUN_KULA_ROWS, PUUN_KULA_X, PUUN_KULA_MIN = (325, 420), 470, 0.01
 
 
 def _puun_in_cloud(t: pd.Timestamp):
@@ -3695,11 +3702,13 @@ def _puun_in_cloud(t: pd.Timestamp):
     return "" if near.empty else int(near.sort_values("dt").iloc[0].vis_mi < CAM_IN_CLOUD_MI)
 
 
-def _first_cloud(rows: pd.DataFrame, col: str, need: float):
-    r = rows[(rows.bright >= PUUN_DAY_BRIGHT) & (rows.in_cloud.astype(str) != "1")].sort_values("time")
+def _first_cloud(rows: pd.DataFrame, col: str, need: float, run: int = 2):
+    if col not in rows:
+        return ""
+    r = rows[(rows.bright >= PUUN_DAY_BRIGHT) & (rows.in_cloud.astype(str) != "1")].dropna(subset=[col]).sort_values("time")
     hit = (r[col] >= need).tolist()
-    for i in range(len(hit) - 1):
-        if hit[i] and hit[i + 1]:
+    for i in range(len(hit) - run + 1):
+        if all(hit[i:i + run]):
             return r.time.iloc[i]
     return ""
 
@@ -3713,7 +3722,9 @@ def log_puun_frames(now: datetime) -> None:
     cam = next(c for c in j["payload"]["site"]["cameras"] if c["cameraId"] == cam_id)
     old = pd.read_csv(PUUN_FRAMES, dtype={"date": str, "time": str}) if PUUN_FRAMES.exists() else pd.DataFrame(
         columns=["date", "time", "bright", "far", "near", "in_cloud"])
-    seen = set(zip(old.date, old.time))
+    # A frame logged before the Kula column existed is read again while FAA still has it.
+    done = old[old["kula"].notna()] if "kula" in old else old.iloc[0:0]
+    seen = set(zip(done.date, done.time))
     new = []
     for im in cam.get("currentImages") or []:
         t = pd.Timestamp(im["imageDatetime"]).tz_convert(HST).tz_localize(None)
@@ -3726,8 +3737,10 @@ def log_puun_frames(now: datetime) -> None:
         new.append({"date": key[0], "time": key[1], "bright": round(float(a.mean()), 1),
                     "far": round(float(white[PUUN_FAR[0]:PUUN_FAR[1]].mean()), 4),
                     "near": round(float(white[PUUN_NEAR[0]:PUUN_NEAR[1]].mean()), 4),
+                    "kula": round(float(white[PUUN_KULA_ROWS[0]:PUUN_KULA_ROWS[1], :PUUN_KULA_X].mean()), 4),
                     "in_cloud": _puun_in_cloud(t)})
     allr = pd.concat([old, pd.DataFrame(new)], ignore_index=True) if new else old
+    allr = allr.drop_duplicates(["date", "time"], keep="last")
     cut = f"{now - timedelta(days=30):%Y-%m-%d}"
     allr = allr[allr.date >= cut].sort_values(["date", "time"])
     allr.to_csv(PUUN_FRAMES, index=False)
@@ -3738,6 +3751,7 @@ def log_puun_frames(now: datetime) -> None:
     fc = first_cumulus_min(now)
     row = {"date": day, "puun_far": _first_cloud(today, "far", PUUN_FAR_MIN),
            "puun_near": _first_cloud(today, "near", PUUN_NEAR_MIN),
+           "puun_kula": _first_cloud(today, "kula", PUUN_KULA_MIN, run=1),
            "page_first": "" if fc is None else f"{fc // 60:02d}:{fc % 60:02d}",
            "puun_frames": int((today.bright >= PUUN_DAY_BRIGHT).sum()),
            "puun_in_cloud": int((today.in_cloud.astype(str) == "1").sum())}
