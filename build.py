@@ -5421,6 +5421,17 @@ def recent_variance_html(before) -> str:
 </script>"""
 
 
+def cumulus_seen_today(now: datetime) -> bool:
+    """True once Kekoa's ridge log or Puunianiau's Kula band has logged today's first cumulus."""
+    if first_cumulus_min(now) is not None:
+        return True
+    if FIRST_CLOUD_LOG.exists():
+        log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str)
+        row = log[log.date == f"{now:%Y-%m-%d}"]
+        return bool(len(row) and isinstance(row.iloc[0].get("puun_kula"), str) and row.iloc[0]["puun_kula"].strip())
+    return False
+
+
 def first_cumulus_min(day: datetime):
     """Minute of the day the ridge log called first cloud, or None."""
     log = json.loads(RIDGE_FILE.read_text(encoding="utf-8"))
@@ -6091,6 +6102,13 @@ def build() -> str:
         cu_clear = False
     if cu:
         cu_clear = settle("cu_clear", cu_clear, now)
+    # "No cumulus over the slope YET" only until the day's first cumulus is
+    # logged (Sam, 12-13: "Current app says no cumulus. That's wrong" -- the
+    # sunlight-based call came back at 09:54, 10:46 and 11:27 after Kekoa's
+    # ridge log had first cloud at 09:58 and Puunianiau's Kula band at 09:52;
+    # small cumulus don't shade the stations and come and go in the frames).
+    if cu_clear and safely(cumulus_seen_today, now):
+        cu_clear = False
     global WET_CAUSE
     WET_CAUSE = safely(wet_cause, now)
     mc = safely(morning_cloud, obs, now) if up is None and 6 <= now.hour < 12 and len(obs) else None
