@@ -3701,6 +3701,31 @@ PUUN_GROUND = ((405, 455), ((0, 200), (440, 640)))
 PUUN_FOG_RATIO, PUUN_VEIL_RATIO, PUUN_GROUND_LIT, PUUN_DARK = 0.12, 0.25, 40, 60
 
 
+# First light (Sam, 12-13: "First light on the slope"; "add both to the log.
+# dramatic. But only useful with clear air"): Haleakala's shadow lifts off the
+# west slope in one step -- 12-13 the Kula band's ground went 49 -> 60 -> 96
+# and the camera's foreground 34 -> 71 between 07:39 and 07:58. A first light
+# is the first usable frame at 80%+ of the day's lit level (75th percentile of
+# the day's non-fog frames) right after one under 60% -- a sharp jump, so a
+# grey or fogged dawn gives none.
+PUUN_LIT_HI, PUUN_LIT_LO = 0.8, 0.6
+
+
+def _first_light(rows: pd.DataFrame, col: str):
+    if col not in rows:
+        return ""
+    r = rows[~rows["view"].isin(["fog"])].dropna(subset=[col]).sort_values("time") if "view" in rows else rows
+    r = r[r.time >= "05:30"]
+    if len(r) < 4:
+        return ""
+    lit = float(np.percentile(r[col], 75))
+    v = r[col].tolist()
+    for i in range(1, len(v)):
+        if v[i] >= PUUN_LIT_HI * lit and v[i - 1] < PUUN_LIT_LO * lit:
+            return r.time.iloc[i]
+    return ""
+
+
 def _puun_view(a) -> tuple:
     """(view, detail ratio) for a frame: dark, fog, veil or clear."""
     g = a.mean(axis=2)
@@ -3753,7 +3778,7 @@ def log_puun_frames(now: datetime) -> None:
     old = pd.read_csv(PUUN_FRAMES, dtype={"date": str, "time": str}) if PUUN_FRAMES.exists() else pd.DataFrame(
         columns=["date", "time", "bright", "far", "near", "in_cloud"])
     # A frame logged before the Kula column existed is read again while FAA still has it.
-    done = old[old["view"].notna()] if "view" in old else old.iloc[0:0]
+    done = old[old["kula_ground"].notna()] if "kula_ground" in old else old.iloc[0:0]
     seen = set(zip(done.date, done.time))
     new = []
     for im in cam.get("currentImages") or []:
@@ -3769,6 +3794,10 @@ def log_puun_frames(now: datetime) -> None:
                     "near": round(float(white[PUUN_NEAR[0]:PUUN_NEAR[1]].mean()), 4),
                     "kula": round(float(white[PUUN_KULA_ROWS[0]:PUUN_KULA_ROWS[1], :PUUN_KULA_X].mean()), 4),
                     **dict(zip(("view", "detail"), _puun_view(a))),
+                    "kula_ground": round(float(a.mean(axis=2)[PUUN_KULA_ROWS[0]:PUUN_KULA_ROWS[1], :PUUN_KULA_X][
+                        ~white[PUUN_KULA_ROWS[0]:PUUN_KULA_ROWS[1], :PUUN_KULA_X]].mean()), 1),
+                    "near_ground": round(float(np.concatenate([a.mean(axis=2)[PUUN_GROUND[0][0]:PUUN_GROUND[0][1], c0:c1]
+                                                               for c0, c1 in PUUN_GROUND[1]], axis=1).mean()), 1),
                     "in_cloud": _puun_in_cloud(t)})
     allr = pd.concat([old, pd.DataFrame(new)], ignore_index=True) if new else old
     allr = allr.drop_duplicates(["date", "time"], keep="last")
@@ -3786,8 +3815,12 @@ def log_puun_frames(now: datetime) -> None:
            "page_first": "" if fc is None else f"{fc // 60:02d}:{fc % 60:02d}",
            "puun_frames": int((today.bright >= PUUN_DAY_BRIGHT).sum()),
            "puun_in_cloud": int((today.in_cloud.astype(str) == "1").sum()),
+           "first_light_kula": _first_light(today, "kula_ground"),
+           "first_light_cam": _first_light(today, "near_ground"),
            "puun_fog": int((today["view"] == "fog").sum()) if "view" in today else "",
            "puun_veil": int((today["view"] == "veil").sum()) if "view" in today else ""}
+    fl, fk = row["first_light_kula"], row["puun_kula"]
+    row["light_to_kula_min"] = ((int(fk[:2]) * 60 + int(fk[3:])) - (int(fl[:2]) * 60 + int(fl[3:]))) if fl and fk else ""
     log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str) if FIRST_CLOUD_LOG.exists() else pd.DataFrame(columns=list(row))
     log = pd.concat([log[log.date != day], pd.DataFrame([row])], ignore_index=True).sort_values("date")
     log.to_csv(FIRST_CLOUD_LOG, index=False)
