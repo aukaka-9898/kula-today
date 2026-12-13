@@ -3663,6 +3663,89 @@ def log_cameras(now: datetime) -> None:
     allr[allr.time >= cut].sort_values(["time", "camera"]).to_csv(CAMERA_LOG, index=False)
 
 
+# First cumulus from Puunianiau West (Sam, 12-13: "It may be useful for
+# capture of first clouds if nothing else" -> "start the first-cloud log";
+# logging only). The camera (6,854 ft) looks down the west slope; its fit
+# (tools/puun_west_geom.json: bearing 256.9, 41 deg wide, tilt +1.4) puts the
+# sea horizon at row ~281. Far band rows 296-320 (~2.3-4 deg down: cumulus at
+# ~4,000 ft some 8-14 mi out, over the valley and isthmus); near band 320-440
+# (the lower slope and the valley's east side; the bottom rows carry FAA's
+# label). Cloud-white: every channel 185+ and within 35 of each other. A frame
+# counts in daylight (mean 90+) and when FAA's visibility doesn't put the
+# camera in cloud ("puuanianiau can get socked in from trade flow"). First
+# cloud = the first of two counted frames in a row at 1%+ (far) / 0.5%+ (near);
+# 12-13 calibration: far 07:39, near 08:07. Each build reads only the frames it
+# hasn't seen (FAA keeps ~5 h). The page's own first-cumulus time sits beside.
+PUUN_FRAMES = HERE / "docs" / "puun_frames.csv"
+FIRST_CLOUD_LOG = HERE / "docs" / "first_cloud_log.csv"
+PUUN_W = (850, 13104)
+PUUN_FAR, PUUN_NEAR = (296, 320), (320, 440)
+PUUN_FAR_MIN, PUUN_NEAR_MIN, PUUN_DAY_BRIGHT = 0.01, 0.005, 90
+
+
+def _puun_in_cloud(t: pd.Timestamp):
+    if not CAMERA_LOG.exists():
+        return ""
+    c = pd.read_csv(CAMERA_LOG)
+    c = c[(c.camera == "Puunianiau") & (c.confidence >= CAM_MIN_CONFIDENCE)].copy()
+    if c.empty:
+        return ""
+    c["dt"] = (pd.to_datetime(c.time) - t).abs()
+    near = c[c.dt <= pd.Timedelta("10min")]
+    return "" if near.empty else int(near.sort_values("dt").iloc[0].vis_mi < CAM_IN_CLOUD_MI)
+
+
+def _first_cloud(rows: pd.DataFrame, col: str, need: float):
+    r = rows[(rows.bright >= PUUN_DAY_BRIGHT) & (rows.in_cloud.astype(str) != "1")].sort_values("time")
+    hit = (r[col] >= need).tolist()
+    for i in range(len(hit) - 1):
+        if hit[i] and hit[i + 1]:
+            return r.time.iloc[i]
+    return ""
+
+
+def log_puun_frames(now: datetime) -> None:
+    from io import BytesIO
+    from PIL import Image
+    site, cam_id = PUUN_W
+    j = requests.get(KEKOA_URL, params={"siteId": site}, timeout=30,
+                     headers={**cv.HEAD, "Referer": f"https://weathercams.faa.gov/cameras/state/HI/cameraSite/{site}/summary"}).json()
+    cam = next(c for c in j["payload"]["site"]["cameras"] if c["cameraId"] == cam_id)
+    old = pd.read_csv(PUUN_FRAMES, dtype={"date": str, "time": str}) if PUUN_FRAMES.exists() else pd.DataFrame(
+        columns=["date", "time", "bright", "far", "near", "in_cloud"])
+    seen = set(zip(old.date, old.time))
+    new = []
+    for im in cam.get("currentImages") or []:
+        t = pd.Timestamp(im["imageDatetime"]).tz_convert(HST).tz_localize(None)
+        key = (f"{t:%Y-%m-%d}", f"{t:%H:%M}")
+        if key in seen:
+            continue
+        a = np.asarray(Image.open(BytesIO(requests.get(im["imageUri"], timeout=30).content)).convert("RGB"), float)
+        mn, mx = a.min(axis=2), a.max(axis=2)
+        white = (mn >= 185) & (mx - mn <= 35)
+        new.append({"date": key[0], "time": key[1], "bright": round(float(a.mean()), 1),
+                    "far": round(float(white[PUUN_FAR[0]:PUUN_FAR[1]].mean()), 4),
+                    "near": round(float(white[PUUN_NEAR[0]:PUUN_NEAR[1]].mean()), 4),
+                    "in_cloud": _puun_in_cloud(t)})
+    allr = pd.concat([old, pd.DataFrame(new)], ignore_index=True) if new else old
+    cut = f"{now - timedelta(days=30):%Y-%m-%d}"
+    allr = allr[allr.date >= cut].sort_values(["date", "time"])
+    allr.to_csv(PUUN_FRAMES, index=False)
+    day = f"{now:%Y-%m-%d}"
+    today = allr[allr.date == day]
+    if today.empty:
+        return
+    fc = first_cumulus_min(now)
+    row = {"date": day, "puun_far": _first_cloud(today, "far", PUUN_FAR_MIN),
+           "puun_near": _first_cloud(today, "near", PUUN_NEAR_MIN),
+           "page_first": "" if fc is None else f"{fc // 60:02d}:{fc % 60:02d}",
+           "puun_frames": int((today.bright >= PUUN_DAY_BRIGHT).sum()),
+           "puun_in_cloud": int((today.in_cloud.astype(str) == "1").sum())}
+    log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str) if FIRST_CLOUD_LOG.exists() else pd.DataFrame(columns=list(row))
+    log = pd.concat([log[log.date != day], pd.DataFrame([row])], ignore_index=True).sort_values("date")
+    log.to_csv(FIRST_CLOUD_LOG, index=False)
+
+
 def camera_now(camera: str):
     """True/False: the camera's latest confident reading (within 40 min) puts
     it in cloud; None if there is none."""
@@ -6140,6 +6223,7 @@ def build() -> str:
 
     entries = safely(log_line, now, pos) or []
     safely(log_cameras, now)
+    safely(log_puun_frames, now)
     safely(log_soil, now)
     if len(obs):
         safely(log_north_push, obs, now)
