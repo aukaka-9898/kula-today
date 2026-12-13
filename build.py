@@ -3726,6 +3726,66 @@ def _first_light(rows: pd.DataFrame, col: str):
     return ""
 
 
+# Two more first-sun times beside Puunianiau's (Sam, 12-13: "perhaps using
+# Kekoa for first kula sunlight?" -> "add both to the log"). 12-13: Kekoa's
+# pasture (rows 720-1000) stepped 77 -> 89 -> 96 at 07:48 (auto-exposure
+# flattens it, so a relative step: +12% over the previous frame, held the next
+# frame, 06:30-09:30); Kula Ag's radiometer had diffuse light only (5-38 W/m2)
+# until the direct beam at ~08:25 (38 -> 149 -> 340). Direct sun = the first
+# 5-min reading at 100 W/m2+ and at least double the one 15 min before -- a
+# grey morning has no such jump.
+KEKOA_LIGHT = HERE / "docs" / "kekoa_light.csv"
+KEKOA_PASTURE_ROWS, KEKOA_STEP = (720, 1000), 1.12
+KULA_AG_SUN_MIN = 100
+
+
+def log_kekoa_light(now: datetime) -> None:
+    from io import BytesIO
+    from PIL import Image
+    cam = next(c for c in kekoa_site().get("cameras", []) if c.get("cameraId") == KEKOA_SOUTH)
+    old = pd.read_csv(KEKOA_LIGHT, dtype={"date": str, "time": str}) if KEKOA_LIGHT.exists() else pd.DataFrame(
+        columns=["date", "time", "pasture"])
+    seen = set(zip(old.date, old.time))
+    new = []
+    for im in cam.get("currentImages") or []:
+        t = pd.Timestamp(im["imageDatetime"]).tz_convert(HST).tz_localize(None)
+        if (f"{t:%Y-%m-%d}", f"{t:%H:%M}") in seen or not ("06:00" <= f"{t:%H:%M}" <= "10:00"):
+            continue
+        g = np.asarray(Image.open(BytesIO(requests.get(im["imageUri"], timeout=30).content)).convert("L"), float)
+        new.append({"date": f"{t:%Y-%m-%d}", "time": f"{t:%H:%M}",
+                    "pasture": round(float(g[KEKOA_PASTURE_ROWS[0]:KEKOA_PASTURE_ROWS[1]].mean()), 1)})
+    allr = pd.concat([old, pd.DataFrame(new)], ignore_index=True) if new else old
+    cut = f"{now - timedelta(days=30):%Y-%m-%d}"
+    allr[allr.date >= cut].drop_duplicates(["date", "time"]).sort_values(["date", "time"]).to_csv(KEKOA_LIGHT, index=False)
+
+
+def kekoa_first_light(day: str):
+    if not KEKOA_LIGHT.exists():
+        return ""
+    k = pd.read_csv(KEKOA_LIGHT, dtype={"date": str, "time": str})
+    k = k[(k.date == day) & (k.time >= "06:30") & (k.time <= "09:30")].sort_values("time")
+    # Dawn brightening before sunrise also steps the pasture up (12-13 06:38 -> 06:47
+    # +14%), so only steps with the sun 3 deg+ above the horizon at Red Hill count.
+    up = [sampler.solar_elevation(pd.Timestamp(f"{day} {t}").tz_localize(HST).tz_convert("UTC").to_pydatetime(),
+                                  20.79729, -156.31142) >= 3 for t in k.time]
+    v = k.pasture.tolist()
+    for i in range(1, len(v) - 1):
+        if up[i] and v[i] >= KEKOA_STEP * v[i - 1] and v[i + 1] >= v[i] * 0.97:
+            return k.time.iloc[i]
+    return ""
+
+
+def kula_ag_first_sun(day: str):
+    rows = mesonet.get("/mesonet/db/measurements", location="hawaii", station_ids="0119", var_ids="SWin_1_Avg",
+                       start_date=f"{day}T06:00:00-10:00", end_date=f"{day}T10:30:00-10:00", row_mode="json", limit=100000)
+    sw = sorted((pd.Timestamp(r["timestamp"]).tz_convert(HST), float(r["value"])) for r in rows if r.get("value") is not None)
+    for i, (t, v) in enumerate(sw):
+        back = [u for tt, u in sw[:i] if t - tt >= pd.Timedelta("15min")]
+        if v >= KULA_AG_SUN_MIN and back and v >= 2 * max(back[-1], 1.0):
+            return f"{t:%H:%M}"
+    return ""
+
+
 def _puun_view(a) -> tuple:
     """(view, detail ratio) for a frame: dark, fog, veil or clear."""
     g = a.mean(axis=2)
@@ -3819,6 +3879,11 @@ def log_puun_frames(now: datetime) -> None:
            "first_light_cam": _first_light(today, "near_ground"),
            "puun_fog": int((today["view"] == "fog").sum()) if "view" in today else "",
            "puun_veil": int((today["view"] == "veil").sum()) if "view" in today else ""}
+    row["first_light_kekoa"] = safely(kekoa_first_light, day) or ""
+    row["first_sun_kula_ag"] = safely(kula_ag_first_sun, day) or "" if now.hour >= 7 else ""
+    ka = row["first_sun_kula_ag"]
+    fk0 = row["puun_kula"]
+    row["kula_ag_sun_to_kula_min"] = ((int(fk0[:2]) * 60 + int(fk0[3:])) - (int(ka[:2]) * 60 + int(ka[3:]))) if ka and fk0 else ""
     fl, fk = row["first_light_kula"], row["puun_kula"]
     row["light_to_kula_min"] = ((int(fk[:2]) * 60 + int(fk[3:])) - (int(fl[:2]) * 60 + int(fl[3:]))) if fl and fk else ""
     log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str) if FIRST_CLOUD_LOG.exists() else pd.DataFrame(columns=list(row))
@@ -6303,6 +6368,7 @@ def build() -> str:
 
     entries = safely(log_line, now, pos) or []
     safely(log_cameras, now)
+    safely(log_kekoa_light, now)
     safely(log_puun_frames, now)
     safely(log_soil, now)
     if len(obs):
