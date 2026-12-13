@@ -5798,6 +5798,67 @@ THERMAL_LOWER = ("Pulehu", "MECO Naalaea Rd", "Kaonoulu 1", "MECO Kula", "MECO K
 THERMAL_BELOW_KA = THERMAL_LOWER + ("Keokea",)
 
 
+# The slope's heating, measured, for the thermal call (Sam, 12-13:
+# "radiometers may be useful for thermal calls?" -> "log it. but keep the log
+# at 3 months. No telling when the road might open"). Logging only; checked
+# later against pilot climbs (IGC) -- Sam's day calls are webcam looks and not
+# ground truth for strength. Kula Ag and Keokea, 10:00-14:00 means: net
+# radiation (Rnet), ground heat flux (SHF), the energy left for the air and
+# for evaporation (Rnet - SHF), soil moisture (SM_1), ground surface minus air
+# temperature (the direct sign of the ground heating the air), sunlight as a
+# share of clear sky. Plus the day's measured thermal word, thermal.py's lift
+# top (Kula Ag air through the midday run), and a Deardorff w* with half the
+# available energy heating the air -- a placeholder share (Kula Ag is
+# irrigated; Keokea drier), to be fitted to climbs.
+THERMAL_ENERGY_LOG = HERE / "docs" / "thermal_energy_log.csv"
+THERMAL_ENERGY_KEEP_DAYS = 92
+ENERGY_STATIONS = {"0119": "kula_ag", "0116": "keokea"}
+SENSIBLE_SHARE = 0.5
+
+
+def log_thermal_energy(obs, now: datetime, cap, word) -> None:
+    day = f"{now:%Y-%m-%d}"
+    rows = mesonet.get("/mesonet/db/measurements", location="hawaii", station_ids=",".join(ENERGY_STATIONS),
+                       var_ids="Rnet_1_Avg,SHF_1_Avg,SM_1_Avg,Tsrf_1_Avg,Tair_1_Avg,SWin_1_Avg",
+                       start_date=f"{day}T10:00:00-10:00", end_date=f"{day}T14:00:00-10:00", row_mode="json", limit=100000)
+    if not rows:
+        return
+    x = pd.DataFrame(rows)
+    x["t"] = pd.to_datetime(x.timestamp).dt.tz_convert(HST)
+    x["value"] = pd.to_numeric(x.value, errors="coerce")
+    p = x.pivot_table(index=["t", "station_id"], columns="variable", values="value").reset_index()
+    p["clear"] = mesonet.clear_sky(pd.DatetimeIndex(p.t))
+    row = {"date": day, "word": word or ""}
+    got = safely(thermal_today, obs, now, cap) if len(obs) else None
+    top = None
+    if got is not None and len(got):
+        mid = got[got.index.isin(range(10, 15))] if "hour" not in got else got[got.hour.between(10, 14)]
+        if len(mid) and "top_ft" in mid:
+            top = float(mid.top_ft.mean())
+    row["lift_top_ft"] = round(top, -1) if top else ""
+    depth_m = (top - RELEASE_FT) / 3.281 if top and top > RELEASE_FT else None
+    for sid, name in ENERGY_STATIONS.items():
+        q = p[p.station_id == sid]
+        if q.empty:
+            continue
+        m = lambda c: float(q[c].mean()) if c in q and q[c].notna().any() else None
+        rnet, shf = m("Rnet_1_Avg"), m("SHF_1_Avg")
+        avail = rnet - shf if rnet is not None and shf is not None else None
+        tsrf, tair = m("Tsrf_1_Avg"), m("Tair_1_Avg")
+        sun = float((q.SWin_1_Avg / q.clear.where(q.clear > 50)).mean()) if "SWin_1_Avg" in q else None
+        w = None
+        if avail is not None and avail > 0 and depth_m:
+            w = (9.81 / ((tair or 20) + 273.15) * SENSIBLE_SHARE * avail / (1.05 * 1005) * depth_m) ** (1 / 3)
+        r = lambda v, k=0: "" if v is None or v != v else round(v, k)
+        row.update({f"{name}_rnet": r(rnet), f"{name}_shf": r(shf), f"{name}_avail": r(avail),
+                    f"{name}_soil_moist": r(m("SM_1_Avg"), 3), f"{name}_srf_minus_air_c": r(None if tsrf is None or tair is None else tsrf - tair, 1),
+                    f"{name}_sun": r(sun, 2), f"{name}_wstar_fpm": r(None if w is None else w * 196.85)})
+    old = pd.read_csv(THERMAL_ENERGY_LOG, dtype=str) if THERMAL_ENERGY_LOG.exists() else pd.DataFrame(columns=list(row))
+    allr = pd.concat([old[old.date != day], pd.DataFrame([row])], ignore_index=True).sort_values("date")
+    cut = f"{now - timedelta(days=THERMAL_ENERGY_KEEP_DAYS):%Y-%m-%d}"
+    allr[allr.date >= cut].to_csv(THERMAL_ENERGY_LOG, index=False)
+
+
 def log_thermal_sources(obs, now: datetime, cap) -> None:
     if cap is None or not len(obs):
         return
@@ -6447,6 +6508,7 @@ def build() -> str:
             end_t = upslope_end(rnet, evening) if up is not None else None
             safely(write_scorecard, obs, now, up, end_t, day_word, entries)
             safely(log_thermal_sources, obs, now, noon_run)
+            safely(log_thermal_energy, obs, now, noon_run, day_word)
     elif before_up and now.hour < 6:            # live from 06:00 (Sam)
         try:
             saved = json.loads(REVIEW_FILE.read_text(encoding="utf-8"))
