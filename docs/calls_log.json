@@ -602,13 +602,14 @@
 "three_day": true,
 "ft_am": 5000.0,
 "but_am": null,
-"ft_am_blend": 4800.0
+"ft_am_blend": 4800.0,
+"ft_9": 4500.0
 },
 "2026-12-14": {
 "base": "Normal",
 "rule": null,
 "thermal": "Flat",
-"made": "2026-12-13 10:37",
+"made": "2026-12-13 10:46",
 "ft": 5100.0,
 "but": null,
 "rh_jump": -9,
