@@ -3688,6 +3688,35 @@ PUUN_FAR_MIN, PUUN_NEAR_MIN, PUUN_DAY_BRIGHT = 0.01, 0.005, 90
 # the Kula slope) stayed 0.00-0.08% until 09:52, then 2.3% -- Sam's call.
 # One frame at 1%+ counts (Kula's first cumulus come and go: 10:05 0.13%).
 PUUN_KULA_ROWS, PUUN_KULA_X, PUUN_KULA_MIN = (325, 420), 470, 0.01
+# Is the camera socked in? Judged on the frame itself, every frame all day
+# (Sam, 12-13: "switch to the image test", "fog-check should run all day ...
+# because puuanianiau may clear off and on"). FAA's visibility is one figure
+# for the whole site from all four views, often under its own confidence bar
+# (17 of 48), and read 7 mi while the West view sat in a veil; it stays logged
+# (in_cloud) for comparison only. The near ground (rows 405-455, left and right
+# of FAA's label): detail (mean step between neighbouring pixels) over
+# brightness. 12-13: sunlit 0.39-0.54; socked in (10:35, 10:48) 0.04-0.06 with
+# the ground grey, not dark; dawn shade 0.06-0.28 but dark (ground 20-30).
+PUUN_GROUND = ((405, 455), ((0, 200), (440, 640)))
+PUUN_FOG_RATIO, PUUN_VEIL_RATIO, PUUN_GROUND_LIT, PUUN_DARK = 0.12, 0.25, 40, 60
+
+
+def _puun_view(a) -> tuple:
+    """(view, detail ratio) for a frame: dark, fog, veil or clear."""
+    g = a.mean(axis=2)
+    (r0, r1), cols = PUUN_GROUND
+    w = np.concatenate([g[r0:r1, c0:c1] for c0, c1 in cols], axis=1)
+    mu = float(w.mean())
+    ratio = float(np.abs(np.diff(w, axis=0)).mean() + np.abs(np.diff(w, axis=1)).mean()) / max(mu, 1.0)
+    if g.mean() < PUUN_DARK or mu < PUUN_GROUND_LIT and ratio < PUUN_FOG_RATIO:
+        view = "dark"
+    elif ratio < PUUN_FOG_RATIO:
+        view = "fog"
+    elif ratio < PUUN_VEIL_RATIO:
+        view = "veil"
+    else:
+        view = "clear"
+    return view, round(ratio, 3)
 
 
 def _puun_in_cloud(t: pd.Timestamp):
@@ -3705,7 +3734,8 @@ def _puun_in_cloud(t: pd.Timestamp):
 def _first_cloud(rows: pd.DataFrame, col: str, need: float, run: int = 2):
     if col not in rows:
         return ""
-    r = rows[(rows.bright >= PUUN_DAY_BRIGHT) & (rows.in_cloud.astype(str) != "1")].dropna(subset=[col]).sort_values("time")
+    ok = ~rows["view"].isin(["fog", "dark"]) if "view" in rows else rows.in_cloud.astype(str) != "1"
+    r = rows[(rows.bright >= PUUN_DAY_BRIGHT) & ok].dropna(subset=[col]).sort_values("time")
     hit = (r[col] >= need).tolist()
     for i in range(len(hit) - run + 1):
         if all(hit[i:i + run]):
@@ -3723,7 +3753,7 @@ def log_puun_frames(now: datetime) -> None:
     old = pd.read_csv(PUUN_FRAMES, dtype={"date": str, "time": str}) if PUUN_FRAMES.exists() else pd.DataFrame(
         columns=["date", "time", "bright", "far", "near", "in_cloud"])
     # A frame logged before the Kula column existed is read again while FAA still has it.
-    done = old[old["kula"].notna()] if "kula" in old else old.iloc[0:0]
+    done = old[old["view"].notna()] if "view" in old else old.iloc[0:0]
     seen = set(zip(done.date, done.time))
     new = []
     for im in cam.get("currentImages") or []:
@@ -3738,6 +3768,7 @@ def log_puun_frames(now: datetime) -> None:
                     "far": round(float(white[PUUN_FAR[0]:PUUN_FAR[1]].mean()), 4),
                     "near": round(float(white[PUUN_NEAR[0]:PUUN_NEAR[1]].mean()), 4),
                     "kula": round(float(white[PUUN_KULA_ROWS[0]:PUUN_KULA_ROWS[1], :PUUN_KULA_X].mean()), 4),
+                    **dict(zip(("view", "detail"), _puun_view(a))),
                     "in_cloud": _puun_in_cloud(t)})
     allr = pd.concat([old, pd.DataFrame(new)], ignore_index=True) if new else old
     allr = allr.drop_duplicates(["date", "time"], keep="last")
@@ -3754,7 +3785,9 @@ def log_puun_frames(now: datetime) -> None:
            "puun_kula": _first_cloud(today, "kula", PUUN_KULA_MIN, run=1),
            "page_first": "" if fc is None else f"{fc // 60:02d}:{fc % 60:02d}",
            "puun_frames": int((today.bright >= PUUN_DAY_BRIGHT).sum()),
-           "puun_in_cloud": int((today.in_cloud.astype(str) == "1").sum())}
+           "puun_in_cloud": int((today.in_cloud.astype(str) == "1").sum()),
+           "puun_fog": int((today["view"] == "fog").sum()) if "view" in today else "",
+           "puun_veil": int((today["view"] == "veil").sum()) if "view" in today else ""}
     log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str) if FIRST_CLOUD_LOG.exists() else pd.DataFrame(columns=list(row))
     log = pd.concat([log[log.date != day], pd.DataFrame([row])], ignore_index=True).sort_values("date")
     log.to_csv(FIRST_CLOUD_LOG, index=False)
