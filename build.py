@@ -3708,21 +3708,41 @@ PUUN_FOG_RATIO, PUUN_VEIL_RATIO, PUUN_GROUND_LIT, PUUN_DARK = 0.12, 0.25, 40, 60
 # is the first usable frame at 80%+ of the day's lit level (75th percentile of
 # the day's non-fog frames) right after one under 60% -- a sharp jump, so a
 # grey or fogged dawn gives none.
-PUUN_LIT_HI, PUUN_LIT_LO = 0.8, 0.6
+# Kula vs valley lighting (Sam, 12-13: "Kula vs valley lighting"; "5-10
+# minutes is not a deal breaker"): one frame holds both sides of Haleakala's
+# shadow line. Valley floor = x 470-640, rows 330-400 (toward Kihei and the
+# Pulehu flats); Kula = the Kula band. Lit time = when the region's ground
+# crosses halfway from its dawn darkness (the morning's minimum before) to its
+# daytime level (75th percentile of the day's non-fog frames), interpolated
+# between frames (FAA posts every ~9-10 min). Clear air only: the rise from
+# under 20% to over 80% of the way must take 30 min or less, so a grey dawn
+# gives no time. 12-13: valley 07:46, Kula 07:51 (5 min).
+PUUN_VALLEY = ((330, 400), (470, 640))
 
 
-def _first_light(rows: pd.DataFrame, col: str):
+def _lit_time(rows: pd.DataFrame, col: str):
     if col not in rows:
         return ""
-    r = rows[~rows["view"].isin(["fog"])].dropna(subset=[col]).sort_values("time") if "view" in rows else rows
-    r = r[r.time >= "05:30"]
-    if len(r) < 4:
+    r = rows[~rows["view"].isin(["fog"])].dropna(subset=[col]) if "view" in rows else rows.dropna(subset=[col])
+    r = r[r.time >= "05:30"].sort_values("time")
+    if len(r) < 6:
         return ""
-    lit = float(np.percentile(r[col], 75))
-    v = r[col].tolist()
+    mins = [int(t[:2]) * 60 + int(t[3:]) for t in r.time]
+    v = r[col].astype(float).tolist()
+    lit = float(np.percentile(v, 75))
     for i in range(1, len(v)):
-        if v[i] >= PUUN_LIT_HI * lit and v[i - 1] < PUUN_LIT_LO * lit:
-            return r.time.iloc[i]
+        dark = min(v[:i])
+        if lit - dark < 15:
+            continue
+        half = dark + 0.5 * (lit - dark)
+        if v[i - 1] < half <= v[i]:
+            lo = max((m for m, x in zip(mins[:i], v[:i]) if x <= dark + 0.2 * (lit - dark)), default=None)
+            hi = min((m for m, x in zip(mins[i:], v[i:]) if x >= dark + 0.8 * (lit - dark)), default=None)
+            if lo is None or hi is None or hi - lo > 30:
+                return ""
+            t = mins[i - 1] + (mins[i] - mins[i - 1]) * (half - v[i - 1]) / (v[i] - v[i - 1])
+            rt = int(round(t))
+            return f"{rt // 60:02d}:{rt % 60:02d}"
     return ""
 
 
@@ -3736,6 +3756,11 @@ def _first_light(rows: pd.DataFrame, col: str):
 # grey morning has no such jump.
 KEKOA_LIGHT = HERE / "docs" / "kekoa_light.csv"
 KEKOA_PASTURE_ROWS, KEKOA_STEP = (720, 1000), 1.12
+# By colour, not brightness (Sam, 12-13: "Kekoa should use the shadow line"):
+# sunlit grass is warm (red minus blue > 25), shade bluish, whatever the
+# exposure. First sun at Red Hill = the near hill (x 0-700, rows 750-1000) at
+# half or more sunlit, sun 3 deg+ up. 12-13: 0% at 07:39, 62% at 07:48.
+KEKOA_NEAR = ((750, 1000), (0, 700))
 KULA_AG_SUN_MIN = 100
 
 
@@ -3745,18 +3770,22 @@ def log_kekoa_light(now: datetime) -> None:
     cam = next(c for c in kekoa_site().get("cameras", []) if c.get("cameraId") == KEKOA_SOUTH)
     old = pd.read_csv(KEKOA_LIGHT, dtype={"date": str, "time": str}) if KEKOA_LIGHT.exists() else pd.DataFrame(
         columns=["date", "time", "pasture"])
-    seen = set(zip(old.date, old.time))
+    done = old[old["near_warm"].notna()] if "near_warm" in old else old.iloc[0:0]
+    seen = set(zip(done.date, done.time))
     new = []
     for im in cam.get("currentImages") or []:
         t = pd.Timestamp(im["imageDatetime"]).tz_convert(HST).tz_localize(None)
         if (f"{t:%Y-%m-%d}", f"{t:%H:%M}") in seen or not ("06:00" <= f"{t:%H:%M}" <= "10:00"):
             continue
-        g = np.asarray(Image.open(BytesIO(requests.get(im["imageUri"], timeout=30).content)).convert("L"), float)
+        rgb = np.asarray(Image.open(BytesIO(requests.get(im["imageUri"], timeout=30).content)).convert("RGB"), float)
+        g = rgb.mean(axis=2)
+        nr = rgb[KEKOA_NEAR[0][0]:KEKOA_NEAR[0][1], KEKOA_NEAR[1][0]:KEKOA_NEAR[1][1]]
         new.append({"date": f"{t:%Y-%m-%d}", "time": f"{t:%H:%M}",
-                    "pasture": round(float(g[KEKOA_PASTURE_ROWS[0]:KEKOA_PASTURE_ROWS[1]].mean()), 1)})
+                    "pasture": round(float(g[KEKOA_PASTURE_ROWS[0]:KEKOA_PASTURE_ROWS[1]].mean()), 1),
+                    "near_warm": round(float(((nr[..., 0] - nr[..., 2]) > 25).mean()), 3)})
     allr = pd.concat([old, pd.DataFrame(new)], ignore_index=True) if new else old
     cut = f"{now - timedelta(days=30):%Y-%m-%d}"
-    allr[allr.date >= cut].drop_duplicates(["date", "time"]).sort_values(["date", "time"]).to_csv(KEKOA_LIGHT, index=False)
+    allr[allr.date >= cut].drop_duplicates(["date", "time"], keep="last").sort_values(["date", "time"]).to_csv(KEKOA_LIGHT, index=False)
 
 
 def kekoa_first_light(day: str):
@@ -3768,9 +3797,10 @@ def kekoa_first_light(day: str):
     # +14%), so only steps with the sun 3 deg+ above the horizon at Red Hill count.
     up = [sampler.solar_elevation(pd.Timestamp(f"{day} {t}").tz_localize(HST).tz_convert("UTC").to_pydatetime(),
                                   20.79729, -156.31142) >= 3 for t in k.time]
-    v = k.pasture.tolist()
-    for i in range(1, len(v) - 1):
-        if up[i] and v[i] >= KEKOA_STEP * v[i - 1] and v[i + 1] >= v[i] * 0.97:
+    if "near_warm" not in k:
+        return ""
+    for i, (w, ok) in enumerate(zip(k.near_warm.tolist(), up)):
+        if ok and w == w and w >= 0.5:
             return k.time.iloc[i]
     return ""
 
@@ -3838,7 +3868,7 @@ def log_puun_frames(now: datetime) -> None:
     old = pd.read_csv(PUUN_FRAMES, dtype={"date": str, "time": str}) if PUUN_FRAMES.exists() else pd.DataFrame(
         columns=["date", "time", "bright", "far", "near", "in_cloud"])
     # A frame logged before the Kula column existed is read again while FAA still has it.
-    done = old[old["kula_ground"].notna()] if "kula_ground" in old else old.iloc[0:0]
+    done = old[old["valley_ground"].notna()] if "valley_ground" in old else old.iloc[0:0]
     seen = set(zip(done.date, done.time))
     new = []
     for im in cam.get("currentImages") or []:
@@ -3858,6 +3888,8 @@ def log_puun_frames(now: datetime) -> None:
                         ~white[PUUN_KULA_ROWS[0]:PUUN_KULA_ROWS[1], :PUUN_KULA_X]].mean()), 1),
                     "near_ground": round(float(np.concatenate([a.mean(axis=2)[PUUN_GROUND[0][0]:PUUN_GROUND[0][1], c0:c1]
                                                                for c0, c1 in PUUN_GROUND[1]], axis=1).mean()), 1),
+                    "valley_ground": round(float(a.mean(axis=2)[PUUN_VALLEY[0][0]:PUUN_VALLEY[0][1],
+                                                               PUUN_VALLEY[1][0]:PUUN_VALLEY[1][1]].mean()), 1),
                     "in_cloud": _puun_in_cloud(t)})
     allr = pd.concat([old, pd.DataFrame(new)], ignore_index=True) if new else old
     allr = allr.drop_duplicates(["date", "time"], keep="last")
@@ -3875,8 +3907,8 @@ def log_puun_frames(now: datetime) -> None:
            "page_first": "" if fc is None else f"{fc // 60:02d}:{fc % 60:02d}",
            "puun_frames": int((today.bright >= PUUN_DAY_BRIGHT).sum()),
            "puun_in_cloud": int((today.in_cloud.astype(str) == "1").sum()),
-           "first_light_kula": _first_light(today, "kula_ground"),
-           "first_light_cam": _first_light(today, "near_ground"),
+           "light_valley": _lit_time(today, "valley_ground"),
+           "light_kula": _lit_time(today, "kula_ground"),
            "puun_fog": int((today["view"] == "fog").sum()) if "view" in today else "",
            "puun_veil": int((today["view"] == "veil").sum()) if "view" in today else ""}
     row["first_light_kekoa"] = safely(kekoa_first_light, day) or ""
@@ -3884,8 +3916,10 @@ def log_puun_frames(now: datetime) -> None:
     ka = row["first_sun_kula_ag"]
     fk0 = row["puun_kula"]
     row["kula_ag_sun_to_kula_min"] = ((int(fk0[:2]) * 60 + int(fk0[3:])) - (int(ka[:2]) * 60 + int(ka[3:]))) if ka and fk0 else ""
-    fl, fk = row["first_light_kula"], row["puun_kula"]
-    row["light_to_kula_min"] = ((int(fk[:2]) * 60 + int(fk[3:])) - (int(fl[:2]) * 60 + int(fl[3:]))) if fl and fk else ""
+    m = lambda hm: int(hm[:2]) * 60 + int(hm[3:])
+    lv, lk, fk = row["light_valley"], row["light_kula"], row["puun_kula"]
+    row["valley_to_kula_light_min"] = m(lk) - m(lv) if lv and lk else ""
+    row["light_to_kula_min"] = m(fk) - m(lk) if lk and fk else ""
     log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str) if FIRST_CLOUD_LOG.exists() else pd.DataFrame(columns=list(row))
     log = pd.concat([log[log.date != day], pd.DataFrame([row])], ignore_index=True).sort_values("date")
     log.to_csv(FIRST_CLOUD_LOG, index=False)
