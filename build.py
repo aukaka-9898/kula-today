@@ -3858,7 +3858,7 @@ def _first_cloud(rows: pd.DataFrame, col: str, need: float, run: int = 2):
     return ""
 
 
-def log_puun_frames(now: datetime) -> None:
+def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
     from io import BytesIO
     from PIL import Image
     site, cam_id = PUUN_W
@@ -3917,6 +3917,16 @@ def log_puun_frames(now: datetime) -> None:
     fk0 = row["puun_kula"]
     row["kula_ag_sun_to_kula_min"] = ((int(fk0[:2]) * 60 + int(fk0[3:])) - (int(ka[:2]) * 60 + int(ka[3:]))) if ka and fk0 else ""
     m = lambda hm: int(hm[:2]) * 60 + int(hm[3:])
+    # The page's own drainage-end and upslope-on times beside the light (Sam,
+    # 12-13: "Upslope should begin shortly after the cam calls" -> "add it to
+    # the log. Experience tells me the timing is good"). Stations are read in
+    # 15-minute steps and the upslope needs two of them, so +-15 min.
+    up, drain = (safely(upslope_since, obs) or (None, None)) if obs is not None and len(obs) else (None, None)
+    row["drainage_end"] = f"{drain:%H:%M}" if drain is not None else ""
+    row["upslope_on"] = f"{up:%H:%M}" if up is not None else ""
+    lk0 = row["light_kula"]
+    row["light_to_drainage_end_min"] = m(row["drainage_end"]) - m(lk0) if lk0 and row["drainage_end"] else ""
+    row["light_to_upslope_min"] = m(row["upslope_on"]) - m(lk0) if lk0 and row["upslope_on"] else ""
     lv, lk, fk = row["light_valley"], row["light_kula"], row["puun_kula"]
     row["valley_to_kula_light_min"] = m(lk) - m(lv) if lv and lk else ""
     row["light_to_kula_min"] = m(fk) - m(lk) if lk and fk else ""
@@ -6403,7 +6413,7 @@ def build() -> str:
     entries = safely(log_line, now, pos) or []
     safely(log_cameras, now)
     safely(log_kekoa_light, now)
-    safely(log_puun_frames, now)
+    safely(log_puun_frames, now, obs)
     safely(log_soil, now)
     if len(obs):
         safely(log_north_push, obs, now)
