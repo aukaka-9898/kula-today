@@ -1,17 +1,17 @@
 {
- "made": "2026-12-13 20:19",
+ "made": "2026-12-14 06:07",
  "flags": [
   "Per-station forecast base: 76 days logged. On the later half, per-station corrections miss the derived base by 427 ft typically, the page's Kula Ag + 0 ft by 536 ft. Ready to decide whether to switch.",
-  "Accuracy: the thermal forecast ran 0.7 steps strong over 30 days (right on 11). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
+  "Accuracy: the thermal forecast ran 0.7 steps strong over 30 days (right on 12). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
   "Derived vs camera: 30 days with camera readings; derived ran -220 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season.",
   "Monthly rule check (2026-11): Shape of the day: the flow-class shape beat the month's shape by 40 ft this month -- see the monthly report."
  ],
  "stats": {
-  "base_days": 28,
-  "base_mean": -6,
-  "base_raw_mean": -6,
-  "base_sd": 693,
-  "base_morning": -53,
+  "base_days": 27,
+  "base_mean": -2,
+  "base_raw_mean": -2,
+  "base_sd": 697,
+  "base_morning": -46,
   "base_afternoon": 46,
   "alert_days": 9,
   "alert_hits": 0,
@@ -26,9 +26,9 @@
    "base_typical": 400.0,
    "base_bias": -60.0,
    "thermal_n": 30,
-   "thermal_right": 11,
+   "thermal_right": 12,
    "thermal_within_one": 27,
-   "thermal_bias": 0.73,
+   "thermal_bias": 0.7,
    "rules": {
     "B2": [
      0,
