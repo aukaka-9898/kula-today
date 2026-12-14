@@ -3780,15 +3780,17 @@ date,time,camera_ft,spread_ft,why,derived_ft
 2026-12-14,09:00,,,slope clear,
 2026-12-14,09:17,,,slope clear,
 2026-12-14,09:08,,,slope clear,
-2026-12-14,09:35,,,slope clear,
-2026-12-14,09:26,,,slope clear,
-2026-12-14,09:43,,,slope clear,
-2026-12-14,10:00,,,slope clear,
-2026-12-14,09:52,,,slope clear,
-2026-12-14,10:17,,,slope clear,
-2026-12-14,10:09,,,slope clear,
-2026-12-14,10:35,,,slope clear,
-2026-12-14,10:26,,,slope clear,
-2026-12-14,10:44,,,slope clear,
+2026-12-14,09:35,,,slope clear,4600
+2026-12-14,09:26,,,slope clear,4600
+2026-12-14,09:43,,,slope clear,4740
+2026-12-14,10:00,,,slope clear,4770
+2026-12-14,09:52,,,slope clear,4740
+2026-12-14,10:17,,,slope clear,4890
+2026-12-14,10:09,,,slope clear,4890
+2026-12-14,10:35,,,slope clear,4860
+2026-12-14,10:26,,,slope clear,4860
+2026-12-14,10:44,,,slope clear,4960
 2026-12-14,11:01,,,bright,
-2026-12-14,10:52,,,slope clear,
+2026-12-14,10:52,,,slope clear,4960
+2026-12-14,11:18,5390.0,100.0,,
+2026-12-14,11:09,5290.0,130.0,,
