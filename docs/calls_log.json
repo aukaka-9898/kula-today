@@ -638,10 +638,10 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Light",
-"made": "2026-12-15 10:22",
+"made": "2026-12-15 10:37",
 "ft": 5100.0,
 "but": null,
-"rh_jump": -1,
+"rh_jump": null,
 "ft_blend": null,
 "three_day": true
 }
