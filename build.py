@@ -786,7 +786,7 @@ def summary(obs: pd.DataFrame, ladder, up, verdict, pos, west, now: datetime,
     if upslope_on and cu_clear:
         # No cloud yet: a "cloudbase rising/falling" sentence would describe
         # cloud that isn't there (Sam, 2026-10-14).
-        out.append("No cumulus over the slope yet.")
+        out.append("No Kula cumulus.")      # Sam, 12-15
     elif not core.empty and upslope_on:            # no base talk outside the upslope
         t = core.observed.max()
         # The trend describes the END of the chart's line: the last 30 minutes,
@@ -1686,6 +1686,16 @@ RIDGE_CLOUD = 0.06            # share of the band that is cloud (first clouds); 
                               # Sam's first-cumulus calls within 8-17 min on 10-20/21/22 (0.05 took
                               # 10-20's altocumulus at 09:40; 0.10 ran up to 27 min late)
 RIDGE_BEHIND = 0.10           # share of columns with cloud behind the crest (P1)
+# Sky-relative check (Sam, 12-15: "Fix Kekoa"). The pale dawn sky above the
+# crest and the afternoon haze under the December sun pass the cloud mask: on
+# cloudless 12-15 the page said "Cumulus in view since 07:58" (dawn sky, 23%
+# at window open) and the afternoon crept to 6-11%. When Kekoa's base reader
+# sees the slope clear in that frame, crest cloud must also be 25 levels
+# brighter than the sky 60-110 rows above it. Not when the slope is hidden or
+# grey (11-27 front morning: the sky above was the same cloud). Archive check
+# 11-26..12-15: 12-15 no call (was 13:29 on the archived afternoon), 11-26
+# +9 min, 12-12 +8 min, 11-27/11-28/12-13/12-14 unchanged.
+RIDGE_SKY_MARGIN = 25
 # The camera's own base, logged beside derived (Sam, 2026-10-23: "implement
 # option 2" -- derived ran 730 ft under his blind calls on a high day while
 # the camera was within ~120 ft). Numbers only, nothing on the page, no images
@@ -1723,6 +1733,23 @@ def ridge_fraction(jpeg: bytes) -> float:
     return n / t
 
 
+def ridge_fraction_rel(jpeg: bytes) -> float:
+    """ridge_fraction counting only cloud RIDGE_SKY_MARGIN brighter than the sky above it."""
+    from PIL import Image
+    import io
+    a = np.asarray(Image.open(io.BytesIO(jpeg)).convert("RGB"), dtype=float)
+    m = a.mean(axis=2)
+    sat = (a.max(axis=2) - a.min(axis=2)) / np.maximum(a.max(axis=2), 1)
+    cl = (m > 165) & (sat < 0.18)
+    xs, sk = _kekoa_skyline()
+    n = t = 0
+    for x, s in zip(xs, sk):
+        ref = float(np.median(m[max(s - 110, 0):max(s - 60, 1), x]))
+        c = cl[s - 30:s + 50, x] & (m[s - 30:s + 50, x] >= ref + RIDGE_SKY_MARGIN)
+        n, t = n + int(c.sum()), t + c.size
+    return n / t
+
+
 def ridge_behind(jpeg: bytes) -> float:
     """Share of columns with cloud just above the crest and the ridge under
     it still dark: cloud behind the ridge, its silhouette showing."""
@@ -1756,6 +1783,7 @@ def log_ridge(now: datetime) -> None:
     if log.get("date") != today:
         log = {"date": today, "points": {}, "behind": {}}
     log.setdefault("behind", {})
+    log.setdefault("rel", {})
     cam = next(c for c in kekoa_site().get("cameras", []) if c.get("cameraId") == KEKOA_SOUTH)
     for im in cam.get("currentImages") or []:
         t = pd.Timestamp(im["imageDatetime"]).tz_convert(HST)
@@ -1766,11 +1794,16 @@ def log_ridge(now: datetime) -> None:
         r.raise_for_status()
         log["points"][hm] = round(ridge_fraction(r.content), 3)
         log["behind"][hm] = round(ridge_behind(r.content), 3)
+        log["rel"][hm] = round(ridge_fraction_rel(r.content), 3)
         if "07:00" <= hm <= "17:30":
             safely(log_camera_base, today, hm, r.content)
     start = morning_start(now.date())
-    pts = sorted((k, v) for k, v in log["points"].items() if k >= start)
-    first = next((a[0] for a, b in zip(pts, pts[1:]) if a[1] >= RIDGE_CLOUD and b[1] >= RIDGE_CLOUD), None)
+    cr = safely(camera_rows, today)
+    why = dict(zip(cr.time, cr.why.fillna(""))) if cr is not None and len(cr) else {}
+    cloud = lambda k, v: v >= RIDGE_CLOUD and (why.get(k) != "slope clear"
+                                               or log["rel"].get(k, v) >= RIDGE_CLOUD)
+    pts = sorted((k, cloud(k, v)) for k, v in log["points"].items() if k >= start)
+    first = next((a[0] for a, b in zip(pts, pts[1:]) if a[1] and b[1]), None)
     log["first_cloud"] = first
     end = f"{pd.Timestamp(f'{now.date()} {start}') + pd.Timedelta(minutes=RIDGE_WINDOW_MIN):%H:%M}"
     early = {k: v for k, v in log["behind"].items() if start <= k <= end}
@@ -3870,6 +3903,64 @@ def _first_cloud(rows: pd.DataFrame, col: str, need: float, run: int = 2):
     return ""
 
 
+# First launch, logged only (Sam, 12-13: "Scope adding first launch time based on
+# upslope commencement" -> "Ferns and Treeline, each"; 12-15: "add them"). Per
+# launch: first direct sun by terrain (DEM horizon toward sunrise, cached in
+# tools/launch_horizons.json, + NOAA sun position), the upslope at the
+# launch-height station, and "launchable" = the later of the two (a first
+# rule, to be checked against Sam). Stations: Crater Rd (4,317 ft) for
+# Treeline (~4,680), Kamehamenui 1 (6,601 ft, hourly) for Ferns (~6,390).
+LAUNCH_STATION = {"Treeline": "052HE", "Ferns": "KMEH1"}
+
+
+@functools.cache
+def _launch_horizons() -> dict:
+    return json.loads((HERE / "tools" / "launch_horizons.json").read_text(encoding="utf-8"))
+
+
+def _sun_el_az(t_utc: datetime, lat: float, lon: float) -> tuple:
+    n, hr = t_utc.timetuple().tm_yday, t_utc.hour + t_utc.minute / 60
+    g = 2 * math.pi / 365 * (n - 1 + (hr - 12) / 24)
+    eot = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g)
+                    - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    dec = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g)
+           + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    ha, la = math.radians((hr * 60 + eot + 4 * lon) / 4 - 180), math.radians(lat)
+    el = math.degrees(math.asin(math.sin(la) * math.sin(dec) + math.cos(la) * math.cos(dec) * math.cos(ha)))
+    az = (math.degrees(math.atan2(math.sin(ha), math.cos(ha) * math.sin(la) - math.tan(dec) * math.cos(la))) + 180) % 360
+    return el, az
+
+
+def launch_first_sun(day: str) -> dict:
+    """{"Treeline": "HH:MM", "Ferns": "HH:MM"}: first minute the sun clears the
+    terrain horizon at each launch (12-13: Treeline 08:16, Ferns 08:19)."""
+    y, mo, d = map(int, day.split("-"))
+    out = {}
+    for name, h in _launch_horizons().items():
+        for m in range(5 * 60, 11 * 60):
+            t = datetime(y, mo, d, m // 60, m % 60, tzinfo=HST).astimezone(timezone.utc)
+            el, az = _sun_el_az(t, h["lat"], h["lon"])
+            if el > 0 and el >= float(np.interp(az, h["az"], h["horizon_deg"])):
+                out[name] = f"{m // 60:02d}:{m % 60:02d}"
+                break
+    return out
+
+
+def station_upslope_on(obs: pd.DataFrame, sid: str) -> str:
+    """First of two reported steps in a row (15-minute vector means, 06:00-13:00)
+    with the station's wind from the upslope sector at 2 mph or more."""
+    st = obs[obs.station_id == sid].dropna(subset=["wind_dir", "wind_mph"])
+    st = st[st.observed.dt.hour.between(6, 12)]
+    if st.empty:
+        return ""
+    r = np.radians(st.wind_dir)
+    st = st.assign(t=st.observed.dt.floor("15min"), u=st.wind_mph * np.sin(r), v=st.wind_mph * np.cos(r))
+    g = st.groupby("t")[["u", "v"]].mean()
+    d = np.degrees(np.arctan2(g.u, g.v)) % 360
+    ok = (d.between(FIT_UP_FROM, 320) & (np.hypot(g.u, g.v) >= 2)).tolist()
+    return next((f"{g.index[i]:%H:%M}" for i in range(len(ok) - 1) if ok[i] and ok[i + 1]), "")
+
+
 def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
     from io import BytesIO
     from PIL import Image
@@ -3952,6 +4043,13 @@ def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
     lv, lk, fk = row["light_valley"], row["light_kula"], row["puun_kula"]
     row["valley_to_kula_light_min"] = m(lk) - m(lv) if lv and lk else ""
     row["light_to_kula_min"] = m(fk) - m(lk) if lk and fk else ""
+    sun = safely(launch_first_sun, day) or {}
+    for name, sid in LAUNCH_STATION.items():
+        k = name.lower()
+        fs = sun.get(name, "")
+        su = (safely(station_upslope_on, obs, sid) or "") if obs is not None and len(obs) else ""
+        row[f"first_sun_{k}"], row[f"station_upslope_{k}"] = fs, su
+        row[f"launchable_{k}"] = max(fs, su) if fs and su else ""
     log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str) if FIRST_CLOUD_LOG.exists() else pd.DataFrame(columns=list(row))
     log = pd.concat([log[log.date != day], pd.DataFrame([row])], ignore_index=True).sort_values("date")
     log.to_csv(FIRST_CLOUD_LOG, index=False)
@@ -5454,6 +5552,17 @@ def cumulus_seen_today(now: datetime) -> bool:
     return False
 
 
+CU_BY_CAMERA = False
+
+
+def cameras_reading_today(now: datetime) -> bool:
+    """Kekoa South frames read today: at least three since the morning window opened."""
+    log = json.loads(RIDGE_FILE.read_text(encoding="utf-8"))
+    start = (log.get("morning_window") or [None])[0]
+    return (log.get("date") == f"{now:%Y-%m-%d}" and start is not None
+            and sum(1 for k in log.get("points", {}) if k >= start) >= 3)
+
+
 def first_cumulus_min(day: datetime):
     """Minute of the day the ridge log called first cloud, or None."""
     log = json.loads(RIDGE_FILE.read_text(encoding="utf-8"))
@@ -6192,6 +6301,16 @@ def build() -> str:
     # small cumulus don't shade the stations and come and go in the frames).
     if cu_clear and safely(cumulus_seen_today, now):
         cu_clear = False
+    # Cameras first (Sam, 12-13: "So it was based only on radiometers. Now we
+    # know better"): while Kekoa's frames are being read today, cumulus is what
+    # the cameras have seen (Kekoa's ridge or Puunianiau's Kula band), and the
+    # sunlight readings only stand in when they aren't.
+    global CU_BY_CAMERA
+    CU_BY_CAMERA = False
+    if up is not None and safely(cameras_reading_today, now):
+        seen = safely(cumulus_seen_today, now)
+        if seen is not None:
+            cu_clear, CU_BY_CAMERA = not seen, True
     global WET_CAUSE
     WET_CAUSE = safely(wet_cause, now)
     mc = safely(morning_cloud, obs, now) if up is None and 6 <= now.hour < 12 and len(obs) else None
@@ -6268,9 +6387,13 @@ def build() -> str:
         base_html = (f'Not yet<div class="sub">Derived once the upslope sets in, '
                      f"usually about {UPSLOPE_TYPICAL[now.month]}. Today's call is in the Forecast panel</div>")
     elif base and cu_clear:
-        base_html = (f'No cumulus yet<div class="sub">They would form near about '
+        # Sam, 12-15 ("No Kula cumulus"): on 12-15, a cloudless day, the page
+        # had said "About 5,300 ft ... Cumulus in view since 07:58".
+        seen_by = ("the cameras have seen none over the slope today" if CU_BY_CAMERA
+                   else "no cloud over the slope in the sunlight readings")
+        base_html = (f'<span class="num">No Kula cumulus</span><div class="sub">They would form near about '
                      f'{ft(round(base["mid"], -2))} ft, the condensation level derived from '
-                     f'the stations; no cloud over the slope in the sunlight readings</div>')
+                     f'the stations ({base["n"]} stations, {base["at"]:%H:%M}); {seen_by}</div>')
     elif evening and evening[0] in ("over", "drain"):
         # Same for the evening: once the slope is losing heat the stations
         # read the drainage layer, not a cloudbase (Sam: gate the evening).
