@@ -1,18 +1,18 @@
 {
- "made": "2026-12-15 21:40",
+ "made": "2026-12-16 05:55",
  "flags": [
   "Per-station forecast base: 77 days logged. On the later half, per-station corrections miss the derived base by 423 ft typically, the page's Kula Ag + 0 ft by 531 ft. Ready to decide whether to switch.",
-  "Accuracy: the thermal forecast ran 0.6 steps strong over 30 days (right on 12). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
-  "Derived vs camera: 30 days with camera readings; derived ran -210 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season.",
+  "Accuracy: the thermal forecast ran 0.6 steps strong over 30 days (right on 12). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now -0.5 F, self-adjusting over 30 days) before changing it.",
+  "Derived vs camera: 29 days with camera readings; derived ran -220 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season.",
   "Monthly rule check (2026-11): Shape of the day: the flow-class shape beat the month's shape by 40 ft this month -- see the monthly report."
  ],
  "stats": {
-  "base_days": 27,
-  "base_mean": 19,
-  "base_raw_mean": 19,
-  "base_sd": 679,
-  "base_morning": -14,
-  "base_afternoon": 45,
+  "base_days": 26,
+  "base_mean": 33,
+  "base_raw_mean": 33,
+  "base_sd": 689,
+  "base_morning": -2,
+  "base_afternoon": 62,
   "alert_days": 9,
   "alert_hits": 0,
   "intrusions_missed": 0,
@@ -22,9 +22,9 @@
   "station_days": 77,
   "accuracy": {
    "base_n": 30,
-   "base_within": 19,
-   "base_typical": 410.0,
-   "base_bias": -70.0,
+   "base_within": 18,
+   "base_typical": 420.0,
+   "base_bias": -80.0,
    "thermal_n": 30,
    "thermal_right": 12,
    "thermal_within_one": 27,
@@ -43,8 +43,8 @@
      1
     ]
    },
-   "camera_days": 30,
-   "derived_minus_camera": -210.0,
+   "camera_days": 29,
+   "derived_minus_camera": -220.0,
    "pilots": false
   }
  }
