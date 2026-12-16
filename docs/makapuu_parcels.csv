@@ -10367,3 +10367,8 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-15,16:23,Nonokio,15:50,74.6,61.3,own,3050.0,-0.51,Flat,"Cloud base no higher than about 3,000–3,300 ft along the ridge. Konahuanui is clear, with cloud just above it.",2620.0
 2026-12-15,16:23,Mokuhano,15:50,75.5,60.9,own,3330.0,-0.98,Flat,"Cloud base no higher than about 3,000–3,300 ft along the ridge. Konahuanui is clear, with cloud just above it.",2620.0
 2026-12-15,16:23,Moku o Loe,16:18,75.4,,,,,,"Cloud base no higher than about 3,000–3,300 ft along the ridge. Konahuanui is clear, with cloud just above it.",2620.0
+2026-12-15,16:38,Kaneohe runway,15:57,75.9,60.1,own,3610.0,-1.13,Flat,"Cloud base no higher than about 3,000–3,500 ft along the ridge. Konahuanui is clear, with cloud just above it.",2640.0
+2026-12-15,16:38,Heeia,15:30,75.1,65.5,own,2200.0,-1.11,Flat,"Cloud base no higher than about 3,000–3,500 ft along the ridge. Konahuanui is clear, with cloud just above it.",2640.0
+2026-12-15,16:38,Nonokio,16:10,74.5,61.6,own,2920.0,0.05,Flat,"Cloud base no higher than about 3,000–3,500 ft along the ridge. Konahuanui is clear, with cloud just above it.",2640.0
+2026-12-15,16:38,Mokuhano,16:10,75.3,61.2,own,3220.0,-0.88,Flat,"Cloud base no higher than about 3,000–3,500 ft along the ridge. Konahuanui is clear, with cloud just above it.",2640.0
+2026-12-15,16:38,Moku o Loe,16:30,75.2,,,,,,"Cloud base no higher than about 3,000–3,500 ft along the ridge. Konahuanui is clear, with cloud just above it.",2640.0
