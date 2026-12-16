@@ -15,6 +15,7 @@ import html
 import json
 import math
 import re
+import shutil
 import os
 import sys
 import time
@@ -3679,6 +3680,13 @@ def log_cameras(now: datetime) -> None:
 PUUN_FRAMES = HERE / "docs" / "puun_frames.csv"
 FIRST_CLOUD_LOG = HERE / "docs" / "first_cloud_log.csv"
 PUUN_W = (850, 13104)
+# Morning frames kept for the first-cloud blind test (Sam, 2026-12-15: "I thought the app
+# was going to capture mornings for testing"; his PC, which runs tools/camcapture.py, is
+# usually shut down overnight). Outside docs/ so Pages doesn't serve them; ~1.5 MB a day,
+# 30 days kept in the tree (git history keeps the rest) -- stop once the test has its days.
+PUUN_SAVE_DIR = HERE / "frames" / "puun_west"
+PUUN_SAVE_HOURS = ("05:30", "12:30")
+PUUN_SAVE_DAYS = 30
 PUUN_FAR, PUUN_NEAR = (296, 320), (320, 440)
 PUUN_FAR_MIN, PUUN_NEAR_MIN, PUUN_DAY_BRIGHT = 0.01, 0.005, 90
 # The Kula band (Sam, 12-13: "Puuanianiau at 1952 looks like the first actual
@@ -3688,6 +3696,10 @@ PUUN_FAR_MIN, PUUN_NEAR_MIN, PUUN_DAY_BRIGHT = 0.01, 0.005, 90
 # the Kula slope) stayed 0.00-0.08% until 09:52, then 2.3% -- Sam's call.
 # One frame at 1%+ counts (Kula's first cumulus come and go: 10:05 0.13%).
 PUUN_KULA_ROWS, PUUN_KULA_X, PUUN_KULA_MIN = (325, 420), 470, 0.01
+# No Puunianiau first-cloud call after 13:00: the camera looks west, and on the cloudless
+# 12-15 afternoon the sun and haze read as cloud (Kula band 2.9% at 13:44 -> 31% by
+# 16:36) while every morning stayed clean (Sam, 12-15: "push both").
+PUUN_LAST_CALL = "13:00"
 # Is the camera socked in? Judged on the frame itself, every frame all day
 # (Sam, 12-13: "switch to the image test", "fog-check should run all day ...
 # because puuanianiau may clear off and on"). FAA's visibility is one figure
@@ -3850,7 +3862,7 @@ def _first_cloud(rows: pd.DataFrame, col: str, need: float, run: int = 2):
     if col not in rows:
         return ""
     ok = ~rows["view"].isin(["fog", "dark"]) if "view" in rows else rows.in_cloud.astype(str) != "1"
-    r = rows[(rows.bright >= PUUN_DAY_BRIGHT) & ok].dropna(subset=[col]).sort_values("time")
+    r = rows[(rows.bright >= PUUN_DAY_BRIGHT) & ok & (rows.time < PUUN_LAST_CALL)].dropna(subset=[col]).sort_values("time")
     hit = (r[col] >= need).tolist()
     for i in range(len(hit) - run + 1):
         if all(hit[i:i + run]):
@@ -3876,7 +3888,13 @@ def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
         key = (f"{t:%Y-%m-%d}", f"{t:%H:%M}")
         if key in seen:
             continue
-        a = np.asarray(Image.open(BytesIO(requests.get(im["imageUri"], timeout=30).content)).convert("RGB"), float)
+        raw = requests.get(im["imageUri"], timeout=30).content
+        if PUUN_SAVE_HOURS[0] <= key[1] <= PUUN_SAVE_HOURS[1]:
+            f = PUUN_SAVE_DIR / key[0] / f"{key[1].replace(':', '')}.jpg"
+            if not f.exists():
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(raw)
+        a = np.asarray(Image.open(BytesIO(raw)).convert("RGB"), float)
         mn, mx = a.min(axis=2), a.max(axis=2)
         white = (mn >= 185) & (mx - mn <= 35)
         new.append({"date": key[0], "time": key[1], "bright": round(float(a.mean()), 1),
@@ -3896,6 +3914,10 @@ def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
     cut = f"{now - timedelta(days=30):%Y-%m-%d}"
     allr = allr[allr.date >= cut].sort_values(["date", "time"])
     allr.to_csv(PUUN_FRAMES, index=False)
+    keep = f"{now - timedelta(days=PUUN_SAVE_DAYS):%Y-%m-%d}"
+    for d in (PUUN_SAVE_DIR.iterdir() if PUUN_SAVE_DIR.exists() else []):
+        if d.is_dir() and d.name < keep:
+            shutil.rmtree(d, ignore_errors=True)
     day = f"{now:%Y-%m-%d}"
     today = allr[allr.date == day]
     if today.empty:
