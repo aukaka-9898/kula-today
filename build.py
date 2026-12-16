@@ -3908,9 +3908,12 @@ def _first_cloud(rows: pd.DataFrame, col: str, need: float, run: int = 2):
 # launch: first direct sun by terrain (DEM horizon toward sunrise, cached in
 # tools/launch_horizons.json, + NOAA sun position), the upslope at the
 # launch-height station, and "launchable" = the later of the two (a first
-# rule, to be checked against Sam). Stations: Crater Rd (4,317 ft) for
-# Treeline (~4,680), Kamehamenui 1 (6,601 ft, hourly) for Ferns (~6,390).
-LAUNCH_STATION = {"Treeline": "052HE", "Ferns": "KMEH1"}
+# rule, to be checked against Sam). Stations: MECO Waipoli Rd (3,542 ft, on
+# the launch road 1.4 km from Treeline, ~4,680) and Kula 1 (6,554 ft, hourly,
+# 2 km from Ferns, ~6,390). Not Kamehamenui 1 (sits in the trades over the
+# top: E 29 mph g43 at 17:48 on 12-15) and not Crater Rd for the call (its
+# drainage reads 145-180 deg); Crater Rd is logged beside for comparison.
+LAUNCH_STATION = {"Treeline": "006HE", "Ferns": "KLFH1"}
 
 
 @functools.cache
@@ -3948,7 +3951,8 @@ def launch_first_sun(day: str) -> dict:
 
 def station_upslope_on(obs: pd.DataFrame, sid: str) -> str:
     """First of two reported steps in a row (15-minute vector means, 06:00-13:00)
-    with the station's wind from the upslope sector at 2 mph or more."""
+    with the station's wind from 190-320 deg (upslope_since's sector, clear of
+    the SSE drainage) at 0.5 mph or more (Waipoli Rd's upslope runs 1-2 mph)."""
     st = obs[obs.station_id == sid].dropna(subset=["wind_dir", "wind_mph"])
     st = st[st.observed.dt.hour.between(6, 12)]
     if st.empty:
@@ -3957,7 +3961,7 @@ def station_upslope_on(obs: pd.DataFrame, sid: str) -> str:
     st = st.assign(t=st.observed.dt.floor("15min"), u=st.wind_mph * np.sin(r), v=st.wind_mph * np.cos(r))
     g = st.groupby("t")[["u", "v"]].mean()
     d = np.degrees(np.arctan2(g.u, g.v)) % 360
-    ok = (d.between(FIT_UP_FROM, 320) & (np.hypot(g.u, g.v) >= 2)).tolist()
+    ok = (d.between(190, 320) & (np.hypot(g.u, g.v) >= 0.5)).tolist()
     return next((f"{g.index[i]:%H:%M}" for i in range(len(ok) - 1) if ok[i] and ok[i + 1]), "")
 
 
@@ -4050,6 +4054,8 @@ def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
         su = (safely(station_upslope_on, obs, sid) or "") if obs is not None and len(obs) else ""
         row[f"first_sun_{k}"], row[f"station_upslope_{k}"] = fs, su
         row[f"launchable_{k}"] = max(fs, su) if fs and su else ""
+    row["station_upslope_crater_rd"] = ((safely(station_upslope_on, obs, "052HE") or "")
+                                        if obs is not None and len(obs) else "")
     log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str) if FIRST_CLOUD_LOG.exists() else pd.DataFrame(columns=list(row))
     log = pd.concat([log[log.date != day], pd.DataFrame([row])], ignore_index=True).sort_values("date")
     log.to_csv(FIRST_CLOUD_LOG, index=False)
