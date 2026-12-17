@@ -1,5 +1,5 @@
 {
- "made": "2026-12-17 08:52",
+ "made": "2026-12-17 09:07",
  "flags": [
   "Per-station forecast base: 78 days logged. On the later half, per-station corrections miss the derived base by 420 ft typically, the page's Kula Ag + 0 ft by 529 ft. Ready to decide whether to switch.",
   "Accuracy: the thermal forecast ran 0.6 steps strong over 30 days (right on 13). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
