@@ -1,9 +1,9 @@
 {
- "made": "2026-12-18 06:52",
+ "made": "2026-12-18 07:07",
  "flags": [
   "Per-station forecast base: 79 days logged. On the later half, per-station corrections miss the derived base by 433 ft typically, the page's Kula Ag + 0 ft by 540 ft. Ready to decide whether to switch.",
   "Accuracy: the cloudbase number was within 500 ft on only 16 of 30 days (tested at 2 in 3). Suggest: look at the misses for a pattern.",
-  "Accuracy: the thermal forecast ran 0.6 steps strong over 30 days (right on 13). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
+  "Accuracy: the thermal forecast ran 0.6 steps strong over 30 days (right on 13). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now -0.6 F, self-adjusting over 30 days) before changing it.",
   "Derived vs camera: 29 days with camera readings; derived ran -230 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season.",
   "Monthly rule check (2026-11): Shape of the day: the flow-class shape beat the month's shape by 40 ft this month -- see the monthly report."
  ],
