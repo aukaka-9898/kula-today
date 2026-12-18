@@ -118,8 +118,40 @@ def _anchor(h):
     return TOP_FT - (TOP_GEOM_FT - h) * (TOP_FT - BOTTOM_FT) / (TOP_GEOM_FT - BOTTOM_GEOM_FT)
 
 
+# Below the pasture bottom (Sam, 12-17: "fix the low band too"). The stretch above
+# runs on past Sam's 3,800 ft landmark at x1.51, and the lowest rows came out
+# 2,000-2,500 ft: ground the camera sees ABOVE its own level (2,726 ft at Sam's
+# pin of the pole; level is row ~730), so impossible. 25 of 2,134 logged bases
+# were under 2,726. Below the row where a column reaches 3,800, heights now come
+# from the corrected camera geometry (camera at Sam's pin, ned10m terrain:
+# kekoa_low_band.json), slid down that column by the few pixels (3-4) that make
+# it read 3,800 at the same row; at and above the pasture nothing changes.
+LOW_BAND = HERE / "kekoa_low_band.json"
+
+
+def low_band(heights: dict) -> dict:
+    lb = json.loads(LOW_BAND.read_text(encoding="utf-8"))
+    out = {}
+    for x, col in heights.items():
+        cor = lb.get(str(x))
+        rows = sorted(int(r) for r, v in col.items() if v is not None)
+        cross = next((r for r in rows if col[r] <= BOTTOM_FT), None)
+        if not cor or cross is None:
+            out[x] = col
+            continue
+        cy = np.array(sorted(int(r) for r, v in cor.items() if v is not None))
+        ch = np.array([cor[str(r)] for r in cy], float)
+        # row where the corrected view reads this column's height at the crossing
+        below = cy >= cross - 10
+        at = float(np.interp(-col[cross], -ch[below], cy[below]))      # heights fall going down
+        dy = at - cross
+        out[x] = {r: (round(float(np.interp(int(r) + dy, cy, ch))) if v is not None and int(r) > cross else v)
+                  for r, v in col.items()}
+    return out
+
+
 def column_heights(tilt: float) -> dict:
-    return {x: {y: _anchor(g.terrain_at(x, y, tilt)[0]) for y in range(600, ROWS[1])} for x in COLS}
+    return low_band({x: {y: _anchor(g.terrain_at(x, y, tilt)[0]) for y in range(600, ROWS[1])} for x in COLS})
 
 
 # Why a frame gave no base: "top" when the edge it found was the skyline

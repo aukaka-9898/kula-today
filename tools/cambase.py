@@ -3,8 +3,9 @@ read down seven columns across Sam's box. Shared by camtest.py (blind tests)
 and build.py (logged beside derived each run). No imports from either.
 
 Heights per pixel come from kekoa_heights.json, written from camtest's
-column_heights() (camgeo + lidar slope + Sam's pasture anchors). Rewrite it
-whenever the camera geometry changes.
+column_heights() (camgeo + lidar slope + Sam's pasture anchors; below the
+pasture bottom, the corrected geometry in kekoa_low_band.json, 12-17). Rewrite
+it whenever the camera geometry changes.
 """
 import json
 from pathlib import Path
