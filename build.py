@@ -4003,7 +4003,10 @@ def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
                                                                for c0, c1 in PUUN_GROUND[1]], axis=1).mean()), 1),
                     "valley_ground": round(float(a.mean(axis=2)[PUUN_VALLEY[0][0]:PUUN_VALLEY[0][1],
                                                                PUUN_VALLEY[1][0]:PUUN_VALLEY[1][1]].mean()), 1),
-                    "in_cloud": _puun_in_cloud(t)})
+                    "in_cloud": _puun_in_cloud(t),
+                    # Bright exposure state (Sam, 12-17: "puuanianiau seems to have exposure
+                    # glitches"): share of the lower sky clipped white; >= 0.25 = bright.
+                    "sky_clip": round(float((a[230:290].min(axis=2) >= 250).mean()), 3)})
     allr = pd.concat([old, pd.DataFrame(new)], ignore_index=True) if new else old
     allr = allr.drop_duplicates(["date", "time"], keep="last")
     cut = f"{now - timedelta(days=30):%Y-%m-%d}"
@@ -4059,6 +4062,103 @@ def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
     log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str) if FIRST_CLOUD_LOG.exists() else pd.DataFrame(columns=list(row))
     log = pd.concat([log[log.date != day], pd.DataFrame([row])], ignore_index=True).sort_values("date")
     log.to_csv(FIRST_CLOUD_LOG, index=False)
+
+
+# Cloud triangulation log (Sam, 2026-12-17: "build the triangulation log"; the
+# hope: "off slope calcs might be developed"). Each Kekoa South frame from 07:00
+# to 17:30 is paired with the Puunianiau West frame within 4 minutes; every
+# cloud in one is paired with every cloud in the other (tools/triang.py) and the
+# pairings whose two heights agree within 200 ft are logged, with how many
+# other pairings would also agree ("alternatives": 0 = clean). On the blind test
+# agreement threw out every decoy but also kept two pairs Sam rejected, so
+# nothing here is used on the page; the saved frames are for Sam to confirm
+# pairs one at a time. Logged only.
+TRI_LOG = HERE / "docs" / "tri_log.csv"            # one row per agreeing pairing
+TRI_PAIRS = HERE / "docs" / "tri_pairs.csv"        # one row per frame pair checked
+TRI_SAVE_DIR = HERE / "frames" / "tri"             # Kekoa crop (x 300-1900, y 120-760) + Puunianiau frame
+TRI_HOURS = ("07:00", "17:30")
+TRI_KEEP_DAYS = 30
+TRI_PER_BUILD = 8           # frame pairs read per build, oldest first (FAA keeps ~5 h of frames)
+TRI_SAVE_PER_DAY = 12       # frame pairs saved a day (~110-170 KB each; git keeps them all)
+# puun_bright: Puunianiau's sudden bright-exposure frames (lower sky clipped white,
+# 0.43-0.50 on 12-17's clear morning vs 0.00-0.05). An overcast afternoon also
+# clips that sky gradually (12-17: 0.11 -> 0.40 by 14:19), so read the flag with
+# the view and the trend; puun_clip is logged raw for re-tuning.
+
+
+@functools.cache
+def _faa_site(site_id: int) -> dict:
+    r = requests.get(KEKOA_URL, params={"siteId": site_id}, timeout=30,
+                     headers={**cv.HEAD, "Referer": f"https://weathercams.faa.gov/cameras/state/HI/cameraSite/{site_id}/summary"})
+    r.raise_for_status()
+    return (r.json().get("payload") or {}).get("site", {})
+
+
+def log_triangulation(now: datetime) -> None:
+    from io import BytesIO
+    from PIL import Image
+    sys.path.insert(0, str(HERE / "tools"))
+    import triang
+
+    def frames(site: dict, cam_id: int) -> dict:
+        cam = next((c for c in site.get("cameras") or [] if c.get("cameraId") == cam_id), {})
+        return {pd.Timestamp(im["imageDatetime"]).tz_convert(HST).tz_localize(None).floor("min"): im["imageUri"]
+                for im in cam.get("currentImages") or []}
+
+    kf, pf = frames(kekoa_site(), KEKOA_SOUTH), frames(_faa_site(PUUN_W[0]), PUUN_W[1])
+    if not kf or not pf:
+        return
+    old = pd.read_csv(TRI_PAIRS, dtype=str) if TRI_PAIRS.exists() else pd.DataFrame(columns=["date", "kekoa"])
+    seen = set(zip(old.date, old.kekoa))
+    todo = []
+    for tk in sorted(kf):
+        if not (TRI_HOURS[0] <= f"{tk:%H:%M}" <= TRI_HOURS[1]) or (f"{tk:%Y-%m-%d}", f"{tk:%H:%M}") in seen:
+            continue
+        tp = min(pf, key=lambda t: abs(t - tk))
+        if abs((tp - tk).total_seconds()) <= triang.MAX_DT_MIN * 60:
+            todo.append((tk, tp))
+    pairs, rows = [], []
+    for tk, tp in todo[:TRI_PER_BUILD]:
+        kraw = requests.get(kf[tk], timeout=30).content
+        praw = requests.get(pf[tp], timeout=30).content
+        kim = Image.open(BytesIO(kraw)).convert("RGB")
+        ka, pa = np.asarray(kim), np.asarray(Image.open(BytesIO(praw)).convert("RGB"))
+        view = _puun_view(pa.astype(float))[0]
+        clip = triang.puun_clip(pa)
+        m = triang.match(ka, pa) if view in ("clear", "veil") and ka.mean() >= 60 else None
+        day, kt, pt = f"{tk:%Y-%m-%d}", f"{tk:%H:%M}", f"{tp:%H:%M}"
+        found = m["pairs"] if m else []
+        pairs.append({"date": day, "kekoa": kt, "puun": pt, "dt_min": round((tp - tk).total_seconds() / 60, 1),
+                      "puun_view": view, "puun_clip": round(clip, 3),
+                      "puun_bright": 1 if clip >= triang.PUUN_BRIGHT_CLIP else 0,
+                      "kekoa_clouds": m["kekoa_clouds"] if m else "", "puun_clouds": m["puun_clouds"] if m else "",
+                      "pairings": len(found), "clean": sum(p["alternatives"] == 0 for p in found)})
+        for p in found:
+            rows.append({"date": day, "kekoa": kt, "puun": pt,
+                         "lat": round(p["lat"], 4), "lon": round(p["lon"], 4), "ground_ft": round(p["ground_ft"]),
+                         "kekoa_ft": round(p["kekoa_ft"]), "puun_ft": round(p["puun_ft"]),
+                         "diff_ft": round(p["puun_ft"] - p["kekoa_ft"]),
+                         "kekoa_mi": round(p["kekoa_mi"], 2), "puun_mi": round(p["puun_mi"], 2),
+                         "alternatives": p["alternatives"],
+                         "width_kekoa_m": round(p["width_kekoa_m"]), "width_puun_m": round(p["width_puun_m"]),
+                         "kekoa_x": round(p["k"]["bx"]), "kekoa_y": p["k"]["base"],
+                         "puun_x": round(p["p"]["bx"]), "puun_y": p["p"]["base"],
+                         "puun_bright": 1 if clip >= triang.PUUN_BRIGHT_CLIP else 0})
+        d = TRI_SAVE_DIR / day
+        if found and len(list(d.glob("*_kekoa.jpg")) if d.exists() else []) < TRI_SAVE_PER_DAY:
+            d.mkdir(parents=True, exist_ok=True)
+            y0, y1, x0, x1 = triang.KEKOA_BOX
+            kim.crop((x0, y0, x1, y1)).save(d / f"{kt.replace(':', '')}_kekoa.jpg", "JPEG", quality=85)
+            (d / f"{pt.replace(':', '')}_puun.jpg").write_bytes(praw)
+    if pairs:
+        pd.concat([old, pd.DataFrame(pairs)], ignore_index=True).to_csv(TRI_PAIRS, index=False)
+    if rows:
+        log = pd.read_csv(TRI_LOG, dtype=str) if TRI_LOG.exists() else pd.DataFrame()
+        pd.concat([log, pd.DataFrame(rows)], ignore_index=True).to_csv(TRI_LOG, index=False)
+    keep = f"{now - timedelta(days=TRI_KEEP_DAYS):%Y-%m-%d}"
+    for d in (TRI_SAVE_DIR.iterdir() if TRI_SAVE_DIR.exists() else []):
+        if d.is_dir() and d.name < keep:
+            shutil.rmtree(d, ignore_errors=True)
 
 
 def camera_now(camera: str):
@@ -6644,6 +6744,8 @@ def build() -> str:
     safely(log_cameras, now)
     safely(log_kekoa_light, now)
     safely(log_puun_frames, now, obs)
+    if 7 <= now.hour < 18:
+        safely(log_triangulation, now)
     safely(log_soil, now)
     if len(obs):
         safely(log_north_push, obs, now)

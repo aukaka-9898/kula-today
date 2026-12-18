@@ -1,0 +1,16 @@
+{
+ "note": "Kekoa South for cloud triangulation (12-17): camera at Sam's Google Earth pin, 59 m N / 67 m W of FAA's listed spot (the Red Hill tank fits within 5 px there, 68 px off from FAA's); lens fitted to the clear-day ridge skyline + pasture top + Ferns clearing + tank. Reads Sam's slope landmarks 140-230 ft off, so the live base reader keeps its landmark-anchored table (kekoa_heights.json).",
+ "bearing": 182.600137,
+ "hfov": 85.571543,
+ "tilt": 10.396549,
+ "roll": -0.065277,
+ "k1": -0.244399,
+ "k2": -0.005943,
+ "cx": 0.0,
+ "cy": 0.0,
+ "lat": 20.797823,
+ "lon": -156.312066,
+ "cam_m": 836.866943,
+ "width": 1920,
+ "height": 1080
+}
