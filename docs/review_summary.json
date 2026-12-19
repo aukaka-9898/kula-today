@@ -1,5 +1,5 @@
 {
- "made": "2026-12-18 16:07",
+ "made": "2026-12-18 16:22",
  "flags": [
   "Per-station forecast base: 79 days logged. On the later half, per-station corrections miss the derived base by 433 ft typically, the page's Kula Ag + 0 ft by 540 ft. Ready to decide whether to switch.",
   "Accuracy: the cloudbase number was within 500 ft on only 16 of 30 days (tested at 2 in 3). Suggest: look at the misses for a pattern.",
