@@ -11152,3 +11152,6 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-19,17:54,Nonokio,16:40,74.2,67.9,own,1440.0,0.21,Flat,,
 2026-12-19,17:54,Mokuhano,16:40,75.1,67.4,own,1770.0,-0.47,Flat,,
 2026-12-19,17:54,Moku o Loe,17:48,74.1,,,,,,,
+2026-12-20,08:08,Kaneohe runway,07:57,73.9,64.0,own,2260.0,-0.25,Flat,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2930.0
+2026-12-20,08:08,Heeia,07:30,72.0,69.2,own,620.0,0.39,Flat,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2930.0
+2026-12-20,08:08,Moku o Loe,08:00,74.8,,,,,,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2930.0
