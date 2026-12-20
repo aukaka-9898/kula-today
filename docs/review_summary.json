@@ -1,18 +1,18 @@
 {
- "made": "2026-12-19 21:00",
+ "made": "2026-12-20 00:44",
  "flags": [
   "Per-station forecast base: 81 days logged. On the later half, per-station corrections miss the derived base by 428 ft typically, the page's Kula Ag + 0 ft by 523 ft. Ready to decide whether to switch.",
   "Accuracy: the cloudbase number was within 500 ft on only 15 of 30 days (tested at 2 in 3). Suggest: look at the misses for a pattern.",
-  "Accuracy: the thermal forecast ran 0.6 steps strong over 30 days (right on 13). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now -0.8 F, self-adjusting over 30 days) before changing it.",
-  "Derived vs camera: 29 days with camera readings; derived ran -230 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
+  "Accuracy: the thermal forecast ran 0.6 steps strong over 30 days (right on 13). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
+  "Derived vs camera: 29 days with camera readings; derived ran -240 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
  "stats": {
-  "base_days": 27,
-  "base_mean": 107,
-  "base_raw_mean": 107,
-  "base_sd": 702,
-  "base_morning": 22,
-  "base_afternoon": 170,
+  "base_days": 26,
+  "base_mean": 118,
+  "base_raw_mean": 118,
+  "base_sd": 707,
+  "base_morning": 21,
+  "base_afternoon": 200,
   "alert_days": 9,
   "alert_hits": 0,
   "intrusions_missed": 0,
@@ -23,8 +23,8 @@
   "accuracy": {
    "base_n": 30,
    "base_within": 15,
-   "base_typical": 490.0,
-   "base_bias": -50.0,
+   "base_typical": 500.0,
+   "base_bias": -60.0,
    "thermal_n": 30,
    "thermal_right": 13,
    "thermal_within_one": 28,
@@ -44,7 +44,7 @@
     ]
    },
    "camera_days": 29,
-   "derived_minus_camera": -230.0,
+   "derived_minus_camera": -240.0,
    "pilots": false
   }
  }
