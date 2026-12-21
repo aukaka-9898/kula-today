@@ -725,11 +725,11 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Flat",
-"made": "2026-12-21 11:07",
-"ft": 5200.0,
+"made": "2026-12-21 11:22",
+"ft": 5100.0,
 "but": null,
 "rh_jump": -16,
-"ft_blend": null,
+"ft_blend": 5000.0,
 "three_day": true
 }
 }
