@@ -732,9 +732,9 @@
 "ft_blend": 5100.0,
 "three_day": false,
 "ft_three": 5300.0,
-"ft_am": 5400.0,
+"ft_am": 5100.0,
 "but_am": null,
-"ft_am_blend": 5400.0,
+"ft_am_blend": 5100.0,
 "ft_am_three": 5300.0
 }
 }
