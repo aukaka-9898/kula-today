@@ -1,5 +1,5 @@
 {
- "made": "2026-12-22 10:22",
+ "made": "2026-12-22 10:37",
  "flags": [
   "Accuracy: the cloudbase number was within 500 ft on only 16 of 30 days (tested at 2 in 3). Suggest: look at the misses for a pattern.",
   "Derived vs camera: 29 days with camera readings; derived ran -290 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
