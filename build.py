@@ -3717,6 +3717,10 @@ PUUN_W = (850, 13104)
 # was going to capture mornings for testing"; his PC, which runs tools/camcapture.py, is
 # usually shut down overnight). Outside docs/ so Pages doesn't serve them; ~1.5 MB a day,
 # 30 days kept in the tree (git history keeps the rest) -- stop once the test has its days.
+# OFF 2026-12-21 (Sam: "turn them off"): the blind sessions are done -- no setting of the reader,
+# grey cue included, beat the time of day. Saved days still age out below; the light times
+# and the Kula-band backup read each frame as before.
+PUUN_SAVE = False
 PUUN_SAVE_DIR = HERE / "frames" / "puun_west"
 PUUN_SAVE_HOURS = ("05:30", "12:30")
 PUUN_SAVE_DAYS = 30
@@ -3984,7 +3988,7 @@ def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
         if key in seen:
             continue
         raw = requests.get(im["imageUri"], timeout=30).content
-        if PUUN_SAVE_HOURS[0] <= key[1] <= PUUN_SAVE_HOURS[1]:
+        if PUUN_SAVE and PUUN_SAVE_HOURS[0] <= key[1] <= PUUN_SAVE_HOURS[1]:
             f = PUUN_SAVE_DIR / key[0] / f"{key[1].replace(':', '')}.jpg"
             if not f.exists():
                 f.parent.mkdir(parents=True, exist_ok=True)
@@ -4073,6 +4077,9 @@ def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
 # agreement threw out every decoy but also kept two pairs Sam rejected, so
 # nothing here is used on the page; the saved frames are for Sam to confirm
 # pairs one at a time. Logged only.
+# OFF 2026-12-21 (Sam: "turn them off"): five days gave three clean pairs, and cloud matching
+# between the two cameras did no better than frames paired from the wrong times.
+TRI_ON = False
 TRI_LOG = HERE / "docs" / "tri_log.csv"            # one row per agreeing pairing
 TRI_PAIRS = HERE / "docs" / "tri_pairs.csv"        # one row per frame pair checked
 TRI_SAVE_DIR = HERE / "frames" / "tri"             # Kekoa crop (x 300-1900, y 120-760) + Puunianiau frame
@@ -6744,7 +6751,7 @@ def build() -> str:
     safely(log_cameras, now)
     safely(log_kekoa_light, now)
     safely(log_puun_frames, now, obs)
-    if 7 <= now.hour < 18:
+    if TRI_ON and 7 <= now.hour < 18:
         safely(log_triangulation, now)
     safely(log_soil, now)
     if len(obs):
