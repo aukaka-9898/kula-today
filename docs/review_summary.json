@@ -1,5 +1,5 @@
 {
- "made": "2026-12-21 17:22",
+ "made": "2026-12-21 17:37",
  "flags": [
   "Accuracy: the cloudbase number was within 500 ft on only 16 of 30 days (tested at 2 in 3). Suggest: look at the misses for a pattern.",
   "Accuracy: the thermal forecast ran 0.5 steps strong over 30 days (right on 14). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
