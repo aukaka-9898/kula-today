@@ -101,18 +101,18 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 <div class="wrap">
   <header>
     <div><a class="homebtn" href="/">&larr; Home</a><div class="tag">Kula soaring briefing</div><h1>Kula Today</h1></div>
-    <div class="date">Updated Tue 22 Dec 2026 · 09:07 HST</div>
+    <div class="date">Updated Tue 22 Dec 2026 · 09:22 HST</div>
   </header>
 
   <div>
     <!-- The FAA viewer shows its station list before it opens the camera; the latest frame covers that until it has (Sam, 2026-10-25). -->
-    <div class="cam"><iframe src="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" title="Red Hill webcam, live, looking south along the Kula slope" onload="setTimeout(function(){var c=document.getElementById('camcover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},700)}},3500)"></iframe><img id="camcover" src="https://images.wcams-static.faa.gov/webimages/931/22/13417-1797966085034.jpg" alt="" onerror="this.remove()"></div>
+    <div class="cam"><iframe src="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" title="Red Hill webcam, live, looking south along the Kula slope" onload="setTimeout(function(){var c=document.getElementById('camcover');if(c){c.style.opacity=0;setTimeout(function(){c.remove()},700)}},3500)"></iframe><img id="camcover" src="https://images.wcams-static.faa.gov/webimages/931/22/13417-1797967105437.jpg" alt="" onerror="this.remove()"></div>
     <div class="camcap">Red Hill webcam, live. FAA WeatherCam (Kekoa). <a href="https://weathercams.faa.gov/cameras/state/HI/cameraSite/931/details/camera/13417/full" target="_blank" rel="noopener">Open full size</a></div>
   </div>
 
   <div class="cols">
     <section class="panel today" aria-labelledby="t-today">
-      <div class="kind">Measured today · 09:07 HST</div>
+      <div class="kind">Measured today · 09:22 HST</div>
       <div class="head"><h2 id="t-today">Today</h2><span class="chip warn">Flat</span></div>
       <div class="sub" style="display:flex;align-items:center;gap:6px;margin:2px 0 6px"><img src="https://api.weather.gov/icons/land/day/sct/rain_showers,30?size=small" width="34" height="34" alt="Mostly Sunny then Scattered Rain Showers (25%)" title="NWS: Mostly Sunny then Scattered Rain Showers (25%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"><span>NWS today: Mostly Sunny then Scattered Rain Showers (25%)</span></div>
       
@@ -131,7 +131,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
       <div class="head"><h2 id="t-tomorrow">Today · Tue 22 Dec</h2><span class="chip warn">Flat</span><img src="https://api.weather.gov/icons/land/day/sct/rain_showers,30?size=small" width="30" height="30" alt="Mostly Sunny then Scattered Rain Showers (25%)" title="NWS: Mostly Sunny then Scattered Rain Showers (25%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"></div>
       <dl>
         <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Probably flat<div class="sub">thermal.py on the forecast air (-0.6 F, the last 30 days&#x27; gap between forecast and measured air at Kula Ag); within one category of the measured rating on every test day</div></dd>
-        <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd>About 5,200 ft<div class="sub">December&#x27;s normal, adjusted for yesterday&#x27;s base and the moisture aloft. Normal for December is 4,500–5,600 ft.</div><div class="sub" style="margin-top:6px">Last 3 days the afternoon base ran about 300 ft above the yesterday call (-80, +590, +480).</div>
+        <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd>About 5,100 ft<div class="sub">December&#x27;s normal, adjusted for yesterday&#x27;s base and the moisture aloft. Normal for December is 4,500–5,600 ft.</div><div class="sub" style="margin-top:6px">Last 3 days the afternoon base ran about 300 ft above the yesterday call (-80, +590, +480).</div>
 <div style="position:relative;width:100%;min-width:0;height:120px;margin-top:4px"><canvas id="recentvar" role="img" aria-label="Recent days: camera cloudbase minus the yesterday call"></canvas></div>
 <div class="sub">Camera cloudbase minus the yesterday call, by time of day: the average (bold) and each day. Above the line: the base came in higher than called.</div>
 <script>
@@ -181,7 +181,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
   </div>
 
 </div>
-<!-- build problems: none -->
+<!-- build problems: HCDP observations, using the last good fetch: MesonetDown: Mesonet out this build: ConnectTimeout: HTTPSConnectionPool(host='api.hcdp.ikewai.org', port=443): Max retries exceeded with url: /mesonet/db/measurements?location=hawaii&station_ids=0115%2C0118%2C0144%2C0116%2C0119%2C0145%2C0151%2C0152%2C0153%2C0143&var_ids=Tair_1_Avg%2CRH_1_Avg%2CWS_1_Avg%2CWDrs_1_Avg%2CWS_1_Max&start_date=2026-12-22T00%3A00%3A00-10%3A00&row_mode=json&limit=100000 (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.hcdp.ikewai.org', port=443) at 0x7f39b129a900), 'Connection to api.hcdp.ikewai.org timed out. (connect timeout=10)')); Mesonet sun: MesonetDown: Mesonet out this build (ConnectTimeout on /mesonet/db/measurements); sun ladder from 07:45 reused; fresh_forecast: KeyError: 'hourly'; overnight_line: MesonetDown: Mesonet out this build (ConnectTimeout on /mesonet/db/measurements); summit_spill: MesonetDown: Mesonet out this build (ConnectTimeout on /mesonet/db/measurements); hilo_raob: ConnectTimeout: HTTPSConnectionPool(host='weather.uwyo.edu', port=443): Max retries exceeded with url: /wsgi/sounding?datetime=2026-12-22%2000:00:00&id=91285&type=TEXT:CSV&src=BUFR (Caused by ConnectTimeoutError(<HTTPSConnection(host='weather.uwyo.edu', port=443) at 0x7f39b116adb0), 'Connection to weather.uwyo.edu timed out. (connect timeout=60)')); details yesterday: MesonetDown; slope_parcel: KeyError: 'hourly'; kula_ag_first_sun: MesonetDown: Mesonet out this build (ConnectTimeout on /mesonet/db/measurements); log_forecast_latest: KeyError: 'hourly'; save_morning_forecast: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; kula_ag_dew6: MesonetDown: Mesonet out this build (ConnectTimeout on /mesonet/db/measurements); synoptic_but: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly'; forecast_base_hours: KeyError: 'hourly' -->
 <script>
 /* Catch up with a new build within ~2 minutes (Sam, 2026-10-17: "the page
    does not seem to autoupdate"). stations.json's "made" is the build time;
@@ -189,7 +189,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
    browser's 10-minute cached copy is bypassed. The 15-minute refresh stays
    as a backstop. */
 (function () {
-  var built = "2026-12-22T09:07";
+  var built = "2026-12-22T09:22";
   function check() {
     fetch("stations.json?" + Date.now(), {cache: "no-store"})
       .then(function (r) { return r.json(); })
