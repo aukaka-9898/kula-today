@@ -1,17 +1,16 @@
 {
- "made": "2026-12-21 18:52",
+ "made": "2026-12-22 00:51",
  "flags": [
   "Accuracy: the cloudbase number was within 500 ft on only 16 of 30 days (tested at 2 in 3). Suggest: look at the misses for a pattern.",
-  "Accuracy: the thermal forecast ran 0.5 steps strong over 30 days (right on 14). Suggest: set apart the days the sun forecast missed (no air setting fixes those), then backtest the forecast-air correction (now +0.0 F, self-adjusting over 30 days) before changing it.",
-  "Derived vs camera: 29 days with camera readings; derived ran -250 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
+  "Derived vs camera: 29 days with camera readings; derived ran -290 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
  "stats": {
-  "base_days": 27,
-  "base_mean": 60,
-  "base_raw_mean": 60,
-  "base_sd": 730,
-  "base_morning": -36,
-  "base_afternoon": 157,
+  "base_days": 26,
+  "base_mean": 76,
+  "base_raw_mean": 76,
+  "base_sd": 740,
+  "base_morning": 2,
+  "base_afternoon": 165,
   "alert_days": 9,
   "alert_hits": 0,
   "intrusions_missed": 0,
@@ -24,12 +23,12 @@
   "accuracy": {
    "base_n": 30,
    "base_within": 16,
-   "base_typical": 490.0,
-   "base_bias": -40.0,
+   "base_typical": 480.0,
+   "base_bias": -80.0,
    "thermal_n": 30,
    "thermal_right": 14,
    "thermal_within_one": 28,
-   "thermal_bias": 0.53,
+   "thermal_bias": 0.47,
    "rules": {
     "B3": [
      0,
@@ -37,7 +36,7 @@
     ],
     "B1": [
      0,
-     1
+     2
     ],
     "B2": [
      1,
@@ -45,7 +44,7 @@
     ]
    },
    "camera_days": 29,
-   "derived_minus_camera": -250.0,
+   "derived_minus_camera": -290.0,
    "pilots": false
   }
  }
