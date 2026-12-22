@@ -3328,8 +3328,8 @@ def sounding_forecast(day) -> dict | None:
 # 'predictions'. Kula's microclimate"; "A is fine"; thermal accuracy unknown,
 # "solicit data"; contact flyhiwx@gmail.com from 11-10).
 FORECAST_CAVEAT = ('<p class="sub">A guide, not a promise: Kula makes its own weather, and no model sees it. '
-                   'The cloudbase number is the last three days at midday, camera first. It typically misses by '
-                   'about 500 ft. How well the thermal call holds up we don’t yet know: the only checks so far '
+                   'The cloudbase number is the month’s normal, adjusted for the latest base and the moisture aloft. '
+                   'It typically misses by about 400 ft. How well the thermal call holds up we don’t yet know: the only checks so far '
                    'are the stations, not pilots. If you fly Kula, your report or flight log (altitude and time '
                    'only) is what will tell us: <a href="mailto:flyhiwx@gmail.com">flyhiwx@gmail.com</a>.</p>')
 
@@ -3381,6 +3381,8 @@ def shape_text(month: int) -> str:
 # last three days), or an overcast afternoon (GFS sun < 40%). History
 # (2024-26): a 700 mb jump >20 points or a W-N 850 wind cut day-to-day
 # persistence from 0.68 to 0.37. The Kihei feed can't be forecast yet.
+# Since 12-21 this number only stands in when the blend (base_blend) can't be
+# made; the lines keep their shape.
 THREE_DAY_N = 3
 BUT_RH700_JUMP = 15
 BUT_OVERCAST_SUN = 0.40
@@ -3495,7 +3497,10 @@ def but_amounts():
 
 
 def but_lower(call: dict) -> float:
-    """How far the lines sit below the call's number on a 'but' day."""
+    """How far the evening line sits below a three-day number on a 'but' day.
+    The blend already counts the moisture aloft, so its number is drawn as is."""
+    if not call.get("three_day"):
+        return 0
     a = safely(but_amounts) or {"moist": MOIST_LOWER, "front": FRONT_LOWER}
     if call.get("but") == "front":
         return a["front"]
@@ -3505,8 +3510,15 @@ def but_lower(call: dict) -> float:
     return 0
 
 
-def three_day_text(ft, but, day_word: str) -> str:
+def three_day_text(ft) -> str:
     return f"The past three days say about {ft:,.0f} ft."
+
+
+def blend_text(month: int, morning: bool) -> str:
+    """The line under the blend's number. Morning: base_blend starts from
+    yesterday's base and the overnight run."""
+    return (f"{datetime(2000, month, 1):%B}'s normal, adjusted for {'yesterday' if morning else 'today'}'s base "
+            "and the moisture aloft.")
 
 
 @functools.cache
@@ -4775,10 +4787,10 @@ def review_summary(now: datetime) -> None:
             hh = pd.read_csv(SCORE_HOURS, dtype={"date": str}).set_index(["date", "hour"])
             now_err = (hh.fc_base - hh.derived).reindex(fc_base.index).dropna()
             st_err = (fc_base - der).reindex(now_err.index)
-            flags.append(f"Per-station forecast base: {nd} days logged. On the later half, per-station "
-                         f"corrections miss the derived base by {st_err.abs().mean():.0f} ft typically, "
-                         f"the page's Kula Ag + {FORECAST_BASE_LOW_FT} ft by {now_err.abs().mean():.0f} ft. "
-                         "Ready to decide whether to switch.")
+            # No flag any more (Sam, 12-21): settled against it -- 698 ft against
+            # the page's own number at 497 over 11-21..12-21. Logged only.
+            stats["station_miss"], stats["station_raw_miss"] = (round(float(st_err.abs().mean())),
+                                                                round(float(now_err.abs().mean())))
     # Accuracy review (Sam, 2026-10-23: "add accuracy review and suggestions
     # for periodic review"). Each flag fires only on enough days and says what
     # to consider; nothing here changes the forecast.
@@ -5774,8 +5786,7 @@ def base_chart(obs, now, up, end, cid="basechart", title="Cloudbase, derived vs 
             proj = {"points": ten, "label": "10:00 line", "note": ""}
         if ev or ten:
             note += (f" Lines: the yesterday call's number and the 10:00 derived base, each carried to the "
-                     f"usual {name} midday peak and held level after it. Moister air aloft draws the "
-                     f"yesterday line lower; a front lowers it and bends both down after noon. "
+                     f"usual {name} midday peak and held level after it. A front bends both down after noon. "
                      f"Drawn once, never redrawn.")
     if proj and proj.get("note"):
         note += " " + proj["note"]
@@ -6833,25 +6844,26 @@ def build() -> str:
         # I want. I want the number."); the rule, when one fires, becomes the
         # chance of a low or high day under it. The category is still settled
         # and logged for the week table and the scorecard.
-        # The three-day call leads (Sam, 11-20, "build it"); the blend is kept
-        # in the log (ft_blend) to compare.
+        # The blend leads again (Sam, 12-21: "switch to the blend"): over the
+        # three-day call's 31 days it missed the midday base by 417 ft against
+        # 497, and over 1,053 history days (each year held out) 428 against 509,
+        # ahead in all three years -- the three-day call lags when the base
+        # turns. The three-day call stands in when the blend can't be made (no
+        # model run, or before 11:00 for tomorrow) and is logged (ft_three).
         three = safely(three_day_level, tom)
         but, rh_jump = safely(synoptic_but, tom) or (None, None)
-        call_ft = three or (blend[0] if blend else None)
+        call_ft = blend[0] if blend else three
         if morning and call_ft:
             safely(log_call_ft, tom, "ft_am", call_ft)
             safely(log_call_ft, tom, "but_am", but)
-            if blend:
-                safely(log_call_ft, tom, "ft_am_blend", blend[0])
+            safely(log_call_ft, tom, "ft_am_blend", blend[0] if blend else None)
+            safely(log_call_ft, tom, "ft_am_three", three)
         if call_ft:
             lo_m, hi_m = MONTH_BASE_RANGE[tom.month]
             cb_sub = CALL_CHANCE.get(CALL_RULE.get(f"{tom}")) or f"Normal for {tom:%B} is {lo_m:,}–{hi_m:,} ft."
             if CALL_RULE.get(f"{tom}") == "B4" and (tom - now.date()).days > 1:
                 cb_sub = cb_sub.replace("About 45%", "About 40%")
-            if three:
-                cb_sub = three_day_text(three, but, "today" if morning else "tomorrow") + " " + cb_sub
-            else:
-                cb_sub += " " + (safely(shape_text, tom.month) or "")
+            cb_sub = (blend_text(tom.month, morning) if blend else three_day_text(three)) + " " + cb_sub
             cb_head = f"About {call_ft:,.0f} ft"
         # No summary paragraph (Sam, 2026-10-17: "the whole summary paragraph
         # is unnecessary"): the rows below say it. said_t is still worked out
@@ -6871,7 +6883,7 @@ def build() -> str:
                                    "Leaning high" if cat_head == "Leaning high" else "Normal"),
                    strength_word(r["thermal"]), now, call_ft,
                    {"but": but, "rh_jump": rh_jump, "ft_blend": blend[0] if blend else None,
-                    "three_day": bool(three)})
+                    "ft_three": three, "three_day": bool(three and not blend)})
             safely(log_fuzzy_inputs, now, tom, cap, blend[0] if blend else None)
         for day, w in week.iterrows():
             if day < tom:
