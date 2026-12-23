@@ -1,16 +1,15 @@
 {
- "made": "2026-12-22 21:55",
+ "made": "2026-12-23 02:11",
  "flags": [
-  "Accuracy: the cloudbase number was within 500 ft on only 16 of 30 days (tested at 2 in 3). Suggest: look at the misses for a pattern.",
   "Derived vs camera: 29 days with camera readings; derived ran -290 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
  "stats": {
-  "base_days": 27,
-  "base_mean": 29,
-  "base_raw_mean": 29,
-  "base_sd": 758,
-  "base_morning": -23,
-  "base_afternoon": 100,
+  "base_days": 26,
+  "base_mean": 53,
+  "base_raw_mean": 53,
+  "base_sd": 765,
+  "base_morning": 0,
+  "base_afternoon": 127,
   "alert_days": 9,
   "alert_hits": 0,
   "intrusions_missed": 0,
@@ -22,13 +21,13 @@
   "station_raw_miss": 558,
   "accuracy": {
    "base_n": 30,
-   "base_within": 16,
-   "base_typical": 480.0,
-   "base_bias": -80.0,
+   "base_within": 17,
+   "base_typical": 470.0,
+   "base_bias": -60.0,
    "thermal_n": 30,
-   "thermal_right": 14,
+   "thermal_right": 13,
    "thermal_within_one": 28,
-   "thermal_bias": 0.47,
+   "thermal_bias": 0.43,
    "rules": {
     "B3": [
      0,
