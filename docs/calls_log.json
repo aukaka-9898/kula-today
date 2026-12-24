@@ -763,6 +763,10 @@
 "rh_jump": -6,
 "ft_blend": 5200.0,
 "ft_three": 5400.0,
-"three_day": false
+"three_day": false,
+"ft_am": 5400.0,
+"but_am": null,
+"ft_am_blend": 5400.0,
+"ft_am_three": 5400.0
 }
 }
