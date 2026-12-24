@@ -770,10 +770,10 @@
 "ft_am_three": 5400.0
 },
 "2026-12-25": {
-"base": "Leaning high",
-"rule": "B4",
+"base": "May be high",
+"rule": "B3",
 "thermal": "Moderate",
-"made": "2026-12-24 12:07",
+"made": "2026-12-24 12:22",
 "ft": 5500.0,
 "but": null,
 "rh_jump": -2,
