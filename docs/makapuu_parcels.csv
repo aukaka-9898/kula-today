@@ -12112,3 +12112,8 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-25,10:38,Nonokio,09:50,73.3,68.6,own,1060.0,0.13,Flat,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2510.0
 2026-12-25,10:38,Mokuhano,09:50,74.0,68.9,own,1150.0,-0.39,Flat,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2510.0
 2026-12-25,10:38,Moku o Loe,10:30,72.5,,,,,,"Cloud base at or below about 2,200 ft. Greenwall and Konahuanui are in clouds.",2510.0
+2026-12-25,10:53,Kaneohe runway,10:24,73.0,69.1,own,900.0,0.23,Flat,"Cloud base at or below about 2,400 ft. Konahuanui is in clouds.",2660.0
+2026-12-25,10:53,Heeia,10:30,72.5,72.5,own,10.0,0.2,Flat,"Cloud base at or below about 2,400 ft. Konahuanui is in clouds.",2660.0
+2026-12-25,10:53,Nonokio,10:30,75.0,69.3,own,1310.0,-0.99,Flat,"Cloud base at or below about 2,400 ft. Konahuanui is in clouds.",2660.0
+2026-12-25,10:53,Mokuhano,10:30,74.6,69.1,own,1240.0,-0.75,Flat,"Cloud base at or below about 2,400 ft. Konahuanui is in clouds.",2660.0
+2026-12-25,10:53,Moku o Loe,10:48,73.4,,,,,,"Cloud base at or below about 2,400 ft. Konahuanui is in clouds.",2660.0
