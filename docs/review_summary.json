@@ -1,15 +1,15 @@
 {
- "made": "2026-12-24 22:00",
+ "made": "2026-12-25 02:05",
  "flags": [
-  "Derived vs camera: 29 days with camera readings; derived ran -300 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
+  "Derived vs camera: 29 days with camera readings; derived ran -280 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
  "stats": {
-  "base_days": 27,
-  "base_mean": 30,
-  "base_raw_mean": 30,
-  "base_sd": 761,
+  "base_days": 26,
+  "base_mean": 26,
+  "base_raw_mean": 26,
+  "base_sd": 762,
   "base_morning": -25,
-  "base_afternoon": 111,
+  "base_afternoon": 102,
   "alert_days": 9,
   "alert_hits": 0,
   "intrusions_missed": 0,
@@ -25,9 +25,9 @@
    "base_typical": 470.0,
    "base_bias": -60.0,
    "thermal_n": 30,
-   "thermal_right": 13,
+   "thermal_right": 14,
    "thermal_within_one": 28,
-   "thermal_bias": 0.43,
+   "thermal_bias": 0.4,
    "rules": {
     "B3": [
      0,
@@ -43,7 +43,7 @@
     ]
    },
    "camera_days": 29,
-   "derived_minus_camera": -300.0,
+   "derived_minus_camera": -280.0,
    "pilots": false
   }
  }
