@@ -771,14 +771,14 @@
 },
 "2026-12-25": {
 "base": "May be high",
-"rule": "B2",
+"rule": "B3",
 "thermal": "Moderate",
-"made": "2026-12-24 13:52",
+"made": "2026-12-24 14:07",
 "ft": 5600.0,
 "but": null,
 "rh_jump": -2,
 "ft_blend": 5600.0,
-"ft_three": 5400.0,
+"ft_three": 5300.0,
 "three_day": false
 }
 }
