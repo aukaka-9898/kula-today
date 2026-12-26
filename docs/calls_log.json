@@ -805,12 +805,12 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Light",
-"made": "2026-12-26 11:37",
+"made": "2026-12-26 11:52",
 "ft": 5600.0,
 "but": null,
 "rh_jump": 2,
-"ft_blend": null,
-"ft_three": 5600.0,
-"three_day": true
+"ft_blend": 5600.0,
+"ft_three": 5800.0,
+"three_day": false
 }
 }
