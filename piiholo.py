@@ -41,10 +41,31 @@ def nights(first, last) -> dict:
     p = p.dropna()
     p = p[p.RH_1_Avg.between(1, 103)]
     g = np.log(p.RH_1_Avg.clip(upper=100) / 100) + 17.625 * p.Tair_1_Avg / (243.04 + p.Tair_1_Avg)
-    dew = 243.04 * g / (17.625 - g) * 1.8 + 32
+    return _nights(243.04 * g / (17.625 - g) * 1.8 + 32)
+
+
+def _nights(dew: pd.Series) -> dict:
+    """nights() from dew point readings (F) indexed by Hawaii time."""
+    dew = dew[dew.index.hour.isin(HOURS)]
+    if dew.empty:
+        return {}
+    p = dew.to_frame()
     h = dew.groupby([p.index.date, p.index.hour]).agg(["mean", "size"])
     h = h[h["size"] >= 3]["mean"].unstack().reindex(columns=HOURS).dropna()
     return {f"{k}": round(float(v), 2) for k, v in h.mean(axis=1).items()}
+
+
+def nights_nws(day) -> dict:
+    """nights() for `day` and the night before from api.weather.gov, the same
+    5-minute readings about 50 minutes behind: the Mesonet has failed on most
+    GitHub builds since late November 2026."""
+    import sampler
+    st = next(s for s in sampler.STATIONS if s.hcdp == STATION)
+    # 03:00 the day before to 07:00: one answer holds 500 readings, ~41 hours
+    mid = pd.Timestamp(f"{day}").tz_localize("Pacific/Honolulu").tz_convert("UTC")
+    got, _ = sampler.read_nws(st, (mid - pd.Timedelta(hours=21)).to_pydatetime(),
+                              (mid + pd.Timedelta(hours=7)).to_pydatetime())
+    return _nights(pd.Series([float(r.dew_f) for r in got], index=pd.DatetimeIndex([r.observed for r in got])))
 
 
 def update(month: str) -> None:

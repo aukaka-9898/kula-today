@@ -5170,12 +5170,16 @@ def base_blend(day, air, level_before, morning: bool = False, dew6=None, jump=No
 
 @functools.lru_cache(maxsize=2)
 def _piiholo_nights(day):
-    return _retrying(piiholo.nights)(day - timedelta(days=1), day)
+    want = {f"{day - timedelta(days=1)}", f"{day}"}
+    got = safely(piiholo.nights, day - timedelta(days=1), day) or {}
+    if not want <= set(got):                # Mesonet out: the same readings from the NWS
+        got = {**(safely(_retrying(piiholo.nights_nws), day) or {}), **got}
+    return got
 
 
 def piiholo_jump(now: datetime):
     """Piiholo's 03:00-06:59 dew point less last night's (F), from 07:00; the
-    last logged value if the Mesonet is out, so the number doesn't jump back."""
+    last logged value if both feeds are out, so the number doesn't jump back."""
     if now.hour < 7:
         return None
     day = now.date()
