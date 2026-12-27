@@ -1,24 +1,24 @@
 {
- "made": "2026-12-26 17:52",
+ "made": "2026-12-26 18:07",
  "flags": [
   "Derived vs camera: 29 days with camera readings; derived ran -310 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
  "stats": {
-  "base_days": 26,
-  "base_mean": 56,
-  "base_raw_mean": 56,
-  "base_sd": 761,
+  "base_days": 27,
+  "base_mean": 38,
+  "base_raw_mean": 38,
+  "base_sd": 757,
   "base_morning": -30,
-  "base_afternoon": 154,
+  "base_afternoon": 123,
   "alert_days": 9,
   "alert_hits": 0,
   "intrusions_missed": 0,
   "line_dropped_share_7d": 0.0,
   "cam_puunianiau_cloud_min_days": 14,
   "cam_redhill_cloud_min_days": 14,
-  "station_days": 87,
-  "station_miss": 455,
-  "station_raw_miss": 553,
+  "station_days": 88,
+  "station_miss": 461,
+  "station_raw_miss": 557,
   "accuracy": {
    "base_n": 30,
    "base_within": 18,
