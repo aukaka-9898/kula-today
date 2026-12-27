@@ -30,6 +30,7 @@ sys.path.insert(0, os.environ.get("KULAMODEL", str(HERE.parent / "KulaModel")))
 os.environ.setdefault("KULA_HISTORY", str(HERE / "history"))
 
 import history  # noqa: E402
+import piiholo  # noqa: E402
 import rules    # noqa: E402
 
 WINDOW_DAYS = 1000
@@ -379,6 +380,10 @@ def flow_lines(f: dict, month: str) -> list:
 
 def main(month: str) -> None:
     history.update(month)
+    try:
+        piiholo.update(month)               # the morning number's Piiholo rule
+    except Exception as ex:                 # an outage skips it, not the month
+        print(f"piiholo history not updated: {type(ex).__name__}: {ex}")
     x = features()
     x = x[x.date > x.date.max() - pd.Timedelta(days=WINDOW_DAYS)].reset_index(drop=True)
     hist = score_history(x)

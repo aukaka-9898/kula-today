@@ -36,6 +36,7 @@ import requests                         # noqa: E402
 
 import convergence as cv                # noqa: E402
 import mesonet                          # noqa: E402
+import piiholo  # noqa: E402
 import sampler                          # noqa: E402
 import sounding as sd                   # noqa: E402
 import thermal as th                    # noqa: E402
@@ -3514,11 +3515,12 @@ def three_day_text(ft) -> str:
     return f"The past three days say about {ft:,.0f} ft."
 
 
-def blend_text(month: int, morning: bool) -> str:
+def blend_text(month: int, morning: bool, lowered: float = 0) -> str:
     """The line under the blend's number. Morning: base_blend starts from
-    yesterday's base and the overnight run."""
+    yesterday's base and the overnight run. lowered: feet the Piiholo rule took off."""
     return (f"{datetime(2000, month, 1):%B}'s normal, adjusted for {'yesterday' if morning else 'today'}'s base "
-            "and the moisture aloft.")
+            "and the moisture aloft."
+            + (f" Lowered {lowered:,.0f} ft because moister air reached Piiholo overnight." if lowered else ""))
 
 
 @functools.cache
@@ -5141,24 +5143,47 @@ def base_blend_fit(morning: bool = False, dew: bool = False, b9: bool = False):
         b9_mean = b9_mean.to_dict()
     A = np.column_stack(terms)
     b, *_ = np.linalg.lstsq(A, x.level - n, rcond=None)
-    q = np.quantile(x.level - n - A @ b, [0.1, 0.9])
+    miss = x.level - n - A @ b
+    q = np.quantile(miss, [0.1, 0.9])
     if b9:
         return norm.to_dict(), b, round(float(q[1] - q[0]) / 2, -1), dew_mean, b9_mean
-    return norm.to_dict(), b, round(float(q[1] - q[0]) / 2, -1), dew_mean
+    return (norm.to_dict(), b, round(float(q[1] - q[0]) / 2, -1), dew_mean,
+            piiholo.lowering(x.date, miss) if morning else 0.0)
 
 
-def base_blend(day, air, level_before, morning: bool = False, dew6=None):
+def base_blend(day, air, level_before, morning: bool = False, dew6=None, jump=None):
     """(ft, band) or None. level_before: the day before's midday base.
-    dew6: Kula Ag's 06:00 dew point (F), morning only; None leaves it out."""
+    dew6: Kula Ag's 06:00 dew point (F), morning only; None leaves it out.
+    jump: Piiholo's overnight dew point change (F), morning only: at 5 or more
+    the number is lowered (Sam, 12-27: "add the Piiholo rule"; piiholo.py)."""
     if not air or level_before is None:
         return None
     use_dew = morning and dew6 is not None
-    norm, b, band, dew_mean = base_blend_fit(morning, use_dew)
+    norm, b, band, dew_mean, low = base_blend_fit(morning, use_dew)
     n = norm[day.month]
     v = [1, level_before - n, air["rh_5_7k"], air["rh_7_10k"]]
     if use_dew:
         v.append(dew6 - dew_mean[day.month])
-    return round(float(n + b @ v), -2), band
+    low = low if morning and jump is not None and jump >= piiholo.JUMP_F else 0
+    return round(float(n + b @ v + low), -2), band
+
+
+@functools.lru_cache(maxsize=2)
+def _piiholo_nights(day):
+    return _retrying(piiholo.nights)(day - timedelta(days=1), day)
+
+
+def piiholo_jump(now: datetime):
+    """Piiholo's 03:00-06:59 dew point less last night's (F), from 07:00; the
+    last logged value if the Mesonet is out, so the number doesn't jump back."""
+    if now.hour < 7:
+        return None
+    day = now.date()
+    got = safely(_piiholo_nights, day) or {}
+    a, b = got.get(f"{day - timedelta(days=1)}"), got.get(f"{day}")
+    if a is not None and b is not None:
+        return round(b - a, 1)
+    return (json.loads(CALLS_LOG.read_text(encoding="utf-8")).get(f"{day}") or {}).get("pi_jump")
 
 
 # Kula Ag's dew point over 06:00-06:59 (Sam, 11-09), for the morning number.
@@ -6875,9 +6900,13 @@ def build() -> str:
                            or (f"{am_pm(hours.get(tom))} ft", ""))
         cat_head = cb_head
         morning = tom == now.date()
-        blend = safely(base_blend, tom, safely(airmass_noon, cap, tom) if cap else None,
-                       safely(yesterday_level, now) if morning else lvl, morning,
-                       safely(kula_ag_dew6, now) if morning else None)
+        blend_in = (tom, safely(airmass_noon, cap, tom) if cap else None,
+                    safely(yesterday_level, now) if morning else lvl, morning,
+                    safely(kula_ag_dew6, now) if morning else None)
+        blend = plain = safely(base_blend, *blend_in)
+        jump = safely(piiholo_jump, now) if morning else None
+        if plain and jump is not None:
+            blend = safely(base_blend, *blend_in, jump) or plain
         # The number is the headline (Sam, 10-23: "The verbal calls are not what
         # I want. I want the number."); the rule, when one fires, becomes the
         # chance of a low or high day under it. The category is still settled
@@ -6894,14 +6923,15 @@ def build() -> str:
         if morning and call_ft:
             safely(log_call_ft, tom, "ft_am", call_ft)
             safely(log_call_ft, tom, "but_am", but)
-            safely(log_call_ft, tom, "ft_am_blend", blend[0] if blend else None)
+            safely(log_call_ft, tom, "ft_am_blend", plain[0] if plain else None)   # before the Piiholo rule
+            safely(log_call_ft, tom, "pi_jump", jump)
             safely(log_call_ft, tom, "ft_am_three", three)
         if call_ft:
             lo_m, hi_m = MONTH_BASE_RANGE[tom.month]
             cb_sub = CALL_CHANCE.get(CALL_RULE.get(f"{tom}")) or f"Normal for {tom:%B} is {lo_m:,}–{hi_m:,} ft."
             if CALL_RULE.get(f"{tom}") == "B4" and (tom - now.date()).days > 1:
                 cb_sub = cb_sub.replace("About 45%", "About 40%")
-            cb_sub = (blend_text(tom.month, morning) if blend else three_day_text(three)) + " " + cb_sub
+            cb_sub = (blend_text(tom.month, morning, plain[0] - blend[0]) if blend else three_day_text(three)) + " " + cb_sub
             cb_head = f"About {call_ft:,.0f} ft"
         # No summary paragraph (Sam, 2026-10-17: "the whole summary paragraph
         # is unnecessary"): the rows below say it. said_t is still worked out
