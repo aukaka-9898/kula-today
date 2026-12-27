@@ -823,11 +823,11 @@
 "base": "Leaning high",
 "rule": "B4",
 "thermal": "Light",
-"made": "2026-12-27 11:37",
-"ft": 5200.0,
+"made": "2026-12-27 11:52",
+"ft": 5300.0,
 "but": null,
-"rh_jump": null,
-"ft_blend": 5200.0,
+"rh_jump": 1,
+"ft_blend": 5300.0,
 "ft_three": 5800.0,
 "three_day": false
 }
