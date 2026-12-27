@@ -5190,27 +5190,53 @@ def piiholo_jump(now: datetime):
     return (json.loads(CALLS_LOG.read_text(encoding="utf-8")).get(f"{day}") or {}).get("pi_jump")
 
 
+def _hour_mesonet(ids, day, hour: int) -> dict:
+    rows = _retrying(mesonet.get)("/mesonet/db/measurements", location="hawaii",
+                                  station_ids=",".join(ids), var_ids="Tair_1_Avg,RH_1_Avg",
+                                  start_date=f"{day}T{hour:02d}:00:00-10:00",
+                                  end_date=f"{day}T{hour:02d}:59:59-10:00", row_mode="json", limit=10000)
+    v = {}
+    for r in rows:
+        if r.get("value") is not None:
+            v.setdefault((r["station_id"], r["timestamp"]), {})[r["variable"]] = float(r["value"])
+    out = {}
+    for (sid, at), w in v.items():
+        if "Tair_1_Avg" in w and 1 < w.get("RH_1_Avg", 0) <= 103:
+            out.setdefault(sid, []).append((pd.Timestamp(at).minute, w["Tair_1_Avg"] * 1.8 + 32,
+                                            dewpoint_c(w["Tair_1_Avg"], min(w["RH_1_Avg"], 100)) * 1.8 + 32))
+    return out                              # Hawaii's minutes are UTC's
+
+
+def _hour_nws(sid: str, day, hour: int) -> list:
+    st = next(s for s in sampler.STATIONS if s.hcdp == sid)
+    a = datetime(day.year, day.month, day.day, hour, tzinfo=HST).astimezone(timezone.utc)
+    got, _ = sampler.read_nws(st, a, a + timedelta(minutes=59, seconds=59))
+    return [(r.observed.minute, float(r.temp_f), float(r.dew_f)) for r in got]
+
+
+@functools.lru_cache(maxsize=4)
+def hour_air(ids: tuple, day, hour: int) -> dict:
+    """{station: [(minute, temp F, dew point F), ...]} for one clock hour, 5-minute
+    readings. The Mesonet first; any station it doesn't give comes from
+    api.weather.gov, the same readings about an hour behind (Sam, 12-27:
+    "add the backup to the 10:00 number"): the Mesonet has failed on most
+    GitHub builds since late November, and the 10:00 number went with it."""
+    got = safely(_hour_mesonet, ids, day, hour) or {}
+    for sid in ids:
+        if not got.get(sid):
+            got[sid] = safely(_retrying(_hour_nws), sid, day, hour) or []
+    return got
+
+
 # Kula Ag's dew point over 06:00-06:59 (Sam, 11-09), for the morning number.
 # Taken from 06:15 on (three 5-minute readings); the history uses the full hour.
-@functools.lru_cache(maxsize=2)
-def _dew6_rows(day):
-    return _retrying(mesonet.get)("/mesonet/db/measurements", location="hawaii",
-                                  station_ids="0119", var_ids="Tair_1_Avg,RH_1_Avg",
-                                  start_date=f"{day}T06:00:00-10:00", end_date=f"{day}T06:59:59-10:00",
-                                  row_mode="json", limit=1000)
 
 
 def kula_ag_dew6(now: datetime):
     """Kula Ag's mean 06:00-hour dew point (F) so far today, or None."""
     if now.hour < 6 or (now.hour == 6 and now.minute < 15):
         return None
-    rows = _dew6_rows(f"{now.date()}")
-    v = {}
-    for r in rows:
-        if r.get("value") is not None:
-            v.setdefault(r["timestamp"], {})[r["variable"]] = float(r["value"])
-    dews = [dewpoint_c(w["Tair_1_Avg"], min(w["RH_1_Avg"], 100)) * 1.8 + 32 for w in v.values()
-            if "Tair_1_Avg" in w and 1 < w.get("RH_1_Avg", 0) <= 103]
+    dews = [td for _, _, td in hour_air(("0119",), now.date(), 6)["0119"]]
     return round(sum(dews) / len(dews), 1) if len(dews) >= 3 else None
 
 
@@ -5221,23 +5247,14 @@ NINE_ELEV = {"0119": 3162, "0116": 2849, "0118": 1402}
 
 
 def base_at_nine(day):
-    rows = _retrying(mesonet.get)("/mesonet/db/measurements", location="hawaii",
-                                  station_ids=",".join(NINE_ELEV), var_ids="Tair_1_Avg,RH_1_Avg",
-                                  start_date=f"{day}T09:00:00-10:00", end_date=f"{day}T09:59:59-10:00",
-                                  row_mode="json", limit=10000)
-    v = {}
-    for r in rows:
-        if r.get("value") is not None:
-            v.setdefault((r["station_id"], r["timestamp"]), {})[r["variable"]] = float(r["value"])
-    lcl = {}
-    for (sid, _), w in v.items():
-        if "Tair_1_Avg" in w and 1 < w.get("RH_1_Avg", 0) <= 103:
-            tf = w["Tair_1_Avg"] * 1.8 + 32
-            td = dewpoint_c(w["Tair_1_Avg"], min(w["RH_1_Avg"], 100)) * 1.8 + 32
-            lcl.setdefault(sid, []).append((tf - td) / 4.5 * 1000 + NINE_ELEV[sid])
-    if set(lcl) != set(NINE_ELEV) or min(len(x) for x in lcl.values()) < 6:
+    """None until each station has six readings, the last at 09:45 or later: the
+    base rises through the hour, and its first half alone would put the 10:00
+    number 105-230 ft low (ten mornings, 12-27); up to 09:45, 30-70 ft."""
+    air = hour_air(tuple(NINE_ELEV), day, 9)
+    if any(len(v) < 6 or max(m for m, _, _ in v) < 45 for v in air.values()):
         return None
-    return sum(sum(x) / len(x) for x in lcl.values()) / 3
+    return sum(sum((tf - td) / 4.5 * 1000 + NINE_ELEV[sid] for _, tf, td in v) / len(v)
+               for sid, v in air.items()) / 3
 
 
 def midday_from_nine(now: datetime, cap):
