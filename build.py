@@ -3981,6 +3981,37 @@ def station_upslope_on(obs: pd.DataFrame, sid: str) -> str:
     return next((f"{g.index[i]:%H:%M}" for i in range(len(ok) - 1) if ok[i] and ok[i + 1]), "")
 
 
+# First upslope near Treeline (Sam, 12-27: "Rather than 'launchable' 'first
+# upslope' would be better"; "add the Treeline line ... It should appear in
+# Tomorrow and Today before upslope is detected"; "If the predicted time is
+# passed, omit it. (Today)"). Expected = the middle of the last 14 logged days
+# at Waipoli Rd, so it follows the season; 12-15..12-26 it was 09:45, 21 min
+# off on average and 45 at most. Ferns stays logged only (Kula 1 is hourly).
+TREELINE_DAYS, TREELINE_MIN_DAYS = 14, 5
+
+
+def treeline_upslope_usual(day):
+    """(expected, earliest, latest, days) as minutes of the day, or None."""
+    log = pd.read_csv(FIRST_CLOUD_LOG, dtype=str)
+    v = log[log.date < f"{day}"].tail(TREELINE_DAYS).station_upslope_treeline.dropna()
+    v = sorted(int(t[:2]) * 60 + int(t[3:]) for t in v if t)
+    if len(v) < TREELINE_MIN_DAYS:
+        return None
+    return int(round(float(np.median(v)) / 15) * 15), v[0], v[-1], len(v)
+
+
+def upslope_expected_sub(now: datetime) -> str:
+    """The line under "Not yet": the usual times still ahead, or nothing."""
+    m, said = now.hour * 60 + now.minute, []
+    h0, m0 = map(int, UPSLOPE_TYPICAL[now.month].split(":"))
+    if m < h0 * 60 + m0:
+        said.append(f"Usually starts around {UPSLOPE_TYPICAL[now.month]}")
+    tl = safely(treeline_upslope_usual, now.date())
+    if tl and m < tl[0]:
+        said.append(f"First upslope near Treeline expected about {_hm(tl[0])}")
+    return "".join(f'<div class="sub">{x}</div>' for x in said)
+
+
 def log_puun_frames(now: datetime, obs: pd.DataFrame | None = None) -> None:
     from io import BytesIO
     from PIL import Image
@@ -6554,8 +6585,15 @@ def build() -> str:
         up_html = f'On since about <span class="num">{up:%H:%M}</span>'
         if last_drain is not None:
             up_html += f'<div class="sub">Drainage ended about {last_drain:%H:%M}</div>'
-    elif now.hour < 9:
-        up_html = f"Not yet<div class=\"sub\">Usually starts around {UPSLOPE_TYPICAL[now.month]}</div>"
+        tl = safely(station_upslope_on, obs, LAUNCH_STATION["Treeline"])
+        if tl:
+            up_html += f'<div class="sub">First upslope near Treeline about {tl} (Waipoli Rd)</div>'
+        elif now.hour < 13:                        # station_upslope_on looks until 13:00
+            up_html += '<div class="sub">Not yet near Treeline (Waipoli Rd)</div>'
+    elif before_up:
+        # Until noon (12-27): it said "No clear upslope today" from 09:00, before
+        # December's usual 09:15 start -- on 12-26 for 90 minutes until 10:38.
+        up_html = "Not yet" + upslope_expected_sub(now)
     else:
         up_html = "No clear upslope today"
 
@@ -6870,11 +6908,16 @@ def build() -> str:
         # but not shown.
         mf = safely(maui_front, now)
         fo = safely(front_outlook, week, now, mf) or ""
+        # Tomorrow only: this morning's sits in the Today panel's Upslope row.
+        tl = safely(treeline_upslope_usual, tom) if tom > now.date() else None
+        tl_row = (f'<dt>First upslope</dt><dd>About <span class="num">{_hm(tl[0])}</span> near Treeline'
+                  f'<div class="sub">The middle of the last {tl[3]} days at Waipoli Rd '
+                  f'({_hm(tl[1])}–{_hm(tl[2])})</div></dd>\n        ' if tl else "")
         t_html = push_html + (f'<p class="summary"><strong>Outlook.</strong> {esc(fo)}</p>' if fo else "") + f"""<dl>
         <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Probably {esc(strength_word(r['thermal']).lower())}<div class="sub">thermal.py on the forecast air ({esc(air_note())}); within one category of the measured rating on every test day</div></dd>
         <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd>{esc(cb_head)}<div class="sub">{esc(cb_sub)}</div>{safely(recent_variance_html, tom) or ""}</dd>
         <dt>Sun</dt><dd><span class="num">{pct(r['sun'])}</span> of clear sky, 10:00–14:00 (GFS)<div class="sub">The model can't see the slope's own cumulus: when it says 90% or more, Kula has measured about 80%. Good flying days measure about 80%, overcast about 50%, socked in 20%.</div></dd>
-        <dt>Shear line</dt><dd>{esc(line_t)}<div class="sub">Offshore wind {esc(wind_t)}</div>{line_alert}</dd>
+        {tl_row}<dt>Shear line</dt><dd>{esc(line_t)}<div class="sub">Offshore wind {esc(wind_t)}</div>{line_alert}</dd>
       </dl>
       <div class="sub">Forecast as of {fc_made.astimezone(HST):%H:%M} HST</div>{rules_line()}{safely(accuracy_line, now) or ""}{FORECAST_CAVEAT}"""
         if tom > now.date():
