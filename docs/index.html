@@ -101,7 +101,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 <div class="wrap">
   <header>
     <div><a class="homebtn" href="/">&larr; Home</a><div class="tag">Kula soaring briefing</div><h1>Kula Today</h1></div>
-    <div class="date">Updated Sun 27 Dec 2026 · 09:48 HST</div>
+    <div class="date">Updated Sun 27 Dec 2026 · 09:52 HST</div>
   </header>
 
   <div>
@@ -112,7 +112,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 
   <div class="cols">
     <section class="panel today" aria-labelledby="t-today">
-      <div class="kind">Measured today · 09:48 HST</div>
+      <div class="kind">Measured today · 09:52 HST</div>
       <div class="head"><h2 id="t-today">Today</h2><span class="chip good">Moderate</span></div>
       <div class="alert" style="font-size:.95rem;margin:4px 0 6px">Coastal Flood Statement until Mon 06:00 <a href="https://forecast.weather.gov/MapClick.php?lat=20.7579&lon=-156.3200" target="_blank" rel="noopener" style="font-weight:500">NWS details</a></div><div class="sub" style="display:flex;align-items:center;gap:6px;margin:2px 0 6px"><img src="https://api.weather.gov/icons/land/day/sct?size=small" width="34" height="34" alt="Mostly Sunny (11%)" title="NWS: Mostly Sunny (11%)" loading="lazy" style="vertical-align:middle;border-radius:4px;margin-left:6px"><span>NWS today: Mostly Sunny (11%)</span></div>
       <p class="summary">Trade air is reaching the lower west slope at Pulehu.</p>
@@ -120,7 +120,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
         <dt><a href="details.html#t-thermal">Thermals</a></dt><dd>Probably <strong>moderate</strong> (forecast)<div class="sub">thermal.py on the forecast air; measured rating just after 10:00</div></dd>
         <dt><a href="details.html#t-thermal">Cloudbase</a></dt><dd>Not yet<div class="sub">Derived once the upslope sets in, usually about 09:15. Today's call is in the Forecast panel</div></dd>
         <dt><a href="details.html#t-ladder">Sun</a></dt><dd>Unavailable</dd>
-        <dt><a href="details.html#stationmap">Shear line</a></dt><dd>Crossing Kula Highway near Omaopio<div class="sub">Fitted to the station map: flow from the north at Red Hill, upslope at MECO Lower Kimo Dr nearest the line (before the upslope)</div><div class="alert">Trade air reaching the lower west slope: Pulehu NNE at 16 mph; the line may be further south than shown</div></dd>
+        <dt><a href="details.html#stationmap">Shear line</a></dt><dd>Crossing Kula Highway near Omaopio<div class="sub">Fitted to the station map: flow from the north at Red Hill, upslope at MECO Lower Kimo Dr nearest the line (before the upslope)</div><div class="alert">6 of 21 stations not reporting or out of date: the line is less certain than usual</div><div class="alert">Trade air reaching the lower west slope: Pulehu NNE at 16 mph; the line may be further south than shown</div></dd>
         
         <dt><a href="details.html#stationmap">Upslope</a></dt><dd>Not yet</dd>
         <dt><a href="details.html#stationmap">Wind</a></dt><dd><span class="num">6 mph</span>, gusts to 23<div class="sub">Lower elevations, 10 stations, last hour</div></dd>
@@ -189,7 +189,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
    browser's 10-minute cached copy is bypassed. The 15-minute refresh stays
    as a backstop. */
 (function () {
-  var built = "2026-12-27T09:48";
+  var built = "2026-12-27T09:52";
   function check() {
     fetch("stations.json?" + Date.now(), {cache: "no-store"})
       .then(function (r) { return r.json(); })
