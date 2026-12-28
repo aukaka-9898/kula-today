@@ -841,10 +841,10 @@
 "base": "May be high",
 "rule": "B2",
 "thermal": "Light",
-"made": "2026-12-28 12:22",
+"made": "2026-12-28 12:37",
 "ft": 5600.0,
 "but": null,
-"rh_jump": -3,
+"rh_jump": null,
 "ft_blend": 5600.0,
 "ft_three": 5700.0,
 "three_day": false
