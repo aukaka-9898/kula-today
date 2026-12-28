@@ -841,12 +841,12 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Light",
-"made": "2026-12-28 11:22",
-"ft": 5600.0,
+"made": "2026-12-28 11:37",
+"ft": 5500.0,
 "but": null,
-"rh_jump": null,
-"ft_blend": null,
-"ft_three": 5600.0,
-"three_day": true
+"rh_jump": -3,
+"ft_blend": 5500.0,
+"ft_three": 5700.0,
+"three_day": false
 }
 }
