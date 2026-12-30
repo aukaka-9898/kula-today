@@ -1,5 +1,5 @@
 {
- "made": "2026-12-29 18:37",
+ "made": "2026-12-29 18:52",
  "flags": [
   "Derived vs camera: 28 days with camera readings; derived ran -330 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
@@ -9,7 +9,7 @@
   "base_raw_mean": -98,
   "base_sd": 590,
   "base_morning": -114,
-  "base_afternoon": -60,
+  "base_afternoon": -59,
   "alert_days": 9,
   "alert_hits": 0,
   "intrusions_missed": 0,
