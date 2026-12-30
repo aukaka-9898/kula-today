@@ -13056,3 +13056,8 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2026-12-30,08:54,Nonokio,07:40,72.0,61.6,own,2380.0,0.19,Flat,"Cloud base at or below about 2,400 ft. The crest is in clouds.",2650.0
 2026-12-30,08:54,Mokuhano,07:40,72.2,62.9,own,2100.0,-0.01,Flat,"Cloud base at or below about 2,400 ft. The crest is in clouds.",2650.0
 2026-12-30,08:54,Moku o Loe,08:48,72.0,,,,,,"Cloud base at or below about 2,400 ft. The crest is in clouds.",2650.0
+2026-12-30,09:09,Kaneohe runway,08:57,72.0,63.0,own,2050.0,0.48,Flat,"Cloud base at or below about 2,400 ft. The crest is in clouds.",2790.0
+2026-12-30,09:09,Heeia,08:30,70.7,66.5,own,950.0,0.92,Flat,"Cloud base at or below about 2,400 ft. The crest is in clouds.",2790.0
+2026-12-30,09:09,Nonokio,08:40,73.6,63.2,own,2360.0,-0.63,Flat,"Cloud base at or below about 2,400 ft. The crest is in clouds.",2790.0
+2026-12-30,09:09,Mokuhano,08:40,73.1,63.1,own,2290.0,-0.36,Flat,"Cloud base at or below about 2,400 ft. The crest is in clouds.",2790.0
+2026-12-30,09:09,Moku o Loe,09:00,72.5,,,,,,"Cloud base at or below about 2,400 ft. The crest is in clouds.",2790.0
