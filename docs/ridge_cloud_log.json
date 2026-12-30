@@ -1,1 +1,1 @@
-{"behind": {"06:30": 0.592}, "date": "2026-12-30", "first_cloud": null, "morning_ridge_cloud": null, "morning_window": ["08:05", "08:55"], "points": {"06:30": 0.212}, "rel": {"06:30": 0.072}}
+{"behind": {"06:30": 0.592, "06:39": 0.94, "06:47": 0.736}, "date": "2026-12-30", "first_cloud": null, "morning_ridge_cloud": null, "morning_window": ["08:05", "08:55"], "points": {"06:30": 0.212, "06:39": 0.383, "06:47": 0.304}, "rel": {"06:30": 0.072, "06:39": 0.007, "06:47": 0.004}}
