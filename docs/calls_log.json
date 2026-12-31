@@ -877,12 +877,12 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Moderate",
-"made": "2026-12-30 14:07",
+"made": "2026-12-30 14:22",
 "ft": 5500.0,
 "but": null,
-"rh_jump": null,
+"rh_jump": 4,
 "ft_blend": 5500.0,
-"ft_three": 5500.0,
+"ft_three": 5400.0,
 "three_day": false
 }
 }
