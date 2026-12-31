@@ -1,7 +1,8 @@
 {
- "made": "2026-12-30 23:47",
+ "made": "2026-12-31 02:59",
  "flags": [
-  "Derived vs camera: 28 days with camera readings; derived ran -330 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
+  "Accuracy: the cloudbase number was within 500 ft on only 16 of 30 days (tested at 2 in 3). Suggest: look at the misses for a pattern.",
+  "Derived vs camera: 28 days with camera readings; derived ran -340 ft against the camera at midday. Suggest: fit a first derived correction (option 2), to be refitted each season."
  ],
  "stats": {
   "base_days": 27,
@@ -21,13 +22,13 @@
   "station_raw_miss": 517,
   "accuracy": {
    "base_n": 30,
-   "base_within": 17,
-   "base_typical": 430.0,
-   "base_bias": -130.0,
+   "base_within": 16,
+   "base_typical": 440.0,
+   "base_bias": -140.0,
    "thermal_n": 30,
-   "thermal_right": 17,
-   "thermal_within_one": 28,
-   "thermal_bias": 0.3,
+   "thermal_right": 18,
+   "thermal_within_one": 29,
+   "thermal_bias": 0.23,
    "rules": {
     "B1": [
      0,
@@ -47,7 +48,7 @@
     ]
    },
    "camera_days": 28,
-   "derived_minus_camera": -330.0,
+   "derived_minus_camera": -340.0,
    "pilots": false
   }
  }
