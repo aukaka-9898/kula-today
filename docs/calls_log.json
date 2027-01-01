@@ -913,10 +913,10 @@
 "base": "Normal",
 "rule": null,
 "thermal": "Flat",
-"made": "2027-01-01 11:37",
+"made": "2027-01-01 11:52",
 "ft": 5300.0,
 "but": null,
-"rh_jump": -2,
+"rh_jump": null,
 "ft_blend": null,
 "ft_three": 5300.0,
 "three_day": true
