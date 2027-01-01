@@ -907,5 +907,17 @@
 "ft_am_blend": 5200.0,
 "pi_jump": -2.4,
 "ft_am_three": 5200.0
+},
+"2027-01-02": {
+"base": "Normal",
+"rule": null,
+"thermal": "Flat",
+"made": "2027-01-01 10:07",
+"ft": 5300.0,
+"but": null,
+"rh_jump": -2,
+"ft_blend": null,
+"ft_three": 5300.0,
+"three_day": true
 }
 }
