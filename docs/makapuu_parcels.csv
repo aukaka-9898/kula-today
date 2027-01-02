@@ -13569,3 +13569,6 @@ date,time,station,obs_time,temp_f,dew_f,dew_from,lcl_ft,ti_c,word,camera,camera_
 2027-01-01,17:23,Nonokio,16:40,72.4,62.9,own,2150.0,0.42,Flat,,
 2027-01-01,17:23,Mokuhano,16:40,72.9,63.0,own,2270.0,0.13,Flat,,
 2027-01-01,17:23,Moku o Loe,17:18,72.9,,,,,,,
+2027-01-01,17:38,Kaneohe runway,16:57,73.0,60.1,own,2950.0,0.27,Flat,,
+2027-01-01,17:38,Heeia,16:30,72.9,65.5,own,1680.0,-0.35,Flat,,
+2027-01-01,17:38,Moku o Loe,17:30,72.3,,,,,,,
